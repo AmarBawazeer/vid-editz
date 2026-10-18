@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+      @font-face { font-family: "GreatVibes"; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d2233; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --ink: #0b0b0b; --water: #3d9be0; }
+
+      /* Monsoon sky: deep slate at the top, lighter towards the horizon */
+      #bg { position: absolute; inset: 0;
+        background:
+          radial-gradient(ellipse 620px 520px at 600px 820px, rgba(140,190,220,0.45), rgba(140,190,220,0) 70%),
+          linear-gradient(180deg, #16324a 0%, #2c5674 40%, #6d97b2 70%, #2a4f68 100%); }
+      #sky { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+
+      #logo { position: absolute; left: 50%; top: 86px; width: 220px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,0.6)); }
+
+      .rule-row { position: absolute; left: 0; right: 0; display: flex; align-items: center; justify-content: center; gap: 26px; }
+      .rule { width: 110px; height: 4px; background: linear-gradient(90deg, rgba(255,210,31,0), var(--yellow)); }
+      .rule.r { background: linear-gradient(90deg, var(--yellow), rgba(255,210,31,0)); }
+      #where { top: 292px; }
+      #where span { font-family: "Spartan", sans-serif; font-size: 56px; letter-spacing: 0.3em; padding-left: 0.3em; color: var(--cream);
+        -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,0.55); }
+
+      /* Big RAIN sits BEHIND the subject */
+      #rain { position: absolute; left: 0; right: 0; top: 360px; text-align: center;
+        font-family: "SpartanBlack", sans-serif; font-size: 400px; line-height: 1; letter-spacing: 0.01em;
+        color: var(--yellow); -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill;
+        filter: drop-shadow(0 18px 36px rgba(0,0,0,0.5)); }
+      /* water line inside the letters: the lower part of RAIN is "filled" with water */
+      #rainw { position: absolute; left: 0; right: 0; top: 360px; text-align: center;
+        font-family: "SpartanBlack", sans-serif; font-size: 400px; line-height: 1; letter-spacing: 0.01em;
+        color: var(--water); -webkit-text-stroke: 14px var(--ink); paint-order: stroke fill;
+        clip-path: polygon(0% 64%, 6% 61%, 12% 63%, 18% 66%, 24% 64%, 30% 61%, 36% 63%, 42% 66%, 48% 64%, 54% 61%, 60% 63%, 66% 66%, 72% 64%, 78% 61%, 84% 63%, 90% 66%, 96% 64%, 100% 62%, 100% 100%, 0% 100%); }
+
+      #subject { position: absolute; left: 0; top: 70px; width: 1080px; height: 1920px;
+        filter: brightness(1.0) contrast(1.08) saturate(1.1) drop-shadow(0 30px 60px rgba(0,0,0,0.55)); }
+
+      #go { position: absolute; left: 735px; top: 625px; font-family: "LucidaFaxDI", serif; font-size: 150px; color: var(--yellow);
+        -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 26px rgba(0,0,0,0.55); transform: rotate(-6deg); }
+
+      #fade { position: absolute; left: 0; right: 0; bottom: 0; height: 820px;
+        background: linear-gradient(to top, rgba(8,24,36,0.97) 0%, rgba(8,24,36,0.85) 38%, rgba(8,24,36,0) 100%); }
+
+      #sig { position: absolute; left: 0; right: 0; top: 1392px; text-align: center; }
+      #line { font-family: "LucidaFaxDI", serif; font-size: 54px; color: var(--cream); text-shadow: 0 4px 18px rgba(0,0,0,0.7); }
+      #line b { color: var(--yellow); font-weight: normal; }
+      #name { margin-top: 30px; font-family: "GreatVibes", cursive; font-size: 84px; color: var(--gold); line-height: 1; }
+      #role { margin-top: 10px; font-family: "Spartan", sans-serif; font-size: 24px; letter-spacing: 0.32em; padding-left: 0.32em; color: rgba(255,244,214,0.8); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.1" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <svg id="sky" viewBox="0 0 1080 1920">
+        <!-- illustrated clouds (same style as the reel's explainers) -->
+        <g fill="#3f5a6e" stroke="#0b0b0b" stroke-width="6" opacity="0.95">
+          <path d="M-60 250 C -60 190, 30 160, 90 190 C 130 120, 260 110, 300 180 C 350 150, 440 170, 440 230 C 490 240, 490 290, 440 295 L -60 295 Z" />
+          <path d="M700 230 C 700 180, 770 150, 820 175 C 860 115, 980 110, 1010 170 C 1060 150, 1140 165, 1140 220 C 1180 230, 1180 275, 1140 278 L 700 278 Z" />
+        </g>
+        <!-- rain streaks -->
+        <g id="streaks" stroke="#e8f4ff" stroke-width="4" stroke-linecap="round" opacity="0.35"></g>
+        <!-- a few big illustrated drops -->
+        <g fill="#7cc4f2" stroke="#0b0b0b" stroke-width="6">
+          <path transform="translate(150 470) scale(1.6)" d="M0 -34 C 0 -34, -20 -6, -20 8 C -20 20, -11 27, 0 27 C 11 27, 20 20, 20 8 C 20 -6, 0 -34, 0 -34 Z" />
+          <path transform="translate(960 900) scale(1.2)" d="M0 -34 C 0 -34, -20 -6, -20 8 C -20 20, -11 27, 0 27 C 11 27, 20 20, 20 8 C 20 -6, 0 -34, 0 -34 Z" />
+          <path transform="translate(95 1010) scale(1.0)" d="M0 -34 C 0 -34, -20 -6, -20 8 C -20 20, -11 27, 0 27 C 11 27, 20 20, 20 8 C 20 -6, 0 -34, 0 -34 Z" />
+        </g>
+      </svg>
+      <img id="logo" src="assets/logo_light.png" />
+      <div id="where" class="rule-row"><div class="rule"></div><span>WHERE DOES THE</span><div class="rule r"></div></div>
+      <div id="rain">RAIN</div>
+      <div id="rainw">RAIN</div>
+      <img id="subject" src="assets/cutout.png" />
+      <div id="go">go?</div>
+      <div id="fade"></div>
+      <div id="sig">
+        <div id="line">Every farmhouse we build <b>saves it.</b></div>
+        <div id="name">Abid Razvi</div>
+        <div id="role">MANAGING DIRECTOR · FELIX REAL ESTATE</div>
+      </div>
+    </div>
+    <script>
+      // deterministic diagonal rain streaks
+      const g = document.getElementById("streaks"), NS = "http://www.w3.org/2000/svg";
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      for (let i = 0; i < 90; i++) {
+        const x = rnd(i, 1) * 1140 - 30, y = 300 + rnd(i, 2) * 1300, len = 40 + rnd(i, 3) * 50;
+        const l = document.createElementNS(NS, "line");
+        l.setAttribute("x1", x); l.setAttribute("y1", y); l.setAttribute("x2", x - len * 0.18); l.setAttribute("y2", y + len);
+        g.appendChild(l);
+      }
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>

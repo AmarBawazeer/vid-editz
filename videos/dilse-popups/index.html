@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #ff3b47; --ink: #0b0b0b; }
+      .clip { position: absolute; inset: 0; }
+      /* House style (yellow, black outline). This reel's motion language = LINE ART:
+         strokes that draw themselves, ECG heartbeats, circuit traces that power words on, a swinging needle, a toggle. */
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); text-align: center; line-height: 1.12; }
+      .caps { font-family: "Spartan", sans-serif; color: var(--cream); letter-spacing: .18em; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); text-align: center; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.6); line-height: 1; }
+      .red { color: var(--red); }
+      .crm { color: var(--cream); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .w { display: inline-block; }
+      svg { overflow: visible; }
+
+      /* P0 hook: HEART or HEAD */
+      /* desk shot: head sits at x 400-740, y 870-1250, so the two sides flank it */
+      #p0-k { position: absolute; left: 0; right: 0; top: 650px; font-size: 46px; }
+      .col { position: absolute; top: 760px; width: 400px; display: flex; flex-direction: column; align-items: center; }
+      #p0-cl { left: 10px; }
+      #p0-cr { left: 680px; }
+      #p0-heart, #p0-head { width: 210px; height: 200px; }
+      #p0-hw, #p0-dw { font-size: 100px; margin-top: 12px; }
+      #p0-or { position: absolute; left: 0; right: 0; top: 760px; font-size: 66px; }
+
+      /* P1 gauge */
+      #p1-k { position: absolute; left: 0; right: 0; top: 420px; font-size: 50px; }
+      #p1-g { position: absolute; left: 180px; top: 500px; width: 760px; height: 420px; }
+      .glab { font-family: "SpartanBlack", sans-serif; font-size: 62px; paint-order: stroke fill; stroke: #0b0b0b; stroke-width: 12px; stroke-linejoin: round; }
+
+      /* P2 ECG -> HEART */
+      #p2-wrap { top: 870px; }
+      #p2-k { font-size: 48px; }
+      #p2-ecg { width: 1000px; height: 180px; margin-top: 4px; }
+      #p2-dec { font-size: 70px; margin-top: 0px; }
+      #p2-hw { font-size: 150px; margin-top: 4px; }
+
+      /* P3 circuit -> HEAD */
+      #p3-wrap { top: 780px; }
+      #p3-k { font-size: 48px; }
+      #p3-pcb { width: 1000px; height: 260px; margin-top: 8px; }
+      #p3-th { font-size: 76px; margin-top: 4px; }
+      #p3-hw { font-size: 176px; margin-top: 6px; }
+
+      /* P4 toggle */
+      #p4-wrap { top: 840px; }
+      #p4-q { font-size: 84px; }
+      #p4-sw { width: 560px; height: 230px; margin-top: 24px; }
+      #p4-labs { display: flex; justify-content: space-between; width: 600px; margin-top: 8px; }
+      #p4-labs .caps { font-size: 50px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="25.5" data-width="1080" data-height="1920">
+
+      <!-- P0 hook (0 - 3.35): "Some decisions: HEART or HEAD" -->
+      <section id="p0" class="clip" data-start="0" data-duration="3.4" data-track-index="0">
+        <div id="p0-wrap">
+          <div id="p0-k" class="caps"><span class="w s">Some</span> <span class="w s">decisions</span></div>
+            <div class="col" id="p0-cl">
+              <svg id="p0-heart" viewBox="0 0 230 220"><g id="p0-hg"></g></svg>
+              <div id="p0-hw" class="big red"><span class="w h">H</span><span class="w h">E</span><span class="w h">A</span><span class="w h">R</span><span class="w h">T</span></div>
+            </div>
+            <div id="p0-or" class="en">or</div>
+            <div class="col" id="p0-cr">
+              <svg id="p0-head" viewBox="0 0 230 220"><g id="p0-dg"></g></svg>
+              <div id="p0-dw" class="big crm"><span class="w d">H</span><span class="w d">E</span><span class="w d">A</span><span class="w d">D</span></div>
+            </div>
+        </div>
+      </section>
+
+      <!-- P1 (4.79 - 7.30): needle swings between HEART and HEAD -->
+      <section id="p1" class="clip" data-start="4.79" data-duration="2.51" data-track-index="1">
+        <div id="p1-wrap">
+          <div id="p1-k" class="caps"><span class="w s">When</span> <span class="w s">to</span> <span class="w s">follow</span> <span class="w s">which?</span></div>
+          <svg id="p1-g" viewBox="0 0 760 420"><g id="p1-gg"></g></svg>
+        </div>
+      </section>
+
+      <!-- P2 (10.25 - 13.93): ECG line beats into "decide with your HEART" -->
+      <section id="p2" class="clip" data-start="10.25" data-duration="3.68" data-track-index="0">
+        <div id="p2-wrap" class="block">
+          <div id="p2-k" class="caps"><span class="w s">For</span> <span class="w s">people's</span> <span class="w s">good</span></div>
+          <svg id="p2-ecg" viewBox="0 0 1000 180"><g id="p2-eg"></g></svg>
+          <div id="p2-dec" class="en"><span class="w s">decide</span> <span class="w s">with</span> <span class="w s">your</span></div>
+          <div id="p2-hw" class="big red">HEART</div>
+        </div>
+      </section>
+
+      <!-- P3 (16.89 - 20.15): circuit traces power on "think with your HEAD" -->
+      <section id="p3" class="clip" data-start="16.89" data-duration="3.26" data-track-index="1">
+        <div id="p3-wrap" class="block">
+          <div id="p3-k" class="caps"><span class="w s">Business?</span> <span class="w s">Money?</span></div>
+          <svg id="p3-pcb" viewBox="0 0 1000 260"><g id="p3-pg"></g></svg>
+          <div id="p3-th" class="en"><span class="w s">think</span> <span class="w s">with</span> <span class="w s">your</span></div>
+          <div id="p3-hw" class="big crm"><span class="w d">H</span><span class="w d">E</span><span class="w d">A</span><span class="w d">D</span></div>
+        </div>
+      </section>
+
+      <!-- P4 (22.61 - 25.45): "Do I want it?" toggle flips YES -> NO -->
+      <section id="p4" class="clip" data-start="22.61" data-duration="2.84" data-track-index="0">
+        <div id="p4-wrap" class="block">
+          <div id="p4-q" class="en"><span class="w s">Do</span> <span class="w s">I</span> <span class="w s">want</span> <span class="w s">it?</span></div>
+          <svg id="p4-sw" viewBox="0 0 560 230"><g id="p4-sg"></g></svg>
+          <div id="p4-labs"><div id="p4-yes" class="caps">Yes</div><div id="p4-no" class="caps">or no</div></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      // a line-art stroke = thick ink underlay + coloured stroke, both drawn on via pathLength 1
+      const line = (g, d, color, w, extra = {}) => {
+        const a = el("path", { d, fill: "none", stroke: "#0b0b0b", "stroke-width": w + 9, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, ...extra }, g);
+        const b = el("path", { d, fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, ...extra }, g);
+        return [a, b];
+      };
+      const draw = (paths, t, dur, e = "power2.inOut") => tl.fromTo(paths, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t);
+      const undraw = (paths, t, dur) => tl.to(paths, { attr: { "stroke-dashoffset": -1 }, duration: dur, ease: "power2.in" }, t);
+      const words = (sel, t, step, from = { opacity: 0, y: 30 }) => gsap.utils.toArray(sel).forEach((w, i) => tl.fromTo(w, from, { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.3, ease }, t + i * step));
+      const beat = (target, t, origin, s = 1.16) => tl.to(target, { keyframes: [{ scale: s, duration: 0.07, ease: "power2.out" }, { scale: 1, duration: 0.1 }, { scale: s * 0.96, duration: 0.07 }, { scale: 1, duration: 0.2, ease: "power2.out" }], ...origin }, t);
+      const HEART = (cx, cy, s) => `M${cx} ${cy + 72 * s} C ${cx - 52 * s} ${cy + 36 * s}, ${cx - 92 * s} ${cy + 8 * s}, ${cx - 92 * s} ${cy - 30 * s} C ${cx - 92 * s} ${cy - 62 * s}, ${cx - 66 * s} ${cy - 84 * s}, ${cx - 40 * s} ${cy - 84 * s} C ${cx - 20 * s} ${cy - 84 * s}, ${cx - 6 * s} ${cy - 72 * s}, ${cx} ${cy - 56 * s} C ${cx + 6 * s} ${cy - 72 * s}, ${cx + 20 * s} ${cy - 84 * s}, ${cx + 40 * s} ${cy - 84 * s} C ${cx + 66 * s} ${cy - 84 * s}, ${cx + 92 * s} ${cy - 62 * s}, ${cx + 92 * s} ${cy - 30 * s} C ${cx + 92 * s} ${cy + 8 * s}, ${cx + 52 * s} ${cy + 36 * s}, ${cx} ${cy + 72 * s} Z`;
+
+      // ---------- P0 HOOK (0 - 3.35) ----------
+      words("#p0-k .s", 0.03, 0.12, { opacity: 0, y: -24 });
+      // heart: outline draws itself (dil 0.73), fills, then lub-dub
+      const hg = document.querySelector("#p0-hg");
+      const hFill = el("path", { d: HEART(115, 118, 1.15), fill: "#ff3b47", opacity: 0 }, hg);
+      const hl = line(hg, HEART(115, 118, 1.15), "#fff4d6", 7);
+      const shine = line(hg, "M58 96 C 58 74, 72 60, 90 58", "#ffffff", 7);
+      draw(hl, 0.62, 0.42);
+      tl.to(hFill, { opacity: 1, duration: 0.15 }, 1.0);
+      draw(shine, 1.05, 0.2);
+      [1.18, 1.95, 2.7].forEach(t => beat("#p0-hg", t, { svgOrigin: "115 118" }));
+      words("#p0-hw .h", 0.78, 0.05, { opacity: 0, y: 50, scale: 0.6 });
+      tl.fromTo("#p0-or", { opacity: 0, scale: 0.4, rotation: -12 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.5)" }, 1.78);
+      // head: profile draws, circuit traces grow inside, letters power on (dimaag 2.79)
+      const dg = document.querySelector("#p0-dg");
+      const headP = "M78 214 L78 172 C 46 156, 32 128, 34 94 C 36 50, 72 16, 118 16 C 166 16, 196 50, 196 92 C 196 102, 194 108, 200 120 L 212 140 C 214 145, 211 149, 205 149 L 196 149 L 196 170 C 196 182, 187 188, 176 188 L 154 188 L 154 214";
+      draw(line(dg, headP, "#fff4d6", 7), 2.2, 0.45);
+      const tr = [["M70 98 H102 L118 80 H150", 150, 80], ["M66 126 H98 L114 142 H146", 146, 142], ["M118 40 V64 L130 76", 130, 76], ["M150 110 H172", 172, 110]];
+      tr.forEach(([d, x, y], i) => {
+        draw(line(dg, d, "#ffd21f", 5), 2.5 + i * 0.06, 0.3, "power2.out");
+        const n = el("circle", { cx: x, cy: y, r: 9, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 5 }, dg);
+        tl.fromTo(n, { scale: 0, svgOrigin: `${x} ${y}` }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, 2.72 + i * 0.05);
+      });
+      gsap.utils.toArray("#p0-dw .d").forEach((l, i) => {
+        tl.fromTo(l, { opacity: 0 }, { keyframes: [{ opacity: 1, duration: 0.03 }, { opacity: 0.15, duration: 0.04 }, { opacity: 1, duration: 0.03 }], ease: "none" }, 2.74 + i * 0.07);
+      });
+      // exit: the two sides split apart
+      tl.to("#p0-cl", { x: -420, opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 3.17);
+      tl.to("#p0-cr", { x: 420, opacity: 0, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 3.17);
+      tl.to(["#p0-k", "#p0-or"], { opacity: 0, y: -20, duration: 0.18, ease: "power2.in" }, 3.17);
+
+      // ---------- P1 GAUGE (4.79 - 7.30): dil 5.33, dimaag 6.43 ----------
+      words("#p1-k .s", 4.8, 0.09, { opacity: 0, y: -24 });
+      const gg = document.querySelector("#p1-gg");
+      const cx = 380, cy = 360, R = 240;
+      draw(line(gg, `M${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`, "#fff4d6", 8), 4.82, 0.4);
+      for (let k = 0; k <= 8; k++) {
+        const a = Math.PI - (k / 8) * Math.PI, r1 = R - 26, r2 = R - (k % 4 === 0 ? 62 : 44);
+        const tk = line(gg, `M${cx + r1 * Math.cos(a)} ${cy - r1 * Math.sin(a)} L ${cx + r2 * Math.cos(a)} ${cy - r2 * Math.sin(a)}`, "#fff4d6", 5);
+        draw(tk, 4.95 + k * 0.025, 0.15);
+      }
+      const lh = el("text", { x: cx - R - 10, y: cy + 74, "text-anchor": "middle", class: "glab", fill: "#ff3b47" }, gg); lh.textContent = "HEART";
+      const ld = el("text", { x: cx + R + 10, y: cy + 74, "text-anchor": "middle", class: "glab", fill: "#fff4d6" }, gg); ld.textContent = "HEAD";
+      tl.fromTo([lh, ld], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.08, ease }, 5.0);
+      const needle = el("g", {}, gg);
+      el("path", { d: `M${cx - 14} ${cy} L ${cx} ${cy - R + 60} L ${cx + 14} ${cy} Z`, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 7, "stroke-linejoin": "round" }, needle);
+      el("circle", { cx, cy, r: 24, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 8 }, needle);
+      tl.fromTo(needle, { scale: 0, rotation: 0, svgOrigin: `${cx} ${cy}` }, { scale: 1, duration: 0.25, ease: "back.out(2)" }, 5.0);
+      tl.to(needle, { rotation: -68, duration: 0.3, ease: "back.out(1.6)", svgOrigin: `${cx} ${cy}` }, 5.28);
+      tl.to(lh, { keyframes: [{ scale: 1.25, duration: 0.1 }, { scale: 1, duration: 0.2 }], svgOrigin: `${cx - R - 10} ${cy + 50}` }, 5.5);
+      tl.to(needle, { rotation: 68, duration: 0.36, ease: "back.out(1.6)", svgOrigin: `${cx} ${cy}` }, 6.38);
+      tl.to(ld, { keyframes: [{ scale: 1.25, duration: 0.1 }, { scale: 1, duration: 0.2 }], svgOrigin: `${cx + R + 10} ${cy + 50}` }, 6.62);
+      // indecision wobble
+      tl.to(needle, { keyframes: [{ rotation: -40, duration: 0.14 }, { rotation: 30, duration: 0.12 }, { rotation: -14, duration: 0.1 }, { rotation: 6, duration: 0.08 }], ease: "sine.inOut", svgOrigin: `${cx} ${cy}` }, 6.78);
+      tl.to("#p1-wrap", { opacity: 0, scale: 0.9, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 7.1);
+
+      // ---------- P2 ECG -> HEART (10.25 - 13.93): logon 10.26, dil 12.84 ----------
+      words("#p2-k .s", 10.27, 0.2, { opacity: 0, y: -24 });
+      const eg = document.querySelector("#p2-eg");
+      const ecg = "M0 100 H170 L195 84 L215 100 H260 L285 12 L310 168 L335 100 H420 L440 90 L458 100 H560 L585 12 L610 168 L635 100 H720";
+      const ecgL = line(eg, ecg, "#ff3b47", 8);
+      draw(ecgL, 10.4, 1.3, "none");
+      // a bright pulse keeps running along the line
+      const pulse = el("path", { d: ecg, fill: "none", stroke: "#ffffff", "stroke-width": 8, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": "0.08 0.92", "stroke-dashoffset": 0.08, opacity: 0 }, eg);
+      tl.set(pulse, { opacity: 1 }, 11.7);
+      tl.fromTo(pulse, { attr: { "stroke-dashoffset": 0.08 } }, { attr: { "stroke-dashoffset": -0.92 }, duration: 0.9, ease: "none", repeat: 2 }, 11.7);
+      const eh = el("g", {}, eg);
+      el("path", { d: HEART(830, 100, 0.72), fill: "#ff3b47", stroke: "#0b0b0b", "stroke-width": 8, "stroke-linejoin": "round" }, eh);
+      el("path", { d: HEART(830, 100, 0.72), fill: "none", stroke: "#fff4d6", "stroke-width": 3 }, eh);
+      tl.fromTo(eh, { scale: 0, svgOrigin: "830 100" }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, 11.62);
+      [11.95, 12.85, 13.55].forEach(t => tl.to(eh, { keyframes: [{ scale: 1.2, duration: 0.07 }, { scale: 1, duration: 0.1 }, { scale: 1.14, duration: 0.07 }, { scale: 1, duration: 0.2 }], svgOrigin: "830 100" }, t));
+      words("#p2-dec .s", 12.6, 0.12);
+      tl.fromTo("#p2-hw", { opacity: 0, scale: 2.2, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.28, ease: "power4.out" }, 12.82);
+      [13.12, 13.55].forEach(t => beat("#p2-hw", t, { transformOrigin: "50% 50%" }, 1.1));
+      tl.to("#p2-wrap", { opacity: 0, y: 40, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 13.72);
+
+      // ---------- P3 CIRCUIT -> HEAD (16.89 - 20.15): business 17.24, economic 18.02, dimaag 19.24 ----------
+      words("#p3-k .s", 17.2, 0.8, { opacity: 0, y: -24 });
+      const pg = document.querySelector("#p3-pg");
+      const traces = [
+        "M500 250 V200 H300 L260 160 H120 L90 130 H20",
+        "M500 250 V200 H700 L740 160 H880 L910 130 H980",
+        "M470 250 V230 H200 L170 200 H60",
+        "M530 250 V230 H800 L830 200 H940",
+        "M500 200 V110 L460 70 H380",
+        "M500 200 V110 L540 70 H620",
+      ];
+      const tL = traces.map((d, i) => { const p = line(pg, d, "#ffd21f", 6); draw(p, 17.05 + i * 0.18, 0.55, "power2.out"); return p; });
+      // business = rupee chip (left), economy = rising-bars chip (right)
+      const chip = (x, y, t) => { const g = el("g", {}, pg); el("rect", { x: x - 52, y: y - 52, width: 104, height: 104, rx: 18, fill: "#0b0b0b", stroke: "#ffd21f", "stroke-width": 7 }, g); tl.fromTo(g, { scale: 0, svgOrigin: `${x} ${y}` }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, t); return g; };
+      const c1 = chip(340, 70, 17.3); const rs = el("text", { x: 340, y: 96, "text-anchor": "middle", "font-family": "SpartanBlack", "font-size": 76, fill: "#ffd21f" }, c1); rs.textContent = "₹";
+      const c2 = chip(660, 70, 18.05);
+      [[628, 92, 26], [652, 92, 44], [676, 92, 62]].forEach(([x, y, h], i) => { const b = el("rect", { x: x - 8, y: y - h, width: 16, height: h, fill: "#fff4d6" }, c2); tl.fromTo(b, { scaleY: 0, svgOrigin: `${x} ${y}` }, { scaleY: 1, duration: 0.25, ease: "back.out(2)" }, 18.2 + i * 0.07); });
+      [[20, 130], [980, 130], [60, 200], [940, 200]].forEach(([x, y], i) => { const n = el("circle", { cx: x, cy: y, r: 11, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 5 }, pg); tl.fromTo(n, { scale: 0, svgOrigin: `${x} ${y}` }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, 17.5 + i * 0.18); });
+      words("#p3-th .s", 18.96, 0.1);
+      // data pulses race down the traces into HEAD, letters power on one by one
+      traces.slice(0, 4).forEach((d, i) => {
+        const p = el("path", { d, fill: "none", stroke: "#ffffff", "stroke-width": 7, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0.1 0.9", "stroke-dashoffset": -0.9, opacity: 0 }, pg);
+        tl.set(p, { opacity: 1 }, 19.1);
+        tl.fromTo(p, { attr: { "stroke-dashoffset": -0.9 } }, { attr: { "stroke-dashoffset": 0.1 }, duration: 0.45, ease: "none", repeat: 1 }, 19.1 + i * 0.05);
+      });
+      gsap.utils.toArray("#p3-hw .d").forEach((l, i) => {
+        tl.fromTo(l, { opacity: 0, color: "#fff4d6" }, { keyframes: [{ opacity: 1, duration: 0.03 }, { opacity: 0.2, duration: 0.04 }, { opacity: 1, duration: 0.03 }], ease: "none" }, 19.26 + i * 0.08);
+      });
+      tl.to("#p3-hw", { keyframes: [{ scale: 1.08, duration: 0.08 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }] }, 19.62);
+      tl.to("#p3-hw .d", { color: "#ffd21f", duration: 0.25, stagger: 0.05 }, 19.62);
+      undraw(tL.flat(), 19.92, 0.2);
+      tl.to(["#p3-k", "#p3-th", "#p3-hw", "#p3-pcb"], { opacity: 0, y: 30, duration: 0.2, ease: "power2.in" }, 19.95);
+
+      // ---------- P4 TOGGLE (22.61 - 25.45): chahiye 23.77 -> YES, nahi 24.61 -> NO ----------
+      words("#p4-q .s", 22.62, 0.14, { opacity: 0, y: 40, filter: "blur(6px)" });
+      const sg = document.querySelector("#p4-sg");
+      const track = el("rect", { x: 30, y: 25, width: 500, height: 180, rx: 90, fill: "rgba(11,11,11,0.55)" }, sg);
+      draw(line(sg, "M120 25 H440 A 90 90 0 0 1 440 205 H120 A 90 90 0 0 1 120 25 Z", "#fff4d6", 8), 22.9, 0.45);
+      tl.fromTo(track, { opacity: 0 }, { opacity: 1, duration: 0.3 }, 22.95);
+      const knob = el("g", {}, sg);
+      el("circle", { cx: 280, cy: 115, r: 72, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 8 }, knob);
+      el("path", { d: HEART(280, 120, 0.5), fill: "#ff3b47", stroke: "#0b0b0b", "stroke-width": 5 }, knob);
+      tl.fromTo(knob, { scale: 0, svgOrigin: "280 115" }, { scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 23.15);
+      tl.fromTo(["#p4-yes", "#p4-no"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, stagger: 0.1, ease }, 23.25);
+      // YES: knob snaps left, track glows gold
+      tl.to(knob, { x: -160, duration: 0.28, ease: "back.out(2)" }, 23.74);
+      tl.to(track, { attr: { fill: "rgba(255,210,31,0.85)" }, duration: 0.2 }, 23.78);
+      tl.to("#p4-yes", { color: "#ffd21f", scale: 1.2, duration: 0.15 }, 23.78);
+      // NO: knob slides all the way right, track turns red
+      tl.to(knob, { x: 160, duration: 0.32, ease: "back.out(2)" }, 24.58);
+      tl.to(track, { attr: { fill: "rgba(255,59,71,0.9)" }, duration: 0.2 }, 24.62);
+      tl.to("#p4-yes", { color: "#fff4d6", scale: 1, duration: 0.15 }, 24.62);
+      tl.to("#p4-no", { color: "#ff3b47", scale: 1.2, duration: 0.15 }, 24.62);
+      tl.to("#p4-wrap", { opacity: 0, scale: 0.92, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 25.25);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
