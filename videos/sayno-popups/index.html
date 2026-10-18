@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+
+      :root {
+        --yellow: #ffd21f;
+        --gold: #e3b04b;
+        --cream: #fff4d6;
+        --red: #d7262e;
+        --ink: #0b0b0b;
+      }
+      .clip { position: absolute; inset: 0; }
+      /* House style (Reels 02/03): yellow, black outline, soft shadow; the animations are new for this reel */
+      .en {
+        font-family: "LucidaFaxDI", serif;
+        color: var(--yellow);
+        -webkit-text-stroke: 7px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+        text-align: center;
+        line-height: 1.12;
+      }
+      .caps {
+        font-family: "Spartan", sans-serif;
+        color: var(--cream);
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        -webkit-text-stroke: 5px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6);
+        text-align: center;
+      }
+      .big {
+        font-family: "SpartanBlack", sans-serif;
+        color: var(--yellow);
+        -webkit-text-stroke: 10px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        line-height: 1;
+      }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .w { display: inline-block; }
+
+      /* ---------- P1 EMOTIONAL vs PRACTICAL (balance) ---------- */
+      #p1-wrap { top: 1030px; }
+      #p1-row { display: flex; align-items: baseline; gap: 26px; }
+      #p1-emo, #p1-pra { font-size: 112px; }
+      #p1-or { font-size: 64px; }
+      #p1-scale { width: 760px; height: 210px; margin-top: 18px; overflow: visible; }
+
+      /* ---------- P2 YOUR LOSS (crash chart + glitch) ---------- */
+      #p2-wrap { top: 1010px; }
+      #p2-chart { width: 560px; height: 184px; overflow: visible; }
+      #p2-small { font-size: 66px; margin-top: 6px; }
+      #p2-loss { font-size: 230px; letter-spacing: 0.04em; color: var(--red); -webkit-text-stroke: 10px var(--ink); }
+
+      /* ---------- P3 CALCULATED (decode scramble) ---------- */
+      #p3-wrap { top: 1090px; }
+      #p3-small { font-size: 44px; }
+      #p3-word { font-size: 132px; letter-spacing: 0.03em; margin-top: 14px; font-variant-numeric: tabular-nums; white-space: pre; }
+      #p3-rule { width: 820px; height: 8px; margin-top: 18px; background: var(--gold); border: 3px solid var(--ink); transform-origin: left center; }
+      .sym { position: absolute; font-family: "SpartanBlack", sans-serif; font-size: 70px; color: var(--cream); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; }
+
+      /* ---------- P4 saying NO (stamp) ---------- */
+      #p4-wrap { top: 1020px; }
+      #p4-small { font-size: 62px; width: 960px; }
+      #p4-box { position: relative; width: 520px; height: 400px; margin-top: 4px; }
+      #p4-no { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-size: 300px; letter-spacing: 0.02em; }
+      #p4-ring { position: absolute; left: -40px; top: -30px; width: 600px; height: 460px; overflow: visible; }
+      .ink { position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; margin: -13px; border-radius: 50%; background: var(--red); border: 4px solid var(--ink); }
+
+      /* ---------- P5 SAME LOOP (3D flip + spinning loop) ---------- */
+      #p5-wrap { top: 990px; }
+      #p5-small { font-size: 58px; }
+      #p5-box { position: relative; width: 500px; height: 500px; margin-top: -10px; display: flex; align-items: center; justify-content: center; perspective: 900px; }
+      #p5-loop { position: absolute; inset: 0; overflow: visible; }
+      #p5-word { font-size: 120px; text-align: center; line-height: 0.95; }
+      #p5-word .l { transform-origin: 50% 50% -40px; }
+      #p5-tail { font-size: 62px; margin-top: -30px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="26.87" data-width="1080" data-height="1920">
+
+      <!-- P1: "Emotional or practical?" (emotional 1.33, practical 2.11) -->
+      <section id="p1" class="clip" data-start="1.30" data-duration="1.28" data-track-index="0">
+        <div id="p1-wrap" class="block">
+          <div id="p1-row">
+            <div id="p1-emo" class="big">EMOTIONAL</div>
+          </div>
+          <div id="p1-row2" style="display:flex;align-items:baseline;gap:24px;margin-top:-6px">
+            <div id="p1-or" class="en">or</div>
+            <div id="p1-pra" class="big" style="color:var(--cream)">PRACTICAL?</div>
+          </div>
+          <svg id="p1-scale" viewBox="0 0 760 210">
+            <polygon points="380,96 340,196 420,196" fill="#e3b04b" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" />
+            <g id="p1-beam" style="transform-origin: 380px 92px">
+              <rect x="70" y="82" width="620" height="20" rx="10" fill="#fff4d6" stroke="#0b0b0b" stroke-width="7" />
+              <!-- heart (left) -->
+              <path id="p1-heart" d="M140 72 C 96 44, 92 2, 122 0 C 134 0, 140 10, 140 16 C 140 10, 146 0, 158 0 C 188 2, 184 44, 140 72 Z" fill="#d7262e" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" style="transform-origin: 140px 72px" />
+              <!-- gear (right) -->
+              <g id="p1-gear" style="transform-origin: 620px 38px">
+                <g fill="#e3b04b" stroke="#0b0b0b" stroke-width="6">
+                  <rect x="610" y="-4" width="20" height="84" rx="4" />
+                  <rect x="610" y="-4" width="20" height="84" rx="4" transform="rotate(45 620 38)" />
+                  <rect x="610" y="-4" width="20" height="84" rx="4" transform="rotate(90 620 38)" />
+                  <rect x="610" y="-4" width="20" height="84" rx="4" transform="rotate(135 620 38)" />
+                </g>
+                <circle cx="620" cy="38" r="30" fill="#e3b04b" stroke="#0b0b0b" stroke-width="7" />
+                <circle cx="620" cy="38" r="11" fill="#0b0b0b" />
+              </g>
+            </g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- P2: "It's YOUR loss" (aapka 8.06, nuksaan 8.50) -->
+      <section id="p2" class="clip" data-start="7.84" data-duration="1.90" data-track-index="1">
+        <div id="p2-wrap" class="block">
+          <svg id="p2-chart" viewBox="0 0 700 230">
+            <path id="p2-line" d="M20 120 L150 70 L250 100 L360 30 L450 60 L640 210" fill="none" stroke="#0b0b0b" stroke-width="22" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+            <path id="p2-line2" d="M20 120 L150 70 L250 100 L360 30 L450 60 L640 210" fill="none" stroke="#d7262e" stroke-width="11" stroke-linejoin="round" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+            <g transform="translate(648 216) rotate(141)"><polygon id="p2-arrow" points="0,-30 26,22 -26,22" fill="#d7262e" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" /></g>
+          </svg>
+          <div id="p2-small" class="en"><span class="w y">It's</span> <span class="w y">YOUR</span></div>
+          <div id="p2-loss" class="big">LOSS</div>
+        </div>
+      </section>
+
+      <!-- P3: "Decide CALCULATED" (decision 15.73, calculate 16.59) -->
+      <section id="p3" class="clip" data-start="15.73" data-duration="2.14" data-track-index="0">
+        <div id="p3-wrap" class="block">
+          <div id="p3-small" class="caps">Every decision</div>
+          <div id="p3-word" class="big">CALCULATED</div>
+          <div id="p3-rule"></div>
+          <div class="sym" id="s1" style="left:90px;top:-80px">+</div>
+          <div class="sym" id="s2" style="right:110px;top:-60px">÷</div>
+          <div class="sym" id="s3" style="left:150px;top:250px">×</div>
+          <div class="sym" id="s4" style="right:150px;top:240px">=</div>
+        </div>
+      </section>
+
+      <!-- P4: "The hardest thing is saying NO" (sabse 17.93, na 19.01) -->
+      <section id="p4" class="clip" data-start="17.93" data-duration="1.94" data-track-index="1">
+        <div id="p4-wrap" class="block">
+          <div id="p4-small" class="en"><span class="w h">The</span> <span class="w h">hardest</span> <span class="w h">thing</span> <span class="w h">is</span> <span class="w h">saying</span></div>
+          <div id="p4-box">
+            <svg id="p4-ring" viewBox="0 0 600 460">
+              <path id="p4-ring1" d="M300 40 C 470 34, 570 130, 560 240 C 550 360, 420 430, 290 424 C 150 418, 40 340, 44 226 C 48 110, 170 46, 330 50" fill="none" stroke="#0b0b0b" stroke-width="26" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+              <path id="p4-ring2" d="M300 40 C 470 34, 570 130, 560 240 C 550 360, 420 430, 290 424 C 150 418, 40 340, 44 226 C 48 110, 170 46, 330 50" fill="none" stroke="#d7262e" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+            </svg>
+            <div class="ink"></div><div class="ink"></div><div class="ink"></div><div class="ink"></div><div class="ink"></div><div class="ink"></div><div class="ink"></div><div class="ink"></div>
+            <div id="p4-no" class="big">NO</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P5: "Otherwise stuck in the SAME LOOP ... keep regretting" (varna 23.61, loop 24.50, phir 25.94) -->
+      <section id="p5" class="clip" data-start="23.61" data-duration="3.26" data-track-index="0">
+        <div id="p5-wrap" class="block">
+          <div id="p5-small" class="caps">Or stay stuck in the</div>
+          <div id="p5-box">
+            <svg id="p5-loop" viewBox="0 0 640 640">
+              <g id="p5-spin" style="transform-origin: 320px 320px">
+                <path id="p5-arc1" d="M320 60 A 260 260 0 1 1 90 200" fill="none" stroke="#0b0b0b" stroke-width="30" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+                <path id="p5-arc2" d="M320 60 A 260 260 0 1 1 90 200" fill="none" stroke="#e3b04b" stroke-width="16" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+                <g transform="translate(100 176) rotate(-28)"><polygon id="p5-head" points="0,-34 30,24 -30,24" fill="#e3b04b" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" /></g>
+              </g>
+            </svg>
+            <div id="p5-word" class="big"><span class="w l">S</span><span class="w l">A</span><span class="w l">M</span><span class="w l">E</span><br /><span class="w l">L</span><span class="w l">O</span><span class="w l">O</span><span class="w l">P</span></div>
+          </div>
+          <div id="p5-tail" class="en"><span class="w t">and</span> <span class="w t">keep</span> <span class="w t">regretting</span></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+
+      // ---------- P1 EMOTIONAL vs PRACTICAL (1.30 - 2.58): wipe reveals + tilting balance ----------
+      tl.fromTo("#p1-scale", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease }, 1.31);
+      tl.fromTo("#p1-emo", { clipPath: "inset(0 100% 0 0)", x: -40, skewX: -12 }, { clipPath: "inset(0 0% 0 0)", x: 0, skewX: 0, duration: 0.32, ease: "power4.out" }, 1.33);
+      tl.fromTo("#p1-beam", { rotation: 0, svgOrigin: "380 92" }, { rotation: -9, duration: 0.4, ease: "back.out(2)" }, 1.38);
+      tl.fromTo("#p1-heart", { scale: 1, svgOrigin: "140 72" }, { keyframes: [{ scale: 1.25, duration: 0.1 }, { scale: 1, duration: 0.14 }, { scale: 1.18, duration: 0.1 }, { scale: 1, duration: 0.14 }] }, 1.45);
+      tl.fromTo("#p1-or", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 1.93);
+      tl.fromTo("#p1-pra", { clipPath: "inset(0 0 0 100%)", x: 40, skewX: 12 }, { clipPath: "inset(0 0 0 0%)", x: 0, skewX: 0, duration: 0.32, ease: "power4.out" }, 2.1);
+      tl.to("#p1-beam", { rotation: 9, duration: 0.45, ease: "back.out(2.4)" }, 2.12);
+      tl.fromTo("#p1-gear", { rotation: 0, svgOrigin: "620 38" }, { rotation: 140, duration: 0.45, ease: "power2.out" }, 2.12);
+      tl.to("#p1-wrap", { opacity: 0, y: 24, scale: 0.94, duration: 0.18, ease: "power2.in" }, 2.4);
+
+      // ---------- P2 YOUR LOSS (7.84 - 9.74): chart draws then crashes, glitch on LOSS ----------
+      tl.fromTo(["#p2-line", "#p2-line2"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power1.in" }, 7.86);
+      tl.fromTo("#p2-arrow", { opacity: 0, scale: 0.2, svgOrigin: "0 0" }, { opacity: 1, scale: 1, duration: 0.18, ease: "back.out(3)" }, 8.5);
+      gsap.utils.toArray("#p2-small .y").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease }, 7.9 + i * 0.18);
+      });
+      tl.fromTo("#p2-loss", { opacity: 0, y: -160, scaleY: 1.3 }, { opacity: 1, y: 0, scaleY: 1, duration: 0.24, ease: "power4.in" }, 8.36);
+      tl.to("#p2-loss", { keyframes: [{ scaleY: 0.82, scaleX: 1.08, duration: 0.06 }, { scaleY: 1, scaleX: 1, duration: 0.14, ease: "back.out(3)" }] }, 8.6);
+      // RGB split + slice jitter
+      tl.fromTo("#p2-loss",
+        { textShadow: "0px 0 0 rgba(255,40,40,0), 0px 0 0 rgba(30,220,255,0), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(0 0 0 0)" },
+        { keyframes: [
+            { textShadow: "-14px 0 0 rgba(255,40,40,0.9), 14px 0 0 rgba(30,220,255,0.9), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(10% 0 52% 0)", x: 18, duration: 0.05 },
+            { textShadow: "10px 0 0 rgba(255,40,40,0.9), -10px 0 0 rgba(30,220,255,0.9), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(48% 0 6% 0)", x: -16, duration: 0.05 },
+            { textShadow: "-6px 0 0 rgba(255,40,40,0.8), 6px 0 0 rgba(30,220,255,0.8), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(0 0 0 0)", x: 6, duration: 0.05 },
+            { textShadow: "0px 0 0 rgba(255,40,40,0), 0px 0 0 rgba(30,220,255,0), 0 10px 30px rgba(0,0,0,0.6)", x: 0, duration: 0.08 } ] }, 8.62);
+      tl.fromTo("#p2-loss",
+        { x: 0 },
+        { keyframes: [
+            { textShadow: "-10px 0 0 rgba(255,40,40,0.85), 10px 0 0 rgba(30,220,255,0.85), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(30% 0 30% 0)", x: -12, duration: 0.04 },
+            { textShadow: "0px 0 0 rgba(255,40,40,0), 0px 0 0 rgba(30,220,255,0), 0 10px 30px rgba(0,0,0,0.6)", clipPath: "inset(0 0 0 0)", x: 0, duration: 0.06 } ] }, 9.2);
+      tl.to("#p2-wrap", { opacity: 0, y: 60, duration: 0.22, ease: "power2.in" }, 9.5);
+
+      // ---------- P3 CALCULATED (15.73 - 17.87): decode scramble ----------
+      tl.fromTo("#p3-small", { opacity: 0, scaleX: 1.8 }, { opacity: 1, scaleX: 1, duration: 0.45, ease }, 15.74);
+      const target = "CALCULATED", pool = "0123456789+-×÷=%#ACDLTU";
+      const wordEl = document.querySelector("#p3-word");
+      const hash = (a, b) => { let h = (a * 374761393 + b * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return h; };
+      const dec = { p: 0 };
+      const renderScramble = () => {
+        const p = dec.p, step = Math.floor(p * 40);
+        let s = "";
+        for (let i = 0; i < target.length; i++) {
+          const reveal = 0.25 + (i / target.length) * 0.7;
+          s += p >= reveal ? target[i] : (p <= 0 ? " " : pool[hash(i, step) % pool.length]);
+        }
+        wordEl.textContent = s;
+      };
+      tl.fromTo(dec, { p: 0 }, { p: 1, duration: 0.9, ease: "none", onUpdate: renderScramble }, 16.0);
+      tl.fromTo("#p3-word", { opacity: 0 }, { opacity: 1, duration: 0.05 }, 16.0);
+      tl.fromTo("#p3-rule", { scaleX: 0 }, { scaleX: 1, duration: 0.9, ease: "power2.inOut" }, 16.0);
+      tl.fromTo("#p3-word", { color: "#fff4d6" }, { color: "#ffd21f", duration: 0.15 }, 16.88);
+      tl.fromTo("#p3-word", { scale: 1 }, { keyframes: [{ scale: 1.08, duration: 0.08 }, { scale: 1, duration: 0.18, ease: "back.out(3)" }] }, 16.88);
+      ["#s1", "#s2", "#s3", "#s4"].forEach((s, i) => {
+        tl.fromTo(s, { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(3)" }, 16.1 + i * 0.12);
+        tl.to(s, { y: i % 2 ? 16 : -16, rotation: i % 2 ? 20 : -20, duration: 0.9, ease: "sine.inOut" }, 16.4 + i * 0.12);
+      });
+      tl.to("#p3-wrap", { opacity: 0, scale: 1.1, filter: "blur(10px)", duration: 0.25, ease: "power2.in" }, 17.6);
+
+      // ---------- P4 saying NO (17.93 - 19.87): stamp slam + hand-drawn ring + ink burst ----------
+      gsap.utils.toArray("#p4-small .h").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, rotationX: -90, y: 20 }, { opacity: 1, rotationX: 0, y: 0, duration: 0.3, ease }, 17.95 + i * 0.16);
+      });
+      tl.fromTo("#p4-no", { opacity: 0, scale: 3.2, rotation: -16 }, { opacity: 1, scale: 1, rotation: -6, duration: 0.2, ease: "power4.in" }, 18.92);
+      tl.fromTo("#p4-wrap", { y: 0 }, { keyframes: [{ y: 16, duration: 0.04 }, { y: -6, duration: 0.05 }, { y: 0, duration: 0.06 }] }, 19.12);
+      tl.fromTo(["#p4-ring1", "#p4-ring2"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.38, ease: "power2.out" }, 19.14);
+      gsap.utils.toArray("#p4-box .ink").forEach((d, i) => {
+        const a = (i / 8) * Math.PI * 2 + 0.3, r = 300 + (i % 3) * 40;
+        tl.fromTo(d, { x: 0, y: 0, scale: 0.4, opacity: 0 }, { x: Math.cos(a) * r, y: Math.sin(a) * r * 0.75, scale: (i % 2 ? 0.8 : 1.3), opacity: 1, duration: 0.35, ease: "power3.out" }, 19.13);
+        tl.to(d, { opacity: 0, scale: 0.2, duration: 0.2, ease: "power1.in" }, 19.5);
+      });
+      tl.to("#p4-wrap", { opacity: 0, scale: 0.9, duration: 0.2, ease: "power2.in" }, 19.66);
+
+      // ---------- P5 SAME LOOP (23.61 - 26.87): 3D letter flips inside a spinning loop arrow ----------
+      tl.fromTo("#p5-small", { opacity: 0, y: -24 }, { opacity: 1, y: 0, duration: 0.35, ease }, 23.62);
+      tl.fromTo(["#p5-arc1", "#p5-arc2"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 23.9);
+      tl.fromTo("#p5-head", { opacity: 0, scale: 0, svgOrigin: "0 0" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 24.42);
+      tl.fromTo("#p5-spin", { rotation: 0, svgOrigin: "320 320" }, { rotation: 400, duration: 2.6, ease: "power1.inOut" }, 24.2);
+      gsap.utils.toArray("#p5-word .l").forEach((l, i) => {
+        tl.fromTo(l, { opacity: 0, rotationY: -110 }, { opacity: 1, rotationY: 0, duration: 0.35, ease: "back.out(1.8)" }, (i < 4 ? 23.95 : 24.45) + (i % 4) * 0.06);
+      });
+      // the word "loops": every letter flips once more as the cycle repeats
+      gsap.utils.toArray("#p5-word .l").forEach((l, i) => {
+        tl.to(l, { rotationY: 360, duration: 0.45, ease: "power2.inOut" }, 25.2 + i * 0.05);
+      });
+      gsap.utils.toArray("#p5-tail .t").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 30, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease }, 25.78 + i * 0.16);
+      });
+      tl.to("#p5-wrap", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.25, ease: "power2.in" }, 26.6);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

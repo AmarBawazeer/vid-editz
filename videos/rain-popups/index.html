@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #d7262e; --ink: #0b0b0b; --water: #3d9be0; }
+      .clip { position: absolute; inset: 0; }
+      /* House style (yellow, black outline); this reel's motion language = water: drops, ripples, draining, flowing */
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); text-align: center; line-height: 1.12; }
+      .caps { font-family: "Spartan", sans-serif; color: var(--cream); letter-spacing: .18em; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); text-align: center; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.6); line-height: 1; }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .w { display: inline-block; }
+
+      /* P0 hook */
+      #p0-wrap { top: 360px; }
+      #p0-small { font-size: 50px; }
+      #p0-boxw { position: relative; margin-top: 10px; }
+      #p0-big { font-size: 176px; letter-spacing: .02em; }
+      #p0-fx { position: absolute; left: -100px; top: -420px; width: 1080px; height: 900px; overflow: visible; pointer-events: none; }
+
+      /* P3 mandatory */
+      #p3-wrap { top: 820px; }
+      #p3-row { display: flex; align-items: center; gap: 18px; }
+      #p3-gov { font-size: 54px; }
+      #p3-wordw { position: relative; margin-top: 6px; }
+      #p3-word { font-size: 140px; letter-spacing: .02em; }
+      #p3-rip { position: absolute; left: -20px; right: -20px; bottom: -36px; height: 70px; overflow: visible; }
+      #p3-sub { font-size: 44px; margin-top: 18px; }
+      #p3-check { display: flex; align-items: center; gap: 16px; margin-top: 10px; }
+      #p3-rwh { font-size: 76px; }
+
+      /* P4 draining drop */
+      #p4a { top: 690px; }
+      #p4-drop { width: 300px; height: 360px; overflow: visible; }
+      #p4-if { font-size: 70px; margin-top: 6px; }
+      #p4-short { font-size: 128px; margin-top: 2px; }
+      #p4-govt { font-size: 40px; margin-top: 14px; }
+      #p4b { top: 1000px; }
+      #p4-what { font-size: 84px; }
+      #p4-q { display: inline-block; transform-origin: 50% 0%; }
+      #p4-no1, #p4-no2 { font-size: 150px; margin-top: 6px; }
+
+      /* P5 list */
+      #p5-wrap { top: 880px; }
+      .row { display: flex; align-items: center; gap: 22px; width: 900px; margin-bottom: 8px; }
+      .row .en { font-size: 72px; text-align: left; white-space: nowrap; }
+      .ico { width: 120px; height: 120px; flex: none; overflow: visible; }
+      #p5-fin { top: 1010px; }
+      #p5-our { font-size: 52px; }
+      #p5-resp { font-size: 104px; margin-top: 4px; }
+      #p5-wave { width: 820px; height: 40px; margin-top: 6px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="59.77" data-width="1080" data-height="1920">
+
+      <!-- P0 hook over the site's CC road (0 - 2.5) -->
+      <section id="p0" class="clip" data-start="0" data-duration="2.5" data-track-index="0">
+        <div id="p0-wrap" class="block">
+          <div id="p0-small" class="caps"><span class="w s">The</span> <span class="w s">hidden</span> <span class="w s">drawback</span> <span class="w s">of</span></div>
+          <div id="p0-boxw">
+            <div id="p0-big" class="big">CC ROADS</div>
+            <svg id="p0-fx" viewBox="0 0 1080 900">
+              <g id="p0-dust" fill="#cfc8bb" stroke="#0b0b0b" stroke-width="4"></g>
+              <g id="p0-drops"></g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- P3 Govt. rule: MANDATORY (33.84 - 38.10) -->
+      <section id="p3" class="clip" data-start="33.84" data-duration="4.26" data-track-index="1">
+        <div id="p3-wrap" class="block">
+          <div id="p3-row">
+            <svg width="96" height="96" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-linejoin="round">
+              <g stroke="#0b0b0b" stroke-width="4.2"><path class="gv" d="M3 22h18" /><path class="gv" d="M6 18v-7" /><path class="gv" d="M10 18v-7" /><path class="gv" d="M14 18v-7" /><path class="gv" d="M18 18v-7" /><path class="gv" d="M12 2l8 5H4z" /></g>
+              <g stroke="#ffd21f" stroke-width="2.2"><path class="gv" d="M3 22h18" /><path class="gv" d="M6 18v-7" /><path class="gv" d="M10 18v-7" /><path class="gv" d="M14 18v-7" /><path class="gv" d="M18 18v-7" /><path class="gv" d="M12 2l8 5H4z" /></g>
+            </svg>
+            <div id="p3-gov" class="caps">Govt. rule</div>
+          </div>
+          <div id="p3-wordw">
+            <svg id="p3-rip" viewBox="0 0 900 70" preserveAspectRatio="none"></svg>
+            <div id="p3-word" class="big"><span class="w m">M</span><span class="w m">A</span><span class="w m">N</span><span class="w m">D</span><span class="w m">A</span><span class="w m">T</span><span class="w m">O</span><span class="w m">R</span><span class="w m">Y</span></div>
+          </div>
+          <div id="p3-sub" class="caps">for every new building</div>
+          <div id="p3-check">
+            <svg width="86" height="86" viewBox="0 0 86 86"><circle cx="43" cy="43" r="36" fill="#3d9be0" stroke="#0b0b0b" stroke-width="7" id="p3-cc" /><path id="p3-tick" d="M25 44 L 38 57 L 62 30" fill="none" stroke="#fff4d6" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
+            <div id="p3-rwh" class="en"><span class="w c">Rainwater</span> <span class="w c">harvesting</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P4a the drop drains (42.49 - 46.33) -->
+      <section id="p4" class="clip" data-start="42.49" data-duration="3.84" data-track-index="0">
+        <div id="p4a" class="block">
+          <svg id="p4-drop" viewBox="0 0 300 360">
+            <defs><clipPath id="dropClip"><path d="M150 14 C 150 14, 40 150, 40 230 C 40 300, 92 346, 150 346 C 208 346, 260 300, 260 230 C 260 150, 150 14, 150 14 Z" /></clipPath></defs>
+            <path d="M150 14 C 150 14, 40 150, 40 230 C 40 300, 92 346, 150 346 C 208 346, 260 300, 260 230 C 260 150, 150 14, 150 14 Z" fill="rgba(255,244,214,0.18)" />
+            <g clip-path="url(#dropClip)"><path id="p4-water" d="M0 80 L 300 80 L 300 360 L 0 360 Z" fill="#3d9be0" /></g>
+            <path d="M150 14 C 150 14, 40 150, 40 230 C 40 300, 92 346, 150 346 C 208 346, 260 300, 260 230 C 260 150, 150 14, 150 14 Z" fill="none" stroke="#0b0b0b" stroke-width="16" />
+            <path d="M150 14 C 150 14, 40 150, 40 230 C 40 300, 92 346, 150 346 C 208 346, 260 300, 260 230 C 260 150, 150 14, 150 14 Z" fill="none" stroke="#fff4d6" stroke-width="6" />
+            <path d="M92 220 C 88 250, 98 280, 120 296" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round" opacity="0.7" />
+          </svg>
+          <div id="p4-if" class="en"><span class="w f">If</span> <span class="w f">this</span> <span class="w f">water</span></div>
+          <div id="p4-short" class="big"><span class="w k">RUNS</span> <span class="w k">SHORT</span></div>
+          <div id="p4-govt" class="caps">and the govt. can't supply it</div>
+        </div>
+      </section>
+
+      <!-- P4b what will you do / NO OTHER OPTION (46.33 - 48.80) -->
+      <section id="p4x" class="clip" data-start="46.33" data-duration="2.47" data-track-index="1">
+        <div id="p4b" class="block">
+          <div id="p4-what" class="en"><span class="w q">What</span> <span class="w q">will</span> <span class="w q">you</span> <span class="w q">do</span><span id="p4-q">?</span></div>
+          <div id="p4-no1" class="big"><span class="w n">N</span><span class="w n">O</span>&nbsp;<span class="w n">O</span><span class="w n">T</span><span class="w n">H</span><span class="w n">E</span><span class="w n">R</span></div>
+          <div id="p4-no2" class="big" style="color: var(--cream)"><span class="w n">O</span><span class="w n">P</span><span class="w n">T</span><span class="w n">I</span><span class="w n">O</span><span class="w n">N</span></div>
+        </div>
+      </section>
+
+      <!-- P5 plant trees / use rainwater / OUR RESPONSIBILITY (52.96 - 59.66) -->
+      <section id="p5" class="clip" data-start="52.96" data-duration="6.7" data-track-index="0">
+        <div id="p5-wrap" class="block">
+          <div class="row" id="p5-r1">
+            <svg class="ico" viewBox="0 0 120 120">
+              <path d="M10 112 H110" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" /><path d="M10 112 H110" stroke="#a85a32" stroke-width="7" stroke-linecap="round" />
+              <path id="p5-stem" d="M60 110 C 60 90, 58 70, 60 46" fill="none" stroke="#0b0b0b" stroke-width="14" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+              <path id="p5-stem2" d="M60 110 C 60 90, 58 70, 60 46" fill="none" stroke="#6e9b3a" stroke-width="7" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" />
+              <path id="p5-leafL" d="M60 70 C 40 72, 22 58, 18 36 C 40 34, 58 48, 60 70 Z" fill="#7fb444" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" />
+              <path id="p5-leafR" d="M60 52 C 66 30, 86 16, 106 18 C 104 42, 86 54, 60 52 Z" fill="#7fb444" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" />
+            </svg>
+            <div class="en"><span class="w t1">Plant</span> <span class="w t1">trees</span></div>
+          </div>
+          <div class="row" id="p5-r2">
+            <svg class="ico" viewBox="0 0 120 120">
+              <ellipse id="p5-rp1" cx="60" cy="104" rx="50" ry="12" fill="none" stroke="#3d9be0" stroke-width="6" />
+              <ellipse id="p5-rp2" cx="60" cy="104" rx="50" ry="12" fill="none" stroke="#3d9be0" stroke-width="5" />
+              <path id="p5-drop" d="M60 10 C 60 10, 30 50, 30 70 C 30 88, 44 98, 60 98 C 76 98, 90 88, 90 70 C 90 50, 60 10, 60 10 Z" fill="#3d9be0" stroke="#0b0b0b" stroke-width="7" />
+            </svg>
+            <div class="en"><span class="w t2">Put</span> <span class="w t2">rainwater</span> <span class="w t2">to</span> <span class="w t2">use</span></div>
+          </div>
+        </div>
+        <div id="p5-fin" class="block">
+          <div id="p5-our" class="caps">It's all</div>
+          <div id="p5-resp" class="big"><span class="w o">O</span><span class="w o">U</span><span class="w o">R</span>&nbsp;<span class="w o">R</span><span class="w o">E</span><span class="w o">S</span><span class="w o">P</span><span class="w o">O</span><span class="w o">N</span><span class="w o">S</span><span class="w o">I</span><span class="w o">B</span><span class="w o">I</span><span class="w o">L</span><span class="w o">I</span><span class="w o">T</span><span class="w o">Y</span></div>
+          <svg id="p5-wave" viewBox="0 0 820 40"><path id="p5-wv" d="M10 20 Q 50 0, 90 20 T 170 20 T 250 20 T 330 20 T 410 20 T 490 20 T 570 20 T 650 20 T 730 20 T 810 20" fill="none" stroke="#3d9be0" stroke-width="12" stroke-linecap="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" /></svg>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const DROP = "M0 -34 C 0 -34, -20 -6, -20 8 C -20 20, -11 27, 0 27 C 11 27, 20 20, 20 8 C 20 -6, 0 -34, 0 -34 Z";
+
+      // ---------- P0 HOOK (0 - 2.5): the word drops like a concrete slab, then rain bounces OFF it ----------
+      gsap.utils.toArray("#p0-small .s").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: -26 }, { opacity: 1, y: 0, duration: 0.25, ease }, 0.02 + i * 0.07);
+      });
+      tl.fromTo("#p0-big", { opacity: 0, y: -520, scaleY: 1.25 }, { opacity: 1, y: 0, scaleY: 1, duration: 0.3, ease: "power4.in" }, 0.3);
+      tl.fromTo("#p0-big", { scaleX: 1 }, { keyframes: [{ scaleY: 0.86, scaleX: 1.06, duration: 0.06 }, { scaleY: 1, scaleX: 1, duration: 0.18, ease: "back.out(3)" }] }, 0.6);
+      tl.fromTo("#p0-wrap", { y: 0 }, { keyframes: [{ y: 14, duration: 0.04 }, { y: -5, duration: 0.05 }, { y: 0, duration: 0.06 }] }, 0.6);
+      const dust = document.querySelector("#p0-dust");
+      for (let i = 0; i < 10; i++) {
+        const c = document.createElementNS(NS, "circle"), side = i % 2 ? 1 : -1;
+        c.setAttribute("cx", 540 + side * (300 + (i % 3) * 60)); c.setAttribute("cy", 600); c.setAttribute("r", 14 + (i % 3) * 6);
+        dust.appendChild(c);
+        tl.fromTo(c, { x: 0, y: 0, opacity: 0, scale: 0.4 }, { x: side * (70 + i * 12), y: -30 - (i % 4) * 18, opacity: 0.9, scale: 1, duration: 0.35, ease: "power3.out" }, 0.6);
+        tl.to(c, { opacity: 0, scale: 0.3, duration: 0.25 }, 0.95);
+      }
+      const drops = document.querySelector("#p0-drops");
+      [[300, 0.95], [700, 1.12], [480, 1.3], [860, 1.48], [220, 1.66], [620, 1.82]].forEach(([x, t], i) => {
+        const d = document.createElementNS(NS, "path");
+        d.setAttribute("d", DROP); d.setAttribute("fill", "#7cc4f2"); d.setAttribute("stroke", "#0b0b0b"); d.setAttribute("stroke-width", "5");
+        drops.appendChild(d);
+        const dir = i % 2 ? 1 : -1;
+        tl.fromTo(d, { x, y: 0, opacity: 0, scaleY: 1.3 }, { y: 450, opacity: 1, scaleY: 1.3, duration: 0.22, ease: "power2.in" }, t);
+        // hits the concrete and bounces off (nothing soaks in)
+        tl.to(d, { keyframes: [{ scaleY: 0.6, scaleX: 1.4, duration: 0.05 }, { x: x + dir * 90, y: 360, scaleY: 1, scaleX: 1, rotation: dir * 40, duration: 0.18, ease: "power2.out" }, { x: x + dir * 180, y: 900, opacity: 0, rotation: dir * 80, duration: 0.35, ease: "power2.in" }] }, t + 0.22);
+      });
+      tl.to("#p0-wrap", { opacity: 0, y: 40, filter: "blur(8px)", duration: 0.22, ease: "power2.in" }, 2.26);
+
+      // ---------- P3 MANDATORY (33.84 - 38.10): letters fall like raindrops, each lands with a ripple ----------
+      tl.fromTo("#p3-row .gv", { attr: { "stroke-dasharray": "0 60" } }, { attr: { "stroke-dasharray": "60 0" }, duration: 0.5, stagger: 0.03, ease: "power2.out" }, 33.86);
+      tl.fromTo("#p3-gov", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.3, ease }, 33.95);
+      const rip = document.querySelector("#p3-rip");
+      gsap.utils.toArray("#p3-word .m").forEach((l, i) => {
+        const t = 34.5 + i * 0.06;
+        tl.fromTo(l, { opacity: 0, y: -340, scaleY: 1.7, scaleX: 0.6 }, { opacity: 1, y: 0, scaleY: 1.7, scaleX: 0.6, duration: 0.22, ease: "power2.in" }, t);
+        tl.to(l, { keyframes: [{ scaleY: 0.75, scaleX: 1.2, duration: 0.06 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }] }, t + 0.22);
+        const e = document.createElementNS(NS, "ellipse");
+        e.setAttribute("cx", 50 + i * 100); e.setAttribute("cy", 35); e.setAttribute("rx", 46); e.setAttribute("ry", 12);
+        e.setAttribute("fill", "none"); e.setAttribute("stroke", "#7cc4f2"); e.setAttribute("stroke-width", "6");
+        e.style.transformOrigin = `${50 + i * 100}px 35px`;
+        rip.appendChild(e);
+        tl.fromTo(e, { scale: 0.1, opacity: 1 }, { scale: 1.5, opacity: 0, duration: 0.55, ease: "power2.out" }, t + 0.22);
+      });
+      tl.fromTo("#p3-sub", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease }, 35.3);
+      tl.fromTo("#p3-cc", { scale: 0, transformOrigin: "43px 43px" }, { scale: 1, duration: 0.25, ease: "back.out(3)" }, 36.62);
+      tl.fromTo("#p3-tick", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.3, ease: "power2.out" }, 36.75);
+      gsap.utils.toArray("#p3-rwh .c").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, x: -40, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.3, ease }, 36.66 + i * 0.4);
+      });
+      tl.to("#p3-wrap", { opacity: 0, y: 50, duration: 0.22, ease: "power2.in" }, 37.86);
+
+      // ---------- P4a the drop drains (42.49 - 46.33) ----------
+      tl.fromTo("#p4-drop", { opacity: 0, scale: 0.3, y: -120 }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 42.5);
+      const lv = { y: 60, ph: 0 };
+      const water = document.querySelector("#p4-water");
+      const drawWater = () => {
+        let pts = [];
+        for (let x = 0; x <= 300; x += 20) pts.push(`${x} ${(lv.y + Math.sin(x / 34 + lv.ph) * 7).toFixed(1)}`);
+        water.setAttribute("d", `M${pts.join(" L ")} L 300 360 L 0 360 Z`);
+      };
+      tl.fromTo(lv, { y: 60, ph: 0 }, { y: 330, ph: 16, duration: 3.3, ease: "power1.in", onUpdate: drawWater }, 42.6);
+      tl.fromTo("#p4-water", { attr: { fill: "#3d9be0" } }, { attr: { fill: "#d7262e" } , duration: 0.8, ease: "none" }, 45.0);
+      tl.fromTo("#p4-drop", { rotation: 0 }, { keyframes: [{ rotation: -5, duration: 0.08 }, { rotation: 5, duration: 0.08 }, { rotation: -3, duration: 0.08 }, { rotation: 0, duration: 0.08 }] }, 45.6);
+      gsap.utils.toArray("#p4-if .f").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease }, 42.55 + i * 0.22);
+      });
+      // RUNS SHORT drops in word by word (kam ho gaya 44.64)
+      gsap.utils.toArray("#p4-short .k").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 44.3 + i * 0.3);
+      });
+      tl.fromTo("#p4-govt", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.3, ease }, 45.24);
+      tl.to("#p4a", { opacity: 0, scale: 0.85, y: 40, duration: 0.2, ease: "power2.in" }, 46.12);
+
+      // ---------- P4b (46.33 - 48.80): question swings, then NO OTHER OPTION tracks in from blur ----------
+      gsap.utils.toArray("#p4-what .q").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.22, ease: "back.out(2)" }, 46.34 + i * 0.07);
+      });
+      tl.fromTo("#p4-q", { opacity: 0, rotation: -50 }, { opacity: 1, rotation: 0, duration: 0.6, ease: "elastic.out(1.2, 0.35)" }, 46.62);
+      const ns = gsap.utils.toArray("#p4b .n");
+      ns.forEach((l, i) => {
+        const row = i < 7 ? 0 : 1, idx = row ? i - 7 : i, mid = row ? 2.5 : 3;
+        tl.fromTo(l, { opacity: 0, x: (idx - mid) * 70, filter: "blur(16px)", scale: 1.4 }, { opacity: 1, x: 0, filter: "blur(0px)", scale: 1, duration: 0.42, ease: "power3.out" }, 47.0 + row * 0.18);
+      });
+      tl.fromTo("#p4-no2", { y: 0 }, { keyframes: [{ y: 10, duration: 0.05 }, { y: 0, duration: 0.12, ease: "back.out(3)" }] }, 47.6);
+      tl.to("#p4b", { opacity: 0, filter: "blur(10px)", scale: 1.06, duration: 0.22, ease: "power2.in" }, 48.56);
+
+      // ---------- P5 (52.96 - 59.66): sapling grows, drop lands in a ripple, then the takeaway ----------
+      tl.fromTo("#p5-r1", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease }, 52.97);
+      tl.fromTo(["#p5-stem", "#p5-stem2"], { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.45, ease: "power2.out" }, 53.0);
+      tl.fromTo("#p5-leafL", { scale: 0, rotation: 30, svgOrigin: "60 70" }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 53.3);
+      tl.fromTo("#p5-leafR", { scale: 0, rotation: -30, svgOrigin: "60 52" }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(3)" }, 53.42);
+      tl.to(["#p5-leafL", "#p5-leafR"], { rotation: 6, duration: 0.9, ease: "sine.inOut", yoyo: true, repeat: 4 }, 53.8);
+      gsap.utils.toArray("#p5-r1 .t1").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 53.05 + i * 0.18);
+      });
+      tl.fromTo("#p5-r2", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease }, 53.95);
+      tl.fromTo("#p5-drop", { y: -90, scaleY: 1.3, opacity: 0, svgOrigin: "60 98" }, { y: 0, scaleY: 1.3, opacity: 1, duration: 0.25, ease: "power2.in" }, 53.98);
+      tl.to("#p5-drop", { keyframes: [{ scaleY: 0.8, scaleX: 1.15, duration: 0.06 }, { scaleY: 1, scaleX: 1, duration: 0.2, ease: "back.out(3)" }] }, 54.23);
+      tl.fromTo("#p5-rp1", { scale: 0.2, opacity: 1, svgOrigin: "60 104" }, { scale: 1.2, opacity: 0, duration: 0.7, ease: "power2.out", repeat: 3, repeatDelay: 0.3 }, 54.23);
+      tl.fromTo("#p5-rp2", { scale: 0.2, opacity: 1, svgOrigin: "60 104" }, { scale: 1.2, opacity: 0, duration: 0.7, ease: "power2.out", repeat: 3, repeatDelay: 0.3 }, 54.6);
+      gsap.utils.toArray("#p5-r2 .t2").forEach((w, i) => {
+        tl.fromTo(w, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, 54.0 + i * 0.16);
+      });
+      tl.to(["#p5-r1", "#p5-r2"], { opacity: 0, y: -40, filter: "blur(6px)", duration: 0.2, stagger: 0.05, ease: "power2.in" }, 57.35);
+      tl.fromTo("#p5-our", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease }, 57.7);
+      // center-out letter build
+      const os = gsap.utils.toArray("#p5-resp .o");
+      os.forEach((l, i) => {
+        const d = Math.abs(i - (os.length - 1) / 2);
+        tl.fromTo(l, { opacity: 0, scale: 0, y: 30 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.6)" }, 57.85 + d * 0.035);
+      });
+      tl.fromTo("#p5-wv", { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.6, ease: "power2.inOut" }, 58.3);
+      tl.fromTo("#p5-wave", { x: 0 }, { x: -20, duration: 0.6, ease: "sine.inOut", yoyo: true, repeat: 1 }, 58.6);
+      tl.to("#p5-fin", { opacity: 0, y: -30, duration: 0.2, ease: "power2.in" }, 59.46);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

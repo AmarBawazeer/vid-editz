@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #d7262e; --ink: #0b0b0b; }
+
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      /* darken top and bottom so the text reads; face stays bright */
+      #shade { position: absolute; inset: 0;
+        background:
+          linear-gradient(to bottom, rgba(0,0,0,0.78) 0%, rgba(0,0,0,0.55) 22%, rgba(0,0,0,0) 38%),
+          linear-gradient(to top, rgba(0,0,0,0.85) 0%, rgba(0,0,0,0.6) 30%, rgba(0,0,0,0) 48%); }
+
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 12px var(--ink);
+        paint-order: stroke fill; text-shadow: 0 10px 34px rgba(0,0,0,0.7); line-height: 0.95; text-align: center; }
+      .en { font-family: "LucidaFaxDI", serif; color: var(--cream); -webkit-text-stroke: 7px var(--ink);
+        paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,0.6); text-align: center; }
+
+      /* Top block: inside the 3:4 grid crop (y 240-1680) */
+      #top { top: 350px; }
+      #num { font-size: 190px; color: var(--gold); letter-spacing: 0.02em; }
+      #exc-box { position: relative; margin-top: 4px; }
+      #exc { font-size: 172px; letter-spacing: 0.03em; }
+      #slash { position: absolute; left: -40px; top: -10px; width: calc(100% + 80px); height: 190px; }
+
+      /* Bottom block on the dark suit */
+      #bot { top: 1290px; }
+      #q { font-size: 76px; }
+      #enemy { font-size: 200px; margin-top: 10px; letter-spacing: 0.04em; }
+      #ul { width: 760px; height: 60px; margin-top: -6px; }
+
+      #logo { position: absolute; right: 60px; top: 1680px; width: 190px; height: 190px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.1" data-width="1080" data-height="1920">
+      <img id="bg" src="assets/bg.png" />
+      <div id="shade"></div>
+      
+
+      <div id="top" class="block">
+        <div id="num" class="big">1,000</div>
+        <div id="exc-box">
+          <div id="exc" class="big">EXCUSES</div>
+          <svg id="slash" viewBox="0 0 800 190" preserveAspectRatio="none">
+            <path d="M30 160 C 260 130, 520 70, 770 30" fill="none" stroke="#0b0b0b" stroke-width="44" stroke-linecap="round" />
+            <path d="M30 160 C 260 130, 520 70, 770 30" fill="none" stroke="#d7262e" stroke-width="30" stroke-linecap="round" />
+          </svg>
+        </div>
+      </div>
+
+      <div id="bot" class="block">
+        <div id="q" class="en">Are you your own</div>
+        <div id="enemy" class="big">ENEMY?</div>
+        <svg id="ul" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M6 26 C 80 12, 200 34, 294 16" fill="none" stroke="#e3b04b" stroke-width="9" stroke-linecap="round" /></svg>
+      </div>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>
