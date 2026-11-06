@@ -1,0 +1,13 @@
+{
+  "exported": true,
+  "path": "C:\\Users\\felix\\Videos\\Lumen Recordings\\Felix Reel IMG_0336.mp4",
+  "size_mb": 44.9,
+  "format": "mp4",
+  "size": "1080x1920",
+  "fps": 30,
+  "codec": "avc",
+  "encoded_on": "processor",
+  "note": "The graphics card couldn’t encode this, so the processor did (H.264).",
+  "seconds_of_video": 22.333,
+  "render_seconds": 131.7
+}

@@ -1,0 +1,750 @@
+{
+  "effects": [
+    {
+      "kind": "blur",
+      "name": "Gaussian Blur",
+      "description": "Soften the whole frame",
+      "default_amount": 30
+    },
+    {
+      "kind": "glow",
+      "name": "Glow",
+      "description": "Dreamy highlight bloom",
+      "default_amount": 45
+    },
+    {
+      "kind": "vignette",
+      "name": "Vignette",
+      "description": "Darken the edges",
+      "default_amount": 50
+    },
+    {
+      "kind": "grain",
+      "name": "Film Grain",
+      "description": "Organic 16mm texture",
+      "default_amount": 40
+    },
+    {
+      "kind": "mono",
+      "name": "Monochrome",
+      "description": "Rich black & white",
+      "default_amount": 100
+    },
+    {
+      "kind": "shake",
+      "name": "Camera Shake",
+      "description": "Handheld energy",
+      "default_amount": 35
+    },
+    {
+      "kind": "pulse",
+      "name": "Zoom Pulse",
+      "description": "Beat-synced punch-in",
+      "default_amount": 40
+    },
+    {
+      "kind": "leak",
+      "name": "Light Leak",
+      "description": "Warm drifting flare",
+      "default_amount": 55
+    },
+    {
+      "kind": "rgb",
+      "name": "RGB Split",
+      "description": "Chromatic glitch offset",
+      "default_amount": 30
+    },
+    {
+      "kind": "sharpen",
+      "name": "Sharpen",
+      "description": "Crisp up soft footage",
+      "default_amount": 40
+    },
+    {
+      "kind": "chromaKey",
+      "name": "Chroma Key",
+      "description": "Remove a green or blue screen",
+      "default_amount": 100
+    },
+    {
+      "kind": "lumaKey",
+      "name": "Luma Key",
+      "description": "Drop out the black (or white)",
+      "default_amount": 100
+    },
+    {
+      "kind": "tilt3d",
+      "name": "3D Tilt",
+      "description": "Floating card with depth",
+      "default_amount": 60,
+      "is3d": true
+    },
+    {
+      "kind": "curve3d",
+      "name": "Curved Screen",
+      "description": "Wrap the shot like a cinema screen",
+      "default_amount": 55,
+      "is3d": true
+    },
+    {
+      "kind": "wave3d",
+      "name": "Flag Wave",
+      "description": "Ripples like fabric in the wind",
+      "default_amount": 45,
+      "is3d": true
+    },
+    {
+      "kind": "cube3d",
+      "name": "Photo Cube",
+      "description": "Your shot on a spinning cube",
+      "default_amount": 60,
+      "is3d": true
+    },
+    {
+      "kind": "mirror3d",
+      "name": "Reflection",
+      "description": "Stand on a glossy floor",
+      "default_amount": 60,
+      "is3d": true
+    }
+  ],
+  "transitions": [
+    {
+      "kind": "dissolve",
+      "name": "Cross Dissolve",
+      "description": "Blend smoothly between shots"
+    },
+    {
+      "kind": "dip",
+      "name": "Dip to Black",
+      "description": "Fade out, then in"
+    },
+    {
+      "kind": "flash",
+      "name": "Flash",
+      "description": "Bright white pop on the cut"
+    },
+    {
+      "kind": "slide",
+      "name": "Slide",
+      "description": "Next shot slides over"
+    },
+    {
+      "kind": "push",
+      "name": "Push",
+      "description": "Next shot pushes the last away"
+    },
+    {
+      "kind": "zoom",
+      "name": "Zoom",
+      "description": "Punch in to the next shot"
+    },
+    {
+      "kind": "wipe",
+      "name": "Wipe",
+      "description": "Soft-edged horizontal wipe"
+    },
+    {
+      "kind": "blur",
+      "name": "Blur",
+      "description": "Defocus through the cut"
+    },
+    {
+      "kind": "cube",
+      "name": "Cube",
+      "description": "Rotate to the next face",
+      "is3d": true
+    },
+    {
+      "kind": "flip",
+      "name": "Flip",
+      "description": "Turn the shot over like a card",
+      "is3d": true
+    },
+    {
+      "kind": "door",
+      "name": "Doorway",
+      "description": "Doors swing open onto the next shot",
+      "is3d": true
+    },
+    {
+      "kind": "swing",
+      "name": "Swing In",
+      "description": "Next shot drops in on a hinge",
+      "is3d": true
+    },
+    {
+      "kind": "page",
+      "name": "Page Curl",
+      "description": "Peel the shot away like paper",
+      "is3d": true
+    },
+    {
+      "kind": "warp",
+      "name": "Warp Zoom",
+      "description": "Fly through into the next shot",
+      "is3d": true
+    },
+    {
+      "kind": "shatter",
+      "name": "Shatter",
+      "description": "Burst into pieces",
+      "is3d": true
+    },
+    {
+      "kind": "spin",
+      "name": "3D Spin",
+      "description": "Spin away in depth",
+      "is3d": true
+    }
+  ],
+  "looks": [
+    {
+      "id": "natural",
+      "name": "Natural"
+    },
+    {
+      "id": "cinematic",
+      "name": "Cinematic"
+    },
+    {
+      "id": "golden",
+      "name": "Golden Hour"
+    },
+    {
+      "id": "nordic",
+      "name": "Nordic"
+    },
+    {
+      "id": "vivid",
+      "name": "Vivid"
+    },
+    {
+      "id": "faded",
+      "name": "Faded Film"
+    },
+    {
+      "id": "moody",
+      "name": "Moody"
+    },
+    {
+      "id": "dream",
+      "name": "Dream"
+    },
+    {
+      "id": "noir",
+      "name": "Noir"
+    },
+    {
+      "id": "teal",
+      "name": "Teal Night"
+    }
+  ],
+  "titles": [
+    {
+      "id": "cinematic",
+      "name": "Cinematic",
+      "duration_seconds": 4
+    },
+    {
+      "id": "elegant",
+      "name": "Elegant Serif",
+      "duration_seconds": 4
+    },
+    {
+      "id": "headline",
+      "name": "Bold Headline",
+      "duration_seconds": 3
+    },
+    {
+      "id": "lower-third",
+      "name": "Lower Third",
+      "duration_seconds": 4
+    },
+    {
+      "id": "subtitle",
+      "name": "Subtitle",
+      "duration_seconds": 2.5
+    },
+    {
+      "id": "neon",
+      "name": "Neon Glow",
+      "duration_seconds": 3
+    },
+    {
+      "id": "handwritten",
+      "name": "Handwritten",
+      "duration_seconds": 4
+    },
+    {
+      "id": "3d-chrome",
+      "name": "3D Chrome",
+      "duration_seconds": 4,
+      "is3d": true
+    },
+    {
+      "id": "3d-gold",
+      "name": "3D Gold",
+      "duration_seconds": 4,
+      "is3d": true
+    },
+    {
+      "id": "3d-block",
+      "name": "3D Block",
+      "duration_seconds": 3,
+      "is3d": true
+    },
+    {
+      "id": "chapter",
+      "name": "Chapter",
+      "duration_seconds": 3.5
+    }
+  ],
+  "animations": [
+    {
+      "preset": "none",
+      "name": "None"
+    },
+    {
+      "preset": "fade",
+      "name": "Fade"
+    },
+    {
+      "preset": "rise",
+      "name": "Rise"
+    },
+    {
+      "preset": "drop",
+      "name": "Drop"
+    },
+    {
+      "preset": "pop",
+      "name": "Pop"
+    },
+    {
+      "preset": "zoom",
+      "name": "Zoom"
+    },
+    {
+      "preset": "blur",
+      "name": "Blur"
+    },
+    {
+      "preset": "wipe",
+      "name": "Wipe"
+    },
+    {
+      "preset": "typewriter",
+      "name": "Typewriter",
+      "text_only": true
+    },
+    {
+      "preset": "spin3d",
+      "name": "3D Spin"
+    },
+    {
+      "preset": "flip3d",
+      "name": "3D Flip"
+    }
+  ],
+  "fonts": [
+    {
+      "id": "sans",
+      "name": "Geist"
+    },
+    {
+      "id": "display",
+      "name": "Bricolage Grotesque"
+    },
+    {
+      "id": "serif",
+      "name": "Instrument Serif"
+    },
+    {
+      "id": "mono",
+      "name": "Geist Mono"
+    },
+    {
+      "id": "hand",
+      "name": "Caveat"
+    },
+    {
+      "id": "fraunces",
+      "name": "Fraunces"
+    },
+    {
+      "id": "archivo",
+      "name": "Archivo"
+    },
+    {
+      "id": "syne",
+      "name": "Syne"
+    },
+    {
+      "id": "space-grotesk",
+      "name": "Space Grotesk"
+    }
+  ],
+  "blend_modes": [
+    "normal",
+    "screen",
+    "multiply",
+    "overlay",
+    "soft-light",
+    "lighten",
+    "darken",
+    "color-dodge",
+    "difference"
+  ],
+  "easings": [
+    "linear",
+    "ease",
+    "ease-in",
+    "ease-out",
+    "hold",
+    "sine-in",
+    "sine-out",
+    "sine-in-out",
+    "quad-in",
+    "quad-out",
+    "quad-in-out",
+    "cubic-in",
+    "cubic-out",
+    "cubic-in-out",
+    "quart-in",
+    "quart-out",
+    "quart-in-out",
+    "expo-in",
+    "expo-out",
+    "expo-in-out",
+    "circ-in",
+    "circ-out",
+    "circ-in-out",
+    "back-in",
+    "back-out",
+    "back-in-out",
+    "elastic-out",
+    "bounce-out"
+  ],
+  "motion_presets": [
+    {
+      "id": "ken-burns",
+      "name": "Ken Burns",
+      "group": "camera",
+      "description": "Slow push in with a gentle drift"
+    },
+    {
+      "id": "ken-burns-out",
+      "name": "Ken Burns out",
+      "group": "camera",
+      "description": "Slow pull back with a gentle drift"
+    },
+    {
+      "id": "push-in",
+      "name": "Push in",
+      "group": "camera",
+      "description": "Move in to focus — builds tension"
+    },
+    {
+      "id": "pull-out",
+      "name": "Pull out",
+      "group": "camera",
+      "description": "Move back to reveal the scene"
+    },
+    {
+      "id": "pan-left",
+      "name": "Pan left",
+      "group": "camera",
+      "description": "Glide across to the left"
+    },
+    {
+      "id": "pan-right",
+      "name": "Pan right",
+      "group": "camera",
+      "description": "Glide across to the right"
+    },
+    {
+      "id": "tilt-up",
+      "name": "Tilt up",
+      "group": "camera",
+      "description": "Glide upward"
+    },
+    {
+      "id": "tilt-down",
+      "name": "Tilt down",
+      "group": "camera",
+      "description": "Glide downward"
+    },
+    {
+      "id": "drift",
+      "name": "Drift",
+      "group": "camera",
+      "description": "Barely-there movement that keeps a still alive"
+    },
+    {
+      "id": "slide-in-left",
+      "name": "Slide in ←",
+      "group": "in",
+      "description": "Arrives from the left"
+    },
+    {
+      "id": "slide-in-right",
+      "name": "Slide in →",
+      "group": "in",
+      "description": "Arrives from the right"
+    },
+    {
+      "id": "slide-in-up",
+      "name": "Slide in ↑",
+      "group": "in",
+      "description": "Rises into place"
+    },
+    {
+      "id": "slide-in-down",
+      "name": "Slide in ↓",
+      "group": "in",
+      "description": "Drops into place"
+    },
+    {
+      "id": "pop-in",
+      "name": "Pop in",
+      "group": "in",
+      "description": "Scales up with a little overshoot"
+    },
+    {
+      "id": "fade-in",
+      "name": "Fade in",
+      "group": "in",
+      "description": "Fades up"
+    },
+    {
+      "id": "zoom-in",
+      "name": "Zoom in",
+      "group": "in",
+      "description": "Settles in from slightly larger"
+    },
+    {
+      "id": "drop-in",
+      "name": "Drop in",
+      "group": "in",
+      "description": "Falls in and bounces"
+    },
+    {
+      "id": "spin-in",
+      "name": "Spin in",
+      "group": "in",
+      "description": "Turns into place"
+    },
+    {
+      "id": "slide-out-left",
+      "name": "Slide out ←",
+      "group": "out",
+      "description": "Leaves to the left"
+    },
+    {
+      "id": "slide-out-right",
+      "name": "Slide out →",
+      "group": "out",
+      "description": "Leaves to the right"
+    },
+    {
+      "id": "slide-out-up",
+      "name": "Slide out ↑",
+      "group": "out",
+      "description": "Leaves upward"
+    },
+    {
+      "id": "slide-out-down",
+      "name": "Slide out ↓",
+      "group": "out",
+      "description": "Leaves downward"
+    },
+    {
+      "id": "pop-out",
+      "name": "Pop out",
+      "group": "out",
+      "description": "Shrinks away"
+    },
+    {
+      "id": "fade-out",
+      "name": "Fade out",
+      "group": "out",
+      "description": "Fades away"
+    },
+    {
+      "id": "zoom-out",
+      "name": "Zoom out",
+      "group": "out",
+      "description": "Grows and fades away"
+    },
+    {
+      "id": "punch",
+      "name": "Punch",
+      "group": "emphasis",
+      "description": "A quick punch-in — land it on a beat"
+    },
+    {
+      "id": "pulse",
+      "name": "Pulse",
+      "group": "emphasis",
+      "description": "Two soft beats in scale"
+    },
+    {
+      "id": "shake",
+      "name": "Shake",
+      "group": "emphasis",
+      "description": "A short camera shake that settles"
+    },
+    {
+      "id": "wobble",
+      "name": "Wobble",
+      "group": "emphasis",
+      "description": "A playful rock side to side"
+    }
+  ],
+  "sound_effects": [
+    {
+      "id": "whoosh",
+      "name": "Whoosh",
+      "category": "Transitions",
+      "description": "Fast air sweep for cuts",
+      "duration_seconds": 1
+    },
+    {
+      "id": "swoosh",
+      "name": "Soft swoosh",
+      "category": "Transitions",
+      "description": "Slow, airy pass-by",
+      "duration_seconds": 1.8
+    },
+    {
+      "id": "riser",
+      "name": "Riser",
+      "category": "Transitions",
+      "description": "Tension build into a drop",
+      "duration_seconds": 4
+    },
+    {
+      "id": "impact",
+      "name": "Cinematic impact",
+      "category": "Impacts",
+      "description": "Deep boom with a tail",
+      "duration_seconds": 3
+    },
+    {
+      "id": "hit",
+      "name": "Punch hit",
+      "category": "Impacts",
+      "description": "Tight, punchy accent",
+      "duration_seconds": 0.6
+    },
+    {
+      "id": "heartbeat",
+      "name": "Heartbeat",
+      "category": "Impacts",
+      "description": "Lub-dub, for suspense",
+      "duration_seconds": 1.1
+    },
+    {
+      "id": "pop",
+      "name": "Pop",
+      "category": "UI & accents",
+      "description": "Bubbly pop for text and stickers",
+      "duration_seconds": 0.2
+    },
+    {
+      "id": "click",
+      "name": "Click",
+      "category": "UI & accents",
+      "description": "Crisp interface click",
+      "duration_seconds": 0.08
+    },
+    {
+      "id": "ding",
+      "name": "Ding",
+      "category": "UI & accents",
+      "description": "Clear bell for reveals",
+      "duration_seconds": 2.6
+    },
+    {
+      "id": "success",
+      "name": "Success",
+      "category": "UI & accents",
+      "description": "Rising three-note chime",
+      "duration_seconds": 1.8
+    },
+    {
+      "id": "notify",
+      "name": "Notification",
+      "category": "UI & accents",
+      "description": "Two-tone message ping",
+      "duration_seconds": 1.2
+    },
+    {
+      "id": "shutter",
+      "name": "Camera shutter",
+      "category": "UI & accents",
+      "description": "Mechanical snap for photos",
+      "duration_seconds": 0.4
+    },
+    {
+      "id": "glitch",
+      "name": "Glitch",
+      "category": "Transitions",
+      "description": "Digital stutter for tech edits",
+      "duration_seconds": 0.7
+    },
+    {
+      "id": "drone",
+      "name": "Tension drone",
+      "category": "Atmosphere",
+      "description": "Dark bed for suspense (loops)",
+      "duration_seconds": 8
+    },
+    {
+      "id": "wind",
+      "name": "Wind",
+      "category": "Atmosphere",
+      "description": "Outdoor wind bed (loops)",
+      "duration_seconds": 10
+    }
+  ],
+  "canvas_presets": [
+    {
+      "id": "landscape",
+      "name": "Landscape",
+      "size": "1920x1080",
+      "use": "16:9 · YouTube, TV"
+    },
+    {
+      "id": "vertical",
+      "name": "Vertical",
+      "size": "1080x1920",
+      "use": "9:16 · Reels, TikTok, Shorts"
+    },
+    {
+      "id": "square",
+      "name": "Square",
+      "size": "1080x1080",
+      "use": "1:1 · Feed posts"
+    },
+    {
+      "id": "portrait",
+      "name": "Portrait",
+      "size": "1080x1350",
+      "use": "4:5 · Instagram feed"
+    },
+    {
+      "id": "uhd",
+      "name": "4K UHD",
+      "size": "3840x2160",
+      "use": "16:9 · 3840 × 2160"
+    },
+    {
+      "id": "cinema",
+      "name": "Cinema",
+      "size": "2560x1072",
+      "use": "2.39:1 · 2560 × 1072"
+    }
+  ]
+}

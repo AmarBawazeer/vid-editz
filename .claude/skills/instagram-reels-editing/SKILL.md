@@ -5,6 +5,8 @@ description: How to edit Instagram Reels (9:16 vertical short-form) in DaVinci R
 
 # Instagram Reels editing
 
+Editing now happens in Lumen: wherever this says Resolve, follow the mapping in `lumen-editing`. The rules themselves are unchanged.
+
 Researched 2026-10-13. Instagram changes limits often, so re-check anything marked *(verify)* before relying on it.
 
 ## 1. Specs

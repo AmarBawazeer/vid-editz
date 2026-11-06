@@ -1,0 +1,59 @@
+{
+  "skills": [
+    {
+      "name": "blender-3d",
+      "description": "Use for anything rendered in Blender — 3D titles, 3D backgrounds, product shots, abstract loops and custom bpy scenes (render_3d_title, render_3d_background, render_blender_script, blender_live) — so 3D looks lit and shot by a professional, not like a default render.",
+      "source": "builtin"
+    },
+    {
+      "name": "color-grading",
+      "description": "Use when grading or matching colour, building a look, fixing white balance or exposure, or making shots feel consistent — how to grade with Lumen's tools like a colourist.",
+      "source": "builtin"
+    },
+    {
+      "name": "generation-prompts",
+      "description": "Use before generating images or video (generate_image, generate_video, Blender renders) — how to write prompts that produce cinematic, specific results instead of the generic AI look.",
+      "source": "builtin"
+    },
+    {
+      "name": "hyperframes-compositions",
+      "description": "Use when writing a custom HyperFrames composition (render_hyperframes_html) — the page structure Lumen needs, the fonts and GSAP plugins available, and techniques for crafted, frame-exact motion.",
+      "source": "builtin"
+    },
+    {
+      "name": "motion-design-craft",
+      "description": "Use for any title, lower third, kinetic type, intro, end card, motion graphic or HyperFrames composition — the craft rules that keep it from looking like generic AI video.",
+      "source": "builtin"
+    },
+    {
+      "name": "motion-graphic-styles",
+      "description": "Use when a motion graphic, intro, explainer, ident or animated sequence should have a recognisable look — flat vector, line art, isometric, shape morph, Bauhaus, sticker explainer or variety captions — or when you have to choose a look. How to pick one style and hold it from the first frame to the last.",
+      "source": "builtin"
+    },
+    {
+      "name": "motion-graphic-styles-textured",
+      "description": "Use when a motion graphic should have a textured, retro or rendered look — frame-by-frame line boil, collage cut-out, liquid, synthwave / VHS, aurora glass, pixel art, HUD / sci-fi interface or soft 3D render. The rules that make each one read as that style, and what breaks it.",
+      "source": "builtin"
+    },
+    {
+      "name": "screen-recording",
+      "description": "Use when recording a screen, a window or a game with Lumen and cutting the result — demos, tutorials, gameplay, or filming a GS Cinematic Studio take live.",
+      "source": "builtin"
+    },
+    {
+      "name": "short-form-editing",
+      "description": "Use when cutting Reels, TikToks, Shorts or any vertical / social edit — hooks, pacing, captions, reframing and retention.",
+      "source": "builtin"
+    },
+    {
+      "name": "sound-and-music",
+      "description": "Use when mixing dialogue, music and sound effects, ducking, cleaning up voices, setting loudness, or choosing and generating music and SFX.",
+      "source": "builtin"
+    },
+    {
+      "name": "text-behind-subject",
+      "description": "Use for text behind a person or object, cut-outs, putting someone on a new background, or removing a person — how to make the effect read and look intentional (cut_out_subject).",
+      "source": "builtin"
+    }
+  ]
+}

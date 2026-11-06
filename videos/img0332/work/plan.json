@@ -1,0 +1,152 @@
+{
+ "fps": 30,
+ "cuts": [
+  [
+   167,
+   186
+  ],
+  [
+   341,
+   352
+  ],
+  [
+   435,
+   452
+  ],
+  [
+   578,
+   590
+  ]
+ ],
+ "head": 26,
+ "tail": 615,
+ "pieces": [
+  {
+   "src_in": 26,
+   "src_out": 167
+  },
+  {
+   "src_in": 186,
+   "src_out": 341
+  },
+  {
+   "src_in": 352,
+   "src_out": 435
+  },
+  {
+   "src_in": 452,
+   "src_out": 578
+  },
+  {
+   "src_in": 590,
+   "src_out": 615
+  }
+ ],
+ "end": 530,
+ "outro_at": 522,
+ "zooms": [
+  {
+   "frame": 0,
+   "scale": 1.0
+  },
+  {
+   "frame": 76,
+   "scale": 1.18
+  },
+  {
+   "frame": 141,
+   "scale": 1.0
+  },
+  {
+   "frame": 227,
+   "scale": 1.22
+  },
+  {
+   "frame": 296,
+   "scale": 1.12
+  },
+  {
+   "frame": 338,
+   "scale": 1.28
+  },
+  {
+   "frame": 379,
+   "scale": 1.0
+  },
+  {
+   "frame": 446,
+   "scale": 1.2
+  },
+  {
+   "frame": 505,
+   "scale": 1.3
+  }
+ ],
+ "gfx": [
+  {
+   "id": "P0_Felicity",
+   "start": 2,
+   "end": 44
+  },
+  {
+   "id": "P1_Corner",
+   "start": 44,
+   "end": 140
+  },
+  {
+   "id": "P2_Inside",
+   "start": 141,
+   "end": 227
+  },
+  {
+   "id": "P3_Size",
+   "start": 227,
+   "end": 294
+  },
+  {
+   "id": "P4_Fast",
+   "start": 338,
+   "end": 377
+  },
+  {
+   "id": "P5_Deadline",
+   "start": 379,
+   "end": 446
+  },
+  {
+   "id": "P6_RatesUp",
+   "start": 446,
+   "end": 504
+  }
+ ],
+ "broll": [
+  {
+   "id": "SiteFlag",
+   "start": 338,
+   "end": 362,
+   "file": "videos/img0332/work/site/flags-excavator-distance-0178.mp4",
+   "in": 60
+  },
+  {
+   "id": "SiteMixer",
+   "start": 362,
+   "end": 389,
+   "file": "videos/img0332/work/site/concrete-mixer-workers-0182.mp4",
+   "in": 90
+  },
+  {
+   "id": "SitePillar",
+   "start": 389,
+   "end": 415,
+   "file": "videos/img0332/work/site/workers-setting-pillar-0183.mp4",
+   "in": 90
+  },
+  {
+   "id": "SitePipe",
+   "start": 415,
+   "end": 441,
+   "file": "videos/img0332/work/site/pipe-laid-in-trench-0202.mp4",
+   "in": 15
+  }
+ ]
+}

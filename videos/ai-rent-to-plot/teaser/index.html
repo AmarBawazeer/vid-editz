@@ -1,0 +1,135 @@
+<!doctype html><html><head><meta charset="utf-8"><meta data-composition-id="main" data-width="1080" data-height="1920">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<style>
+@font-face { font-family: LucidaFaxDI; src: url(assets/fonts/LucidaFax-DemiboldItalic.ttf); }
+@font-face { font-family: Spartan; src: url(assets/fonts/LeagueSpartan-ExtraBold.ttf); }
+@font-face { font-family: SpartanBlack; src: url(assets/fonts/LeagueSpartan-Black.ttf); }
+@font-face { font-family: Pinyon; src: url(assets/fonts/PinyonScript-Regular.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; }
+:root { --y: #ffd21f; --c: #fff4d6; --r: #ff3b47; --k: #0b0b0b; }
+.row { position: absolute; left: 0; right: 0; text-align: center; opacity: 0; white-space: nowrap; }
+.en { font-family: LucidaFaxDI, "Nirmala UI", serif; color: var(--y); -webkit-text-stroke: 8px var(--k); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(0,0,0,.55); line-height: 1.1; }
+.caps { font-family: Spartan, sans-serif; color: var(--c); letter-spacing: .14em; text-transform: uppercase; -webkit-text-stroke: 6px var(--k); paint-order: stroke fill; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
+.big { font-family: SpartanBlack, "Nirmala UI", "Segoe UI", sans-serif; color: var(--y); -webkit-text-stroke: 11px var(--k); paint-order: stroke fill; text-shadow: 0 8px 26px rgba(0,0,0,.6); line-height: 1; letter-spacing: -.01em; }
+.script { font-family: Pinyon, cursive; color: var(--y); -webkit-text-stroke: 5px var(--k); paint-order: stroke fill; text-shadow: 0 8px 26px rgba(0,0,0,.6); line-height: 1; }
+.cream { color: var(--c); }
+.ch { display: inline-block; }
+.odo { display: inline-flex; align-items: flex-start; line-height: 1.2; }
+.dg { display: inline-block; height: 1.2em; overflow: hidden; vertical-align: top; padding: 0 .1em; margin: 0 -.1em;
+  -webkit-mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); mask-image: linear-gradient(transparent, #000 13%, #000 87%, transparent); }
+.dg > span { display: block; } .dg > span > b { display: block; height: 1.2em; line-height: 1.2em; font-weight: inherit; text-align: center; }
+svg.full { position: absolute; left: 0; top: 0; overflow: visible; }
+</style></head><body>
+<div class="clip" data-start="0" data-duration="16.2" data-track-index="0">
+<svg class="full" width="1080" height="1920" viewBox="0 0 1080 1920"><g id="g"></g></svg>
+
+<!-- 1 hook (music only) -->
+<div id="h1" class="row big" style="top:520px;font-size:176px">10 YEARS</div>
+<div id="h2" class="row en" style="top:730px;font-size:128px">of rent.</div>
+<div id="h3" class="row caps" style="top:930px;font-size:62px">still nothing</div>
+<div id="h4" class="row en" style="top:1010px;font-size:118px">of your <span style="color:var(--c)">own?</span></div>
+
+<!-- 2 place: "Felicity, Shadnagar mein" -->
+<div id="p1" class="row script" style="top:560px;font-size:270px">Felicity</div>
+<div id="p2" class="row en cream" style="top:880px;font-size:80px">Edulapally, Shadnagar</div>
+<div id="p3" class="row caps" style="top:1000px;font-size:44px">behind symbiosis college</div>
+<!-- corner plot 19.5 -->
+<div id="c1" class="row caps" style="top:880px;font-size:66px">corner plot</div>
+<div id="c2" class="row big" style="top:980px;font-size:175px">₹<span id="odo195">19.5</span> LAKH</div>
+
+<!-- 3 inside plots 18 lakh, 150 gaj -->
+<div id="i1" class="row caps" style="top:560px;font-size:66px">inside plots</div>
+<div id="i2" class="row big" style="top:670px;font-size:160px">₹<span id="odo18">18</span> LAKH</div>
+<div id="i3" class="row caps" style="top:1010px;font-size:64px">150 gaj plots</div>
+
+<!-- 4 call now, come quickly -->
+<div id="k1" class="row big" style="top:640px;font-size:148px">CALL NOW</div>
+<div id="k2" class="row en" style="top:860px;font-size:116px">come quickly</div>
+
+<!-- 5 tagline -->
+<div id="t1" class="row en" style="top:1000px;font-size:168px">AAJAIYE</div>
+<div id="t2" class="row en" style="top:1190px;font-size:168px">LELIJIYE</div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg", tl = gsap.timeline({ paused: true });
+const el = (t, a, p) => { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; };
+const G = () => document.querySelector("#g");
+const line = (d, c = "#fff4d6", w = 6, g = G()) => [["#0b0b0b", w + 8], [c, w]].map(([s, sw]) => el("path", { d, fill: "none", stroke: s, "stroke-width": sw, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1 }, g));
+const draw = (p, t, d = .45, e = "power3.inOut") => tl.to(p, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: e }, t);
+const undraw = (p, t, d = .2) => tl.to(p, { opacity: 0, duration: d, ease: "power3.in" }, t);
+const wipe = (s, t, d = .5) => tl.fromTo(s, { opacity: 1, clipPath: "inset(-30% 106% -30% -6%)" }, { clipPath: "inset(-30% -6% -30% -6%)", duration: d, ease: "expo.out" }, t);
+const rise = (s, t, d = .5) => tl.fromTo(s, { opacity: 1, clipPath: "inset(100% -6% -30% -6%)", y: 40 }, { clipPath: "inset(-30% -6% -30% -6%)", y: 0, duration: d, ease: "expo.out" }, t);
+const pop = (s, t) => tl.fromTo(s, { scale: 1 }, { keyframes: [{ scale: 1.08, duration: .07, ease: "power2.out" }, { scale: 1, duration: .22, ease: "power2.inOut" }] }, t);
+const out = (s, t) => tl.to(s, { opacity: 0, y: -16, duration: .18, ease: "power3.in", stagger: { each: .02, from: "end" } }, t);
+function letters(sel, t, each = .035, from = 1.7) {
+  const host = document.querySelector(sel); const parts = [];
+  const walk = (node) => { [...node.childNodes].forEach((c) => {
+    if (c.nodeType === 3) { const f = document.createDocumentFragment(); [...c.textContent].forEach((ch) => { const s = document.createElement("span"); s.className = "ch"; s.textContent = ch === " " ? " " : ch; f.appendChild(s); parts.push(s); }); c.replaceWith(f); }
+    else walk(c); }); };
+  walk(host);
+  tl.set(host, { opacity: 1 }, t);
+  tl.fromTo(parts, { opacity: 0, scale: from, y: -30, filter: "blur(8px)" }, { opacity: 1, scale: 1, y: 0, filter: "blur(0px)", duration: .34, ease: "back.out(2.2)", stagger: each }, t);
+}
+const slam = (s, t, from = 2.2) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { scale: from, filter: "blur(10px)" }, { scale: 1, filter: "blur(0px)", duration: .32, ease: "power4.out" }, t); };
+// script logo: written on left to right, with a soft glow pulse at the end
+const write = (s, t, d = .9) => { tl.set(s, { opacity: 1 }, t); tl.fromTo(s, { clipPath: "inset(-20% 100% -20% -2%)" }, { clipPath: "inset(-20% -2% -20% -2%)", duration: d, ease: "power2.inOut" }, t); };
+function odo(sel, str, land, roll = .55, stagger = .07) {
+  const host = document.querySelector(sel); host.classList.add("odo"); host.innerHTML = "";
+  const cols = [];
+  [...str].forEach((ch) => { const s = document.createElement("span");
+    if (/[0-9]/.test(ch)) { s.className = "dg"; const strip = document.createElement("span"); const n = +ch;
+      for (let k = 0; k <= 10 + n; k++) { const b = document.createElement("b"); b.textContent = k % 10; strip.appendChild(b); }
+      s.appendChild(strip); cols.push([strip, 10 + n]); } else { s.textContent = ch; }
+    host.appendChild(s);
+    if (s.className === "dg") { const m = document.createElement("span"); m.textContent = ch; host.appendChild(m);
+      const fz = parseFloat(getComputedStyle(host).fontSize);
+      s.style.width = (m.getBoundingClientRect().width + .2 * fz) + "px"; host.removeChild(m); } });
+  const fs = parseFloat(getComputedStyle(host).fontSize) * 1.2, last = cols.length - 1;
+  cols.forEach(([strip, n], i) => tl.fromTo(strip, { y: 0 }, { y: -n * fs, duration: roll + (last - i) * stagger, ease: "power3.out" }, land - roll - (last - i) * stagger));
+}
+
+// ---------- 1 hook (0.1-2.9), music only ----------
+letters("#h1", 0.10, .045, 1.9);
+rise("#h2", 0.55, .45);
+const strike = line("M300 812 Q540 790 780 806", "#ff3b47", 12); draw(strike, 0.95, .28, "power2.out");
+wipe("#h3", 1.35, .45);
+rise("#h4", 1.6, .5); pop("#h4", 2.05);
+out(["#h1", "#h2", "#h3", "#h4"], 2.72); undraw(strike, 2.72);
+
+// ---------- 2 place: "Felicity" 3.08, "Shadnagar" 3.66 ----------
+const pin = line("M540 530 C500 478 470 450 470 412 A70 70 0 1 1 610 412 C610 450 580 478 540 530 Z", "#ffd21f", 8);
+const dot = line("M540 388 m-20 0 a20 20 0 1 0 40 0 a20 20 0 1 0 -40 0", "#ffd21f", 7);
+draw(pin, 3.0, .5); draw(dot, 3.3, .3);
+write("#p1", 3.05, .9); pop("#p1", 3.95);
+rise("#p2", 3.62, .5);
+rise("#p3", 4.05, .45);
+// corner plot: "corner" 4.48, "19.5" 7.02
+out(["#p2", "#p3"], 4.38);
+wipe("#c1", 4.5, .45);
+tl.set("#c2", { opacity: 1 }, 6.3); tl.fromTo("#c2", { y: 60, filter: "blur(8px)" }, { y: 0, filter: "blur(0px)", duration: .45, ease: "expo.out" }, 6.3);
+odo("#odo195", "19.5", 7.1, .7); pop("#c2", 7.1);
+out(["#p1", "#c1", "#c2"], 7.6); [pin, dot].forEach((p) => undraw(p, 7.6));
+
+// ---------- 3 inside plots: "andar" 8.36, "18" 9.72, "150 gaz" 11.81 ----------
+wipe("#i1", 8.35, .45);
+tl.set("#i2", { opacity: 1 }, 9.25); tl.fromTo("#i2", { y: 60, filter: "blur(8px)" }, { y: 0, filter: "blur(0px)", duration: .45, ease: "expo.out" }, 9.25);
+odo("#odo18", "18", 9.85, .6); pop("#i2", 9.85);
+const plot = line("M200 990 H880 V1102 H200 Z", "#fff4d6", 5); draw(plot, 11.75, .5);
+wipe("#i3", 11.85, .45);
+out(["#i1", "#i2", "#i3"], 12.85); undraw(plot, 12.85);
+
+// ---------- 4 call now: "call" 13.24, "jaldi se" 13.77 ----------
+slam("#k1", 13.22, 2.0);
+rise("#k2", 13.78, .45);
+out(["#k1", "#k2"], 14.3);
+
+// ---------- 5 tagline: "aa jaaye" 14.48, "le lijiye" 14.84 ----------
+letters("#t1", 14.47, .035, 1.8);
+letters("#t2", 14.83, .035, 1.8);
+pop(["#t1", "#t2"], 15.25);
+out(["#t1", "#t2"], 15.85);
+
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

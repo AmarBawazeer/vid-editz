@@ -1,0 +1,25 @@
+IMG_0359 cover: paper-collage, "YOUR ATTITUDE SHOWS YOUR / ALTITUDE"
+Made by session larp-5b. Regenerate with make_cover.py (it also renders scan/preview.png with headless Chrome: bg + back + cutout + front, with the logo box and the 3:4 grid lines drawn on).
+
+LAYER ORDER (bottom -> top)
+1. bg.png              mountain peaks above clouds, frame at 6.0 s of assets/stock/video/mountain_peaks_above_clouds_pexels-7593613.mp4
+                       (scaled to 1219x2112, crop 1080x1920 at x70 y150). Ungraded: apply the user's grade here (vignette 0).
+2. cover_back.html     top darkening gradient, warm yellow glow behind him, faint cream halftone; paper mountain + red flag (x 742-1070, y 204-600);
+                       taped cream note "YOUR ATTITUDE SHOWS YOUR" (x 64-828, y 352-444, -2.5 deg, red marker underline under ATTITUDE);
+                       giant ALTITUDE in yellow paper cut-out letters (League Spartan Black 232 px, baseline y 626, letters ~y 455-640);
+                       marker sparkles; two loose paper scraps (left y 980-1040, right y 1120-1176).
+3. abid_cut.png        rembg cutout (birefnet-portrait, alpha eroded 3 px + blur 1.2) of IMG_0359_h264.mp4 at 21.4 s, scaled to 1080x1920.
+                       Apply the user's grade (vignette 0).
+4. cover_front.html    taped "JUST / DO IT." note left of his head (x 46-356, y 736-896, -6 deg);
+                       taped strip "Efforts never fail." in red marker (x 108-832, y 1560-1664, +1.8 deg).
+5. Felix logo          top-right free box x 780-1030, y 722-872 (right of his head, just under the word).
+
+CUTOUT PLACEMENT
+- Face in abid_cut.png (source frame 21.4 s, 1080x1920): centre ≈ (440, 840); face box ≈ x 330-560, y 680-1000; hair top y ≈ 668.
+- Designed for: scale 1.15, face centre at (540, 822) on the cover.
+  = top-left of the scaled 1242x2208 image at (34, -144).
+  In Lumen centre-origin transform terms (like step8_cover_v2.py): x = 540-540-(440-540)*1.15 = +115, y = 822-960-(840-960)*1.15 = 0
+  -> transform {scale: 1.15, x: 115, y: 0}. Check against scan/preview.png: head top should sit just under the letters (≈ y 630).
+- Hands land ≈ x 235-436 / 839-1012, y 1243-1590; nothing in front covers them or the face.
+
+GRID (1080x1440, y 240-1680): word, note, JUST DO IT, logo box and the bottom strip all fit; only the flag tip (y 204) pokes above 240, which is decorative.

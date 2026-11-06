@@ -1,0 +1,13 @@
+- [Higgsfield plugin](higgsfield-plugin.md) — CLI at ~/bin/higgsfield.exe, logged in 2026-11-04, free plan with 0 credits; prices + draft-first plan inside
+- [Cover every cut](cover-every-cut.md) — hide all cuts with transitions, zooms or B-roll so the video plays smooth
+- [Reel standard kit](reel-standard-kit.md) — always text-behind + person in circle, new B-roll every reel, keep upgrading motion graphics
+- [User colour grade](user-colour-grade.md) — apply the user's Lumen grade to footage, B-roll, circle (no vignette) and cover on every reel
+- [Caption and thumbnail](caption-and-thumbnail.md) — every reel delivers post caption + cover, shown in the final message; hashtags always start #FelixRealEstate #Hyderabad
+- [Felix contact number](felix-contact-number.md) — +91 76759 55576 + DM line ONLY on ad reels, never on talks/opinion reels (Call; WhatsApp unconfirmed)
+- [Felix tagline](felix-tagline.md) — AAJAIYE LELIJIYE: never translated, ALL CAPS, one word each, in reel + post captions
+- [Sessions own their work](sessions-own-their-work.md) — never relay or cancel another session's tasks; only coordinate Lumen access
+- [Cover design standard](cover-design-standard.md) — covers = rembg cutout + new bg + hook word behind head + badges; never frame+text
+- [No women in B-roll](broll-no-women.md) — never pick B-roll featuring women (user, 2026-11-04)
+- [Editorial style, not Gen Z](editorial-style-not-genz.md) — yellow/stroked/sticker pop-ups rejected 2026-11-04; use the editorial-motion-graphics kit (Fraunces + Geist + gold hairlines) on every reel
+- [Real photo overlays](real-photo-overlays.md) — graphics use real photo cut-outs as overlays, never emojis/icons/line icons (2026-11-05)
+- [Calm subtle music](music-calm-subtle.md) — soft piano/ambient only, never funky/groove/hip-hop; low under the voice (2026-11-05)

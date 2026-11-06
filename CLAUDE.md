@@ -1,5 +1,9 @@
 # Video editor notes (this machine)
 
+## Editor = Lumen (user rule, 2026-11-02)
+- All edits now happen in **Lumen** (desktop app, Mas-Inx, v1.6.2, `C:\Program Files\Lumen`), driven through its MCP server. Read `.claude/skills/lumen-editing` first: it maps every Resolve step below to Lumen. The way of working is unchanged.
+- Every note below that says Resolve, Text+, Fusion, DRT, CDL or the .drp stays as history and method. Where it conflicts with `lumen-editing`, follow `lumen-editing`. "Editable Resolve timeline" means a saved layered `.lumen` project.
+
 ## Machine
 - Windows 11, Git Bash. ffmpeg 9.0.2 + uv 0.13 installed via winget, but the WinGet\Links aliases are NOT visible to Git Bash: always `source scripts/env.sh` (sets PATH to the package bin folders, PYTHONUTF8, HF_HUB_DISABLE_SYMLINKS, $VPY).
 - WhisperX venv: ~/.cache/video-editor/whisperx-venv (python at Scripts/python.exe). torch is CPU build (2.8.0+cpu); transcription runs CPU int8 (GPU is RTX 3050 Laptop, 4 GB VRAM — CUDA torch not installed).
@@ -44,7 +48,7 @@
 - Playbooks in .claude/skills/: `land-marketing-video` (story, Hyderabad specifics, style guide, plot/map graphics), `instagram-reels-editing` (9:16 specs, safe zones, retention, Hindi/Urdu → English captions, music) and `stock-broll-sourcing` (sites that work from here, search terms, preview → pick → file).
 - Internet use for B-roll, music, SFX, icons, fonts and maps is pre-approved. Downloads go in assets/stock/{video,music,sfx}/, logged in assets/stock/SOURCES.tsv.
 - `assets/reels_safe_zone_1080x1920.png`: transparent safe-zone guide (red = UI-covered, yellow = 3:4 grid-cover crop). Put it on a disabled top track; never render it.
-- The client is **Felix Real Estate** (presenter: Abid Razvi, Managing Director). **Every reel** gets the Felix logo bug and the Felix outro from `assets/brand/` (placement in `land-marketing-video` §6). Pop-up texts must be motion graphics, never text on a box (house style: `land-marketing-video` §5a).
+- The client is **Felix Real Estate** (presenter: Abid Razvi, Managing Director). **Every reel** gets the Felix logo bug and the Felix outro from `assets/brand/` (placement in `land-marketing-video` §6). Pop-up texts must be motion graphics, never text on a box, and since 2026-11-04 they follow the **editorial system** (`.claude/skills/editorial-motion-graphics`: ivory Fraunces serif, tracked Geist labels, gold hairlines, masked reveals, soft scrims; kit `scripts/editorial_mg.py`). The yellow League Spartan / Lucida Fax look with black strokes, stickers and slaps was rejected as "genz vibe" (`land-marketing-video` §5b).
 ## Finished reels 02-06 (all uploaded; footage, work files, renders and used B-roll cleaned out 2026-10-18 → Recycle Bin)
 - Kept as templates: the HyperFrames source (index.html, no renders) of every pop-up/cover project in `videos/`. Start a new reel's pop-ups by copying one, then change the animation language. **The user's final reels use these HyperFrames overlays (alpha .mov on its own track), not Fusion GFX timelines.**
   - `reel02-popups` (first template) · `excuses-popups` · `sayno-popups` (balance, crash chart + glitch, decode scramble, NO stamp, loop flip) · `rain-popups` (water language: raindrop letters + ripples, draining drop gauge, tracking-in, sapling/drop icons) · `rain-explainers` (illustrated cross-section diagrams: CC-road runoff, farmhouse harvesting) · `dilse-popups` (line art: self-drawing heart/head icons, needle gauge, ECG, circuit traces, YES/NO toggle).

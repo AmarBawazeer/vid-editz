@@ -1,0 +1,29 @@
+{
+  "name": "NEWREEL",
+  "note": "date + topic + footage",
+  "project": "RESOLVE PROJECT NAME",
+  "source_timeline": "Timeline 1",
+  "timeline": "NEWREEL",
+  "fps": 30,
+  "reel_end": 900,
+  "outro": {"src": 2, "frames": 168},
+  "logo": "black",
+  "safe_zone": true,
+  "ref": "work/ref_full.mp4",
+  "broll": [
+    {"file": "broll/b1_example.mov", "src": 0, "frames": 60, "record": 120, "why": "which line it covers"},
+    {"clip": "IMG_0001.MOV", "src": 27, "frames": 10, "record": 300, "transform": {"ZoomX": 2.0, "ZoomY": 2.0, "Pan": 100, "Tilt": 50}, "why": "user's clip from the media pool, punched in"}
+  ],
+  "overlays": [
+    {"track": "Behind", "file": "renders/newreel_behind_v1.mov", "record": 0},
+    {"track": "Cutout", "file": "renders/cutout_v1.mov", "ranges": [[90, 174]]},
+    {"track": "Pop-ups", "file": "renders/newreel_front_v1.mov", "record": 0},
+    {"track": "Face circle", "file": "renders/newreel_circle_v1.mov", "record": 0}
+  ],
+  "audio_dir": "sfx",
+  "music": null,
+  "sfx": [
+    {"name": "hook", "file": "whoosh.mp3", "hit": 0.40, "db": -40, "why": "first pop-up lands"},
+    {"name": "outro", "file": "air_whoosh.mp3", "hit": 29.66, "db": -38, "why": "the end card fades in"}
+  ]
+}

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "MontBlk"; src: url("assets/fonts/Montserrat-Black.ttf"); font-weight: 900; }
+      @font-face { font-family: "MontXB"; src: url("assets/fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "MontSB"; src: url("assets/fonts/Montserrat-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "GreatVibes"; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #14110c; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --gold: #f0be4c; --cream: #fff4d6; --ink: #14110c;
+        --sh: 0 2px 3px rgba(0,0,0,.9), 0 4px 14px rgba(0,0,0,.8), 0 10px 36px rgba(0,0,0,.6); }
+      /* Reel cover, 1080x1920. A real topic image behind the speaker (or the blurred footage), hook on top, speaker cutout, payoff under him.
+         All text inside x 70-1010 (Instagram crops the sides on iPhones). Rewrite the words, then fit the cutout (see #subject). */
+      #bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover;
+        filter: brightness(0.78) saturate(0.95); }
+      #tint { position: absolute; inset: 0;
+        background: linear-gradient(to bottom, rgba(20,17,12,0.95) 0%, rgba(20,17,12,0.82) 30%, rgba(20,17,12,0.25) 48%, rgba(20,17,12,0.2) 60%, rgba(20,17,12,0.96) 80%); }
+
+      .row { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+      .lab { font-family: "MontSB", sans-serif; font-weight: 600; font-size: 32px; letter-spacing: .3em; padding-left: .3em;
+        color: var(--cream); text-shadow: var(--sh); display: flex; justify-content: center; align-items: center; gap: 22px; }
+      .hair { width: 30px; height: 2px; background: linear-gradient(90deg, rgba(240,190,76,0), var(--gold)); }
+      .hair.r { background: linear-gradient(90deg, var(--gold), rgba(240,190,76,0)); }
+      .lab .g { color: var(--gold); }
+
+      /* gradient words: the gradient wrapper stays outside the shadowed copy (background-clip + text-shadow = black) */
+      .big { font-family: "MontBlk", sans-serif; font-weight: 900; }
+      .gw { position: relative; display: inline-block; }
+      .gw .under { position: absolute; left: 0; top: 0; color: rgba(0,0,0,0.55); text-shadow: 0 6px 18px rgba(0,0,0,.75), 0 16px 60px rgba(0,0,0,.6); }
+      .gw .over { position: relative; -webkit-background-clip: text; background-clip: text; color: transparent;
+        background-image: linear-gradient(to bottom, #fbe3a0 0%, #f0be4c 52%, #b9862a 100%); }
+      #only { top: 372px; font-size: 62px; color: var(--cream); text-shadow: var(--sh); letter-spacing: .01em; }
+      #left { top: 446px; font-size: 118px; letter-spacing: -0.01em; }
+
+      /* 4K cutout (shown at half size). Fit it: transform-origin = the face in the cutout, translate moves it to about (540, 790),
+         scale sizes the head. The body fades out at the chest. */
+      #subject { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px;
+        transform-origin: 458px 865px; transform: translate(82px, -75px) scale(1.35);
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 62%, transparent 71%);
+        filter: contrast(1.05) saturate(1.05) drop-shadow(0 0 40px rgba(240,190,76,0.25)) drop-shadow(0 30px 60px rgba(0,0,0,0.6)); }
+      #fade { position: absolute; left: 0; right: 0; bottom: 0; height: 760px;
+        background: linear-gradient(to top, rgba(20,17,12,1) 0%, rgba(20,17,12,0.94) 52%, rgba(20,17,12,0) 100%); }
+
+      #l1 { top: 1316px; font-family: "MontXB", sans-serif; font-size: 46px; color: var(--cream); text-shadow: var(--sh); }
+      #l2 { top: 1394px; font-size: 138px; }
+      #rule { position: absolute; left: 340px; width: 400px; top: 1598px; height: 3px; background: linear-gradient(90deg, rgba(240,190,76,0), var(--gold), rgba(240,190,76,0)); }
+      #logo { position: absolute; left: 50%; top: 70px; width: 170px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,0.6)); }
+      #sig { position: absolute; left: 0; right: 0; top: 1700px; text-align: center; }
+      #name { font-family: "GreatVibes", cursive; font-size: 70px; color: var(--gold); line-height: 1; text-shadow: 0 3px 14px rgba(0,0,0,.7); }
+      #role { margin-top: 12px; font-family: "MontSB", sans-serif; font-size: 20px; letter-spacing: 0.32em; padding-left: 0.32em; color: rgba(255,244,214,0.75); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.1" data-width="1080" data-height="1920">
+      <img id="bg" src="assets/bg.png" />
+      <div id="tint"></div>
+      <img id="logo" src="assets/logo.png" />
+
+      <div id="lab" class="row lab" style="top: 300px"><span class="hair"></span><span>PROJECT NAME <span class="g">·</span> PLACE</span><span class="hair r"></span></div>
+      <div id="only" class="row big">THE HOOK</div>
+      <div id="left" class="row big"><span class="gw"><span class="under">BIG STATEMENT</span><span class="over">BIG STATEMENT</span></span></div>
+
+      <!-- 4K cutout of the sharpest frame with eyes to camera; alpha eroded 3 px + feathered 2 px -->
+      <img id="subject" src="assets/cutout4k.png" />
+      <div id="fade"></div>
+
+      <div id="l1" class="row">One short supporting line</div>
+      <div id="l2" class="row big"><span class="gw"><span class="under">THE PAYOFF</span><span class="over">THE PAYOFF</span></span></div>
+      <div id="rule"></div>
+      <div id="sig">
+        <div id="name">Speaker Name</div>
+        <div id="role">THEIR TITLE · COMPANY</div>
+      </div>
+    </div>
+    <script>window.__timelines = window.__timelines || {};</script>
+  </body>
+</html>
