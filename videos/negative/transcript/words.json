@@ -1,0 +1,433 @@
+{
+ "language": "hi",
+ "segments": [
+  {
+   "start": 0.031,
+   "end": 3.056,
+   "text": " Sometimes negative energy people exhaust you."
+  },
+  {
+   "start": 3.136,
+   "end": 7.122,
+   "text": "I never understood why they keep so much hate and negativity inside."
+  },
+  {
+   "start": 7.282,
+   "end": 9.265,
+   "text": "What are they angry for?"
+  },
+  {
+   "start": 9.565,
+   "end": 13.632,
+   "text": "If at all you are ready to sacrifice, then only you will achieve something in life."
+  },
+  {
+   "start": 13.652,
+   "end": 17.778,
+   "text": "Negativity will destroy you, a person and those also who live around them."
+  },
+  {
+   "start": 17.838,
+   "end": 22.425,
+   "text": "मरीज को अपना मरस पैचानना जरूरी है, तब जाके इलाज शुरू हो सकता आपका."
+  }
+ ],
+ "words": [
+  {
+   "word": "Sometimes",
+   "start": 0.031,
+   "end": 0.412,
+   "score": 0.741
+  },
+  {
+   "word": "negative",
+   "start": 0.512,
+   "end": 0.892,
+   "score": 0.944
+  },
+  {
+   "word": "energy",
+   "start": 0.932,
+   "end": 1.293,
+   "score": 0.878
+  },
+  {
+   "word": "people",
+   "start": 1.393,
+   "end": 1.714,
+   "score": 0.849
+  },
+  {
+   "word": "exhaust",
+   "start": 1.814,
+   "end": 2.214,
+   "score": 0.732
+  },
+  {
+   "word": "you.",
+   "start": 2.294,
+   "end": 3.056,
+   "score": 0.926
+  },
+  {
+   "word": "I",
+   "start": 3.136,
+   "end": 3.176,
+   "score": 0.977
+  },
+  {
+   "word": "never",
+   "start": 3.196,
+   "end": 3.536,
+   "score": 0.96
+  },
+  {
+   "word": "understood",
+   "start": 3.656,
+   "end": 4.518,
+   "score": 0.938
+  },
+  {
+   "word": "why",
+   "start": 4.578,
+   "end": 4.658,
+   "score": 0.984
+  },
+  {
+   "word": "they",
+   "start": 4.798,
+   "end": 4.999,
+   "score": 0.788
+  },
+  {
+   "word": "keep",
+   "start": 5.019,
+   "end": 5.319,
+   "score": 0.99
+  },
+  {
+   "word": "so",
+   "start": 5.359,
+   "end": 5.579,
+   "score": 0.958
+  },
+  {
+   "word": "much",
+   "start": 5.599,
+   "end": 5.88,
+   "score": 0.985
+  },
+  {
+   "word": "hate",
+   "start": 5.92,
+   "end": 6.06,
+   "score": 0.842
+  },
+  {
+   "word": "and",
+   "start": 6.12,
+   "end": 6.341,
+   "score": 0.921
+  },
+  {
+   "word": "negativity",
+   "start": 6.381,
+   "end": 6.761,
+   "score": 0.882
+  },
+  {
+   "word": "inside.",
+   "start": 6.781,
+   "end": 7.122,
+   "score": 0.859
+  },
+  {
+   "word": "What",
+   "start": 7.282,
+   "end": 7.522,
+   "score": 0.784
+  },
+  {
+   "word": "are",
+   "start": 7.542,
+   "end": 7.723,
+   "score": 0.962
+  },
+  {
+   "word": "they",
+   "start": 7.883,
+   "end": 8.163,
+   "score": 0.885
+  },
+  {
+   "word": "angry",
+   "start": 8.263,
+   "end": 8.824,
+   "score": 0.948
+  },
+  {
+   "word": "for?",
+   "start": 9.185,
+   "end": 9.265,
+   "score": 0.715
+  },
+  {
+   "word": "If",
+   "start": 9.565,
+   "end": 9.626,
+   "score": 0.984
+  },
+  {
+   "word": "at",
+   "start": 9.706,
+   "end": 9.746,
+   "score": 0.91
+  },
+  {
+   "word": "all",
+   "start": 9.866,
+   "end": 10.046,
+   "score": 0.993
+  },
+  {
+   "word": "you",
+   "start": 10.186,
+   "end": 10.307,
+   "score": 0.941
+  },
+  {
+   "word": "are",
+   "start": 10.367,
+   "end": 10.467,
+   "score": 0.924
+  },
+  {
+   "word": "ready",
+   "start": 10.487,
+   "end": 10.887,
+   "score": 0.937
+  },
+  {
+   "word": "to",
+   "start": 10.988,
+   "end": 11.248,
+   "score": 0.8
+  },
+  {
+   "word": "sacrifice,",
+   "start": 11.268,
+   "end": 11.749,
+   "score": 0.896
+  },
+  {
+   "word": "then",
+   "start": 11.829,
+   "end": 11.969,
+   "score": 0.862
+  },
+  {
+   "word": "only",
+   "start": 11.989,
+   "end": 12.089,
+   "score": 0.86
+  },
+  {
+   "word": "you",
+   "start": 12.109,
+   "end": 12.229,
+   "score": 0.99
+  },
+  {
+   "word": "will",
+   "start": 12.31,
+   "end": 12.43,
+   "score": 0.765
+  },
+  {
+   "word": "achieve",
+   "start": 12.53,
+   "end": 12.85,
+   "score": 0.866
+  },
+  {
+   "word": "something",
+   "start": 12.87,
+   "end": 13.211,
+   "score": 0.915
+  },
+  {
+   "word": "in",
+   "start": 13.231,
+   "end": 13.291,
+   "score": 0.968
+  },
+  {
+   "word": "life.",
+   "start": 13.431,
+   "end": 13.632,
+   "score": 0.873
+  },
+  {
+   "word": "Negativity",
+   "start": 13.652,
+   "end": 13.972,
+   "score": 0.766
+  },
+  {
+   "word": "will",
+   "start": 14.012,
+   "end": 14.132,
+   "score": 0.929
+  },
+  {
+   "word": "destroy",
+   "start": 14.212,
+   "end": 14.673,
+   "score": 0.832
+  },
+  {
+   "word": "you,",
+   "start": 14.693,
+   "end": 14.833,
+   "score": 0.843
+  },
+  {
+   "word": "a",
+   "start": 14.934,
+   "end": 14.954,
+   "score": 0.652
+  },
+  {
+   "word": "person",
+   "start": 15.134,
+   "end": 15.595,
+   "score": 0.989
+  },
+  {
+   "word": "and",
+   "start": 15.615,
+   "end": 15.835,
+   "score": 0.792
+  },
+  {
+   "word": "those",
+   "start": 15.855,
+   "end": 16.235,
+   "score": 0.9
+  },
+  {
+   "word": "also",
+   "start": 16.336,
+   "end": 16.456,
+   "score": 0.75
+  },
+  {
+   "word": "who",
+   "start": 16.476,
+   "end": 16.676,
+   "score": 0.981
+  },
+  {
+   "word": "live",
+   "start": 16.736,
+   "end": 16.957,
+   "score": 0.945
+  },
+  {
+   "word": "around",
+   "start": 17.057,
+   "end": 17.457,
+   "score": 0.868
+  },
+  {
+   "word": "them.",
+   "start": 17.477,
+   "end": 17.778,
+   "score": 0.77
+  },
+  {
+   "word": "मरीज",
+   "start": 17.838,
+   "end": 18.178,
+   "score": 0.75
+  },
+  {
+   "word": "को",
+   "start": 18.239,
+   "end": 18.339,
+   "score": 0.743
+  },
+  {
+   "word": "अपना",
+   "start": 18.379,
+   "end": 18.719,
+   "score": 0.785
+  },
+  {
+   "word": "मरस",
+   "start": 18.779,
+   "end": 19.0,
+   "score": 0.645
+  },
+  {
+   "word": "पैचानना",
+   "start": 19.12,
+   "end": 19.581,
+   "score": 0.952
+  },
+  {
+   "word": "जरूरी",
+   "start": 19.661,
+   "end": 20.001,
+   "score": 0.722
+  },
+  {
+   "word": "है,",
+   "start": 20.081,
+   "end": 20.242,
+   "score": 0.887
+  },
+  {
+   "word": "तब",
+   "start": 20.442,
+   "end": 20.602,
+   "score": 0.906
+  },
+  {
+   "word": "जाके",
+   "start": 20.742,
+   "end": 21.123,
+   "score": 0.866
+  },
+  {
+   "word": "इलाज",
+   "start": 21.143,
+   "end": 21.363,
+   "score": 0.613
+  },
+  {
+   "word": "शुरू",
+   "start": 21.483,
+   "end": 21.664,
+   "score": 0.566
+  },
+  {
+   "word": "हो",
+   "start": 21.704,
+   "end": 21.804,
+   "score": 0.473
+  },
+  {
+   "word": "सकता",
+   "start": 21.884,
+   "end": 22.164,
+   "score": 0.754
+  },
+  {
+   "word": "आपका.",
+   "start": 22.205,
+   "end": 22.425,
+   "score": 0.734
+  }
+ ]
+}

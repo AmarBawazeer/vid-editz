@@ -1,0 +1,70 @@
+{
+ "sfx": [
+  {
+   "name": "g08_genz_pop",
+   "record_s": 0.04
+  },
+  {
+   "name": "g08_india_pop",
+   "record_s": 1.48
+  },
+  {
+   "name": "g08_genz2_pop",
+   "record_s": 2.98
+  },
+  {
+   "name": "g08_home_pop",
+   "record_s": 3.7
+  },
+  {
+   "name": "g08_office_pop",
+   "record_s": 4.5
+  },
+  {
+   "name": "g08_full_ding",
+   "record_s": 6.78
+  },
+  {
+   "name": "g08_nope_scratch",
+   "record_s": 8.56
+  },
+  {
+   "name": "g08_nope_glitch",
+   "record_s": 8.76
+  },
+  {
+   "name": "g08_again_tone",
+   "record_s": 10.2
+  },
+  {
+   "name": "g08_confetti",
+   "record_s": 10.52
+  },
+  {
+   "name": "g08_q_pop",
+   "record_s": 12.02
+  },
+  {
+   "name": "g08_typing",
+   "record_s": 12.38
+  },
+  {
+   "name": "g08_send_pop",
+   "record_s": 12.98
+  },
+  {
+   "name": "g08_outro_whoosh",
+   "record_s": 13.1
+  }
+ ],
+ "music": [
+  {
+   "name": "g08_music_a",
+   "record_s": 0.0
+  },
+  {
+   "name": "g08_music_b",
+   "record_s": 10.22
+  }
+ ]
+}

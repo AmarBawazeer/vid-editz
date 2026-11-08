@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #d7262e; --ink: #0b0b0b; --grey: #9a958a; }
+      .clip { position: absolute; inset: 0; }
+      /* Reel 11 (competition): house type (yellow, black outline) + RACE / LEADERBOARD motion language:
+         letters race in with speed streaks, rank tags, #1 medal, star rating, a rank counter that slides, a crash to the ground, a queue */
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); text-align: center; line-height: 1.12; white-space: nowrap; }
+      .caps { font-family: "Spartan", sans-serif; color: var(--cream); letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); text-align: center; white-space: nowrap; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.6); line-height: 1; white-space: nowrap; }
+      .cr { color: var(--cream); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .w, .l { display: inline-block; }
+      .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,11,11,.8), rgba(11,11,11,.62) 45%, rgba(11,11,11,.3) 75%, rgba(11,11,11,0)); opacity: 0; }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .tag { position: absolute; font-family: "SpartanBlack", sans-serif; font-size: 46px; color: var(--ink); background: var(--cream); border: 6px solid var(--ink); border-radius: 18px; padding: 12px 18px 4px; box-shadow: 0 10px 22px rgba(0,0,0,.45); }
+      .tag::after { content: ""; position: absolute; left: 50%; bottom: -22px; margin-left: -14px; border: 14px solid transparent; border-top: 16px solid var(--ink); }
+      .tag.gold { background: var(--yellow); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="21.97" data-width="1080" data-height="1920">
+
+      <!-- S1 HOOK (0 - 2.95): COMPETITION races in letter by letter, is FIERCE, we've always heard it -->
+      <section id="s1" class="clip" data-start="0" data-duration="2.95" data-track-index="0">
+        <div class="glow" id="s1-g" style="left:-60px; top:640px; width:1200px; height:560px"></div>
+        <svg class="fx" viewBox="0 0 1080 1920"><g id="s1-str" stroke-linecap="round"></g><path id="s1-line" d="M250 1105 L 830 1105" stroke="#e3b04b" stroke-width="7" stroke-linecap="round" fill="none" /></svg>
+        <div class="block" style="top:760px">
+          <div class="big" id="s1-comp" style="font-size:132px"></div>
+          <div class="en" id="s1-l2" style="font-size:84px; margin-top:6px"><span class="w a">is</span> <span class="w a cr" style="font-size:100px">FIERCE</span></div>
+          <div class="caps" id="s1-l3" style="font-size:40px; margin-top:34px">we've always heard it</div>
+        </div>
+      </section>
+
+      <!-- S2 EVERYWHERE (2.95 - 4.6): rank tags pop up all over the city -->
+      <section id="s2" class="clip" data-start="2.95" data-duration="1.65" data-track-index="1">
+        <div class="glow" id="s2-g" style="left:-60px; top:700px; width:1200px; height:460px"></div>
+        <div class="tag" style="left:96px; top:600px">#4</div>
+        <div class="tag gold" style="left:820px; top:560px">#2</div>
+        <div class="tag" style="left:150px; top:1150px">#9</div>
+        <div class="tag" style="left:760px; top:1180px">#7</div>
+        <div class="tag" style="left:470px; top:1260px">#12</div>
+        <div class="tag" style="left:50px; top:1045px">#5</div>
+        <div class="tag" style="left:900px; top:720px">#3</div>
+        <div class="tag" style="left:880px; top:1050px">#8</div>
+        <div class="block" style="top:810px">
+          <div class="en" id="s2-l1" style="font-size:76px"><span class="w a">it's</span></div>
+          <div class="big" id="s2-ev" style="font-size:126px; margin-top:-4px"></div>
+        </div>
+      </section>
+
+      <!-- S3 STUDY WELL (4.72 - 7.45): an underline draws, then NO PROBLEM with a stamped check -->
+      <section id="s3" class="clip" data-start="4.72" data-duration="2.73" data-track-index="0">
+        <div class="glow" id="s3-g" style="left:-60px; top:660px; width:1200px; height:560px"></div>
+        <svg class="fx" viewBox="0 0 1080 1920">
+          <path id="s3-ul" d="M210 1000 C 400 985, 680 1012, 870 990" stroke="#e3b04b" stroke-width="10" stroke-linecap="round" fill="none" />
+          <g id="s3-chk" transform="translate(540 1040)"><g id="s3-chk-in">
+            <circle r="88" fill="#ffd21f" stroke="#0b0b0b" stroke-width="10" />
+            <path id="s3-tick" d="M-42 2 L -12 32 L 46 -30" stroke="#0b0b0b" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+          </g></g>
+        </svg>
+        <div class="block" id="s3-a" style="top:800px">
+          <div class="en" style="font-size:66px"><span class="w a">But</span> <span class="w a">for</span> <span class="w a">those</span> <span class="w a">who</span></div>
+          <div class="big cr" id="s3-study" style="font-size:128px; margin-top:6px"></div>
+        </div>
+        <div class="block" id="s3-b" style="top:770px">
+          <div class="en" style="font-size:70px"><span class="w b">it's</span></div>
+          <div class="big" id="s3-np" style="font-size:132px; margin-top:-2px"></div>
+        </div>
+      </section>
+
+      <!-- S4 BUSINESS / BE THE BEST (7.45 - 9.86): a #1 medal drops in on its ribbon -->
+      <section id="s4" class="clip" data-start="7.45" data-duration="2.41" data-track-index="1">
+        <div class="glow" id="s4-g" style="left:-60px; top:660px; width:1200px; height:600px"></div>
+        <div class="block" id="s4-a" style="top:800px">
+          <div class="en" style="font-size:72px"><span class="w a">Same</span> <span class="w a">in</span></div>
+          <div class="big cr" id="s4-bus" style="font-size:136px; margin-top:2px"></div>
+        </div>
+        <svg class="fx" viewBox="0 0 1080 1920">
+          <g transform="translate(540 640)"><g id="s4-medal">
+            <path d="M-70 -40 L -30 -40 L 10 110 L -30 110 Z" fill="#d7262e" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" />
+            <path d="M70 -40 L 30 -40 L -10 110 L 30 110 Z" fill="#b51d24" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" />
+            <circle cy="190" r="92" fill="#e3b04b" stroke="#0b0b0b" stroke-width="9" />
+            <circle cy="190" r="70" fill="none" stroke="#fff4d6" stroke-width="5" opacity=".75" />
+            <text y="226" text-anchor="middle" font-family="SpartanBlack" font-size="104" fill="#0b0b0b">1</text>
+            <path id="s4-shine" d="M-60 140 L -30 140 L -70 250 L -100 250 Z" fill="#fff4d6" opacity="0" />
+          </g></g>
+          <g id="s4-spark" fill="#ffd21f" stroke="#0b0b0b" stroke-width="3"></g>
+        </svg>
+        <div class="block" id="s4-b" style="top:1040px">
+          <div class="big" id="s4-best" style="font-size:124px"></div>
+        </div>
+      </section>
+
+      <!-- S5 CLIENTS (9.86 - 11.56): GIVE THE BEST to your clients, a 5-star rating fills -->
+      <section id="s5" class="clip" data-start="9.86" data-duration="1.7" data-track-index="0">
+        <div class="glow" id="s5-g" style="left:-60px; top:680px; width:1200px; height:600px"></div>
+        <div class="block" style="top:780px">
+          <div class="big" id="s5-give" style="font-size:118px"></div>
+          <div class="en" id="s5-l2" style="font-size:72px; margin-top:8px"><span class="w a">to</span> <span class="w a">your</span> <span class="w a">clients</span></div>
+        </div>
+        <svg class="fx" viewBox="0 0 1080 1920"><g id="s5-stars"></g></svg>
+      </section>
+
+      <!-- S6 SMALLER (11.56 - 14.3): the word COMPETITION shrinks away -->
+      <section id="s6" class="clip" data-start="11.56" data-duration="2.74" data-track-index="1">
+        <div class="glow" id="s6-g" style="left:-60px; top:660px; width:1200px; height:600px"></div>
+        <div class="block" style="top:760px">
+          <div class="en" id="s6-l1" style="font-size:70px"><span class="w a">and</span> <span class="w a">slowly,</span> <span class="w a">the</span></div>
+        </div>
+        <div class="block" style="top:870px"><div class="big cr" id="s6-comp" style="font-size:132px">COMPETITION</div></div>
+        <div class="block" id="s6-b" style="top:1030px">
+          <div class="en" style="font-size:66px"><span class="w b">starts</span> <span class="w b">to</span> <span class="w b">look</span></div>
+          <div class="big" id="s6-small" style="font-size:112px; margin-top:4px"></div>
+        </div>
+      </section>
+
+      <!-- S7 TAKE IT EASY (14.27 - 16.27): the letters slump, z z z -->
+      <section id="s7" class="clip" data-start="14.27" data-duration="2.0" data-track-index="0">
+        <div class="glow" id="s7-g" style="left:-60px; top:660px; width:1200px; height:560px"></div>
+        <div class="block" style="top:790px">
+          <div class="en" id="s7-l1" style="font-size:66px"><span class="w a">But</span> <span class="w a">the</span> <span class="w a">moment</span> <span class="w a">you</span></div>
+          <div class="big cr" id="s7-easy" style="font-size:136px; margin-top:8px"></div>
+        </div>
+        <svg class="fx" viewBox="0 0 1080 1920"><g id="s7-z"></g></svg>
+      </section>
+
+      <!-- S8 FALL (16.27 - 19.5): rank counter slides #1 -> #9, then FALL FLAT crashes to the ground -->
+      <section id="s8" class="clip" data-start="16.27" data-duration="3.23" data-track-index="1">
+        <div class="glow" id="s8-g" style="left:-60px; top:650px; width:1200px; height:640px"></div>
+        <div class="block" id="s8-a" style="top:720px">
+          <div class="en" style="font-size:70px"><span class="w a">get</span> <span class="w a">ready</span> <span class="w a">to</span></div>
+        </div>
+        <div id="s8-rank" style="position:absolute; left:340px; top:830px; width:400px; height:200px; display:flex; align-items:center; justify-content:center; gap:14px">
+          <svg width="90" height="120" viewBox="0 0 90 120" id="s8-arrow" style="opacity:0"><path d="M45 112 L 6 62 L 30 62 L 30 6 L 60 6 L 60 62 L 84 62 Z" fill="#d7262e" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" /></svg>
+          <div style="position:relative; width:250px; height:180px; overflow:hidden">
+            <div class="big" id="s8-num" style="position:absolute; left:0; right:0; top:14px; text-align:center; font-size:170px">#1</div>
+          </div>
+        </div>
+        <svg class="fx" viewBox="0 0 1080 1920">
+          <path id="s8-ground" d="M90 1130 L 990 1130" stroke="#fff4d6" stroke-width="8" stroke-linecap="round" fill="none" />
+          <path id="s8-crack" d="M540 1130 L 520 1160 L 548 1180 L 536 1200 M560 1130 L 600 1150 L 590 1175 M500 1130 L 470 1152" stroke="#fff4d6" stroke-width="6" stroke-linecap="round" fill="none" />
+          <g id="s8-dust" fill="#d9cdb5"></g>
+        </svg>
+        <div class="block" style="top:820px"><div class="big" id="s8-fall" style="font-size:150px"></div></div>
+        <div class="block" style="top:1225px"><div class="caps" id="s8-face" style="font-size:46px">on your face</div></div>
+      </section>
+
+      <!-- S9 BACK IN LINE (19.55 - 21.57): a queue of rivals, YOU joins at the back -->
+      <section id="s9" class="clip" data-start="19.55" data-duration="2.02" data-track-index="0">
+        <div class="glow" id="s9-g" style="left:-60px; top:650px; width:1200px; height:640px"></div>
+        <div class="block" style="top:740px">
+          <div class="en" id="s9-l1" style="font-size:70px"><span class="w a">and</span> <span class="w a">you're</span> <span class="w a">back,</span></div>
+          <div class="big" id="s9-line" style="font-size:96px; margin-top:6px"></div>
+        </div>
+        <svg class="fx" viewBox="0 0 1080 1920"><g id="s9-q"></g></svg>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const letters = (sel, text) => { const e = $(sel); e.innerHTML = [...text].map((c) => (c === " " ? "&nbsp;" : `<span class="l">${c}</span>`)).join(""); return [...e.querySelectorAll(".l")]; };
+      const glowIn = (sel, tin, tout, op = 0.62) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: op, duration: 0.25, ease: "power1.out" }, tin);
+        tl.to(sel, { opacity: 0, duration: 0.2, ease: "power1.in" }, tout);
+      };
+      const wordsIn = (sel, t, step = 0.12, y = 34) => $$(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, y, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "back.out(2)" }, t + i * step));
+      const out = (sels, t, y = -40) => tl.to(sels, { opacity: 0, y, filter: "blur(8px)", duration: 0.18, ease: "power2.in" }, t);
+      const draw = (sel, t, dur, e = "power2.inOut") => { const p = $(sel), L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      // race: each letter sprints in from the left with a motion smear, finishing in a staggered "photo finish"
+      const race = (ls, t, spread = 0.35, seed = 1) => ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: -700 - rnd(i, seed) * 300, skewX: -28, filter: "blur(14px)" },
+        { opacity: 1, x: 0, skewX: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out" }, t + rnd(i, seed + 1) * spread));
+      // horizontal speed streaks across a band
+      const streaks = (g, n, y0, y1, t0, seed) => {
+        for (let i = 0; i < n; i++) {
+          const y = y0 + rnd(i, seed) * (y1 - y0), len = 120 + rnd(i, seed + 1) * 260;
+          const ln = el("line", { x1: 0, x2: len, y1: y, y2: y, stroke: i % 3 ? "#fff4d6" : "#e3b04b", "stroke-width": 4 + rnd(i, seed + 2) * 5, opacity: 0 }, g);
+          tl.fromTo(ln, { x: -len - 40, opacity: 0 }, { keyframes: [{ opacity: 0.9, duration: 0.02 }, { x: 1120, duration: 0.32 + rnd(i, seed + 3) * 0.2, ease: "power2.in" }, { opacity: 0, duration: 0.02 }] }, t0 + rnd(i, seed + 4) * 0.4);
+        }
+      };
+      const STAR = (r) => { let d = ""; for (let k = 0; k < 10; k++) { const a = -Math.PI / 2 + (k * Math.PI) / 5, rr = k % 2 ? r * 0.45 : r; d += (k ? "L" : "M") + (Math.cos(a) * rr).toFixed(1) + " " + (Math.sin(a) * rr).toFixed(1) + " "; } return d + "Z"; };
+      const burst = (g, cx, cy, t, n = 8, r = 110) => {
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2, s = el("path", { d: "M0 -16 L 4 -4 L 16 0 L 4 4 L 0 16 L -4 4 L -16 0 L -4 -4 Z" }, g);
+          tl.fromTo(s, { x: cx, y: cy, scale: 0, opacity: 0 }, { keyframes: [{ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.8, scale: 1, opacity: 1, rotation: 90, duration: 0.3, ease: "power2.out" }, { opacity: 0, scale: 0.4, duration: 0.2 }] }, t);
+        }
+      };
+      const shake = (sel, t, a = 12) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [{ x: a, y: -a * 0.6, duration: 0.04 }, { x: -a * 0.8, y: a * 0.5, duration: 0.04 }, { x: a * 0.5, y: -a * 0.3, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t);
+
+      // ==================== S1 HOOK (0 - 2.95) ====================
+      glowIn("#s1-g", 0, 2.75);
+      streaks($("#s1-str"), 14, 740, 920, 0.0, 1);
+      const comp = letters("#s1-comp", "COMPETITION");
+      race(comp, 0.02, 0.3, 3); // competition 0.03-0.81
+      tl.to("#s1-comp", { keyframes: [{ scaleX: 1.06, duration: 0.06 }, { scaleX: 1, duration: 0.2, ease: "back.out(3)" }] }, 0.5);
+      wordsIn("#s1-l2 .a", 0.95, 0.16); // bahut hai 0.97-1.41
+      tl.fromTo("#s1-l2 .cr", { scale: 1.8 }, { scale: 1, duration: 0.25, ease: "power4.in", immediateRender: false }, 1.11);
+      draw("#s1-line", 1.5, 0.5);
+      tl.fromTo("#s1-l3", { opacity: 0, scaleX: 1.6 }, { opacity: 1, scaleX: 1, duration: 0.5, ease }, 1.5); // sunte apan hamesha se 1.51-2.83
+      out(["#s1-comp", "#s1-l2", "#s1-l3", "#s1-line"], 2.78);
+
+      // ==================== S2 EVERYWHERE (2.95 - 4.6) ====================
+      glowIn("#s2-g", 2.95, 4.42);
+      wordsIn("#s2-l1 .a", 2.97, 0.1); // har jagah 2.99-3.51
+      const ev = letters("#s2-ev", "EVERYWHERE");
+      race(ev, 3.2, 0.22, 7);
+      $$("#s2 .tag").forEach((t, i) => tl.fromTo(t, { opacity: 0, scale: 0, y: 40, transformOrigin: "50% 130%" }, { opacity: 1, scale: 1, y: 0, duration: 0.35, ease: "back.out(2.6)" }, 3.05 + i * 0.12));
+      $$("#s2 .tag").forEach((t, i) => tl.to(t, { y: -10, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 3.6 + i * 0.07));
+      out(["#s2 .tag", "#s2-l1", "#s2-ev"], 4.42, -30);
+
+      // ==================== S3 STUDY WELL (4.72 - 7.45) ====================
+      glowIn("#s3-g", 4.72, 7.25);
+      wordsIn("#s3-a .a", 4.77, 0.12); // lekin 4.79
+      const st = letters("#s3-study", "STUDY WELL");
+      st.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 60, rotationX: -90 }, { opacity: 1, y: 0, rotationX: 0, duration: 0.3, ease: "back.out(2)" }, 5.2 + i * 0.04)); // acha padhne 5.2-5.79
+      draw("#s3-ul", 5.75, 0.45);
+      tl.to("#s3-ul", { opacity: 0, duration: 0.15 }, 6.38);
+      out("#s3-a", 6.38, -60);
+      wordsIn("#s3-b .b", 6.45, 0.1); // koi problem 6.52-7.04
+      const np = letters("#s3-np", "NO PROBLEM");
+      tl.fromTo("#s3-np", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 6.5);
+      shake("#s3-b", 6.7, 8);
+      tl.fromTo("#s3-chk-in", { scale: 0, rotation: -90, opacity: 0, transformOrigin: "50% 50%" }, { scale: 1, rotation: 0, opacity: 1, duration: 0.35, ease: "back.out(2.6)" }, 6.82);
+      draw("#s3-tick", 6.95, 0.22, "power2.out");
+      out(["#s3-b", "#s3-chk-in"], 7.25);
+
+      // ==================== S4 BUSINESS / BE THE BEST (7.45 - 9.86) ====================
+      glowIn("#s4-g", 7.45, 9.66);
+      wordsIn("#s4-a .a", 7.5, 0.14); // waise hi 7.52
+      const bus = letters("#s4-bus", "BUSINESS");
+      bus.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -80, scale: 1.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(2.2)" }, 7.9 + i * 0.035)); // business 7.96
+      out("#s4-a", 8.78, -70);
+      // medal drops on its ribbon and swings (best 9.10)
+      tl.fromTo("#s4-medal", { y: -700, rotation: 0, opacity: 0 }, { y: 0, opacity: 1, duration: 0.38, ease: "power3.in" }, 8.72);
+      tl.to("#s4-medal", { keyframes: [{ rotation: 9, duration: 0.18, ease: "sine.out" }, { rotation: -6, duration: 0.3, ease: "sine.inOut" }, { rotation: 3, duration: 0.3, ease: "sine.inOut" }, { rotation: 0, duration: 0.3, ease: "sine.inOut" }], transformOrigin: "50% 0%" }, 9.1);
+      tl.fromTo("#s4-shine", { opacity: 0, x: 0 }, { keyframes: [{ opacity: 0.8, duration: 0.05 }, { x: 170, duration: 0.35, ease: "power2.inOut" }, { opacity: 0, duration: 0.05 }] }, 9.3);
+      burst($("#s4-spark"), 540, 830, 9.12, 10, 170);
+      const best = letters("#s4-best", "BE THE BEST");
+      best.forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 0.2, y: 50 }, { opacity: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.6)" }, 8.92 + i * 0.04)); // aap best baniye 8.92-9.78
+      out(["#s4-medal", "#s4-best"], 9.68);
+
+      // ==================== S5 CLIENTS (9.86 - 11.56) ====================
+      glowIn("#s5-g", 9.86, 11.38);
+      const give = letters("#s5-give", "GIVE THE BEST");
+      race(give, 9.88, 0.18, 11); // aur best dijiye 9.90-10.60
+      wordsIn("#s5-l2 .a", 10.62, 0.13); // apne clients ko 10.66-11.44
+      for (let k = 0; k < 5; k++) {
+        const cx = 300 + k * 120, cy = 1120;
+        const g = el("g", { transform: `translate(${cx} ${cy})` }, $("#s5-stars"));
+        const gi = el("g", {}, g);
+        el("path", { d: STAR(48), fill: "rgba(255,244,214,.25)", stroke: "#0b0b0b", "stroke-width": 7, "stroke-linejoin": "round" }, gi);
+        const f = el("path", { d: STAR(48), fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 7, "stroke-linejoin": "round" }, gi);
+        tl.fromTo(gi, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.4)" }, 10.0 + k * 0.05);
+        tl.fromTo(f, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(3)" }, 10.72 + k * 0.12);
+        tl.to(gi, { keyframes: [{ rotation: 18, duration: 0.12 }, { rotation: 0, duration: 0.2, ease: "back.out(3)" }] }, 10.78 + k * 0.12);
+      }
+      out(["#s5-give", "#s5-l2", "#s5-stars"], 11.38);
+
+      // ==================== S6 SMALLER (11.56 - 14.3) ====================
+      glowIn("#s6-g", 11.56, 14.1);
+      wordsIn("#s6-l1 .a", 11.6, 0.2); // to slowly 11.62-12.22 aapko 12.30
+      tl.fromTo("#s6-comp", { opacity: 0, scale: 1.25, filter: "blur(10px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.35, ease }, 12.5); // competition 12.58
+      // kam 13.40: the word shrinks and greys away while SMALLER lands
+      tl.to("#s6-comp", { scale: 0.32, y: 30, color: "#9a958a", duration: 0.9, ease: "power2.inOut" }, 13.25);
+      wordsIn("#s6-b .b", 13.45, 0.1); // dikhne lagta 13.60-14.22
+      const sm = letters("#s6-small", "SMALLER");
+      sm.forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power3.in" }, 13.6 + i * 0.03));
+      tl.to("#s6-small", { scale: 0.86, duration: 0.4, ease: "sine.inOut" }, 13.85);
+      out(["#s6-l1", "#s6-comp", "#s6-b"], 14.1);
+
+      // ==================== S7 TAKE IT EASY (14.27 - 16.27) ====================
+      glowIn("#s7-g", 14.27, 16.1);
+      wordsIn("#s7-l1 .a", 14.3, 0.18); // aur jaisa hi aap 14.30-15.20
+      const ez = letters("#s7-easy", "TAKE IT EASY");
+      ez.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.25, ease }, 15.15 + i * 0.03)); // easy 15.22
+      // the letters lazily slump and sag
+      ez.forEach((l, i) => tl.to(l, { rotation: (rnd(i, 21) - 0.3) * 22, y: 10 + rnd(i, 22) * 26, transformOrigin: "50% 100%", duration: 0.7, ease: "sine.inOut" }, 15.55 + rnd(i, 23) * 0.15));
+      for (let k = 0; k < 3; k++) {
+        const z = el("text", { x: 0, y: 0, "font-family": "SpartanBlack", "font-size": 46 + k * 14, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 6, "paint-order": "stroke" }, $("#s7-z"));
+        z.textContent = "Z";
+        tl.fromTo(z, { x: 880, y: 920, opacity: 0 }, { keyframes: [{ opacity: 1, x: 900 + k * 18, y: 860 - k * 30, duration: 0.25 }, { x: 930 + k * 30, y: 720 - k * 60, opacity: 0, duration: 0.7, ease: "sine.in" }] }, 15.5 + k * 0.2);
+      }
+      out(["#s7-l1", "#s7-easy"], 16.1, 30);
+
+      // ==================== S8 FALL (16.27 - 19.5) ====================
+      glowIn("#s8-g", 16.27, 19.3);
+      wordsIn("#s8-a .a", 16.3, 0.14); // ready ho jaiye 16.32-17.04
+      tl.fromTo("#s8-rank", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 16.35);
+      tl.fromTo("#s8-arrow", { opacity: 0, y: -40 }, { opacity: 1, y: 0, duration: 0.2, immediateRender: false }, 16.6);
+      // rank slides down the board: #1 -> #2 -> #4 -> #7 -> #9, turning red
+      const num = $("#s8-num"), ranks = ["#1", "#2", "#4", "#7", "#9"];
+      ranks.slice(1).forEach((r, k) => {
+        const t = 16.6 + k * 0.13;
+        tl.to(num, { y: 170, opacity: 0, duration: 0.06, ease: "power1.in" }, t);
+        tl.set(num, { textContent: r, y: -170 }, t + 0.06);
+        tl.to(num, { y: 0, opacity: 1, duration: 0.06, ease: "power1.out" }, t + 0.065);
+      });
+      tl.to(num, { color: "#d7262e", duration: 0.3 }, 16.75);
+      tl.to("#s8-arrow", { y: 12, duration: 0.12, yoyo: true, repeat: 3, ease: "sine.inOut" }, 16.8);
+      out(["#s8-a", "#s8-rank"], 17.05, 60);
+      // FALL FLAT (zameen pe 17.12) hangs, wobbles, then crashes to the ground (girne 18.64)
+      const ff = letters("#s8-fall", "FALL FLAT");
+      ff.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -60, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.26, ease: "back.out(2.2)" }, 17.12 + i * 0.035));
+      draw("#s8-ground", 17.3, 0.4);
+      ff.forEach((l, i) => tl.to(l, { keyframes: [{ rotation: -4, duration: 0.12 }, { rotation: 4, duration: 0.12 }, { rotation: 0, duration: 0.1 }], repeat: 1, transformOrigin: "50% 100%" }, 17.8 + i * 0.02));
+      ff.forEach((l, i) => tl.to(l, { keyframes: [
+        { y: 150, rotation: (rnd(i, 31) - 0.5) * 30, duration: 0.2, ease: "power3.in" },
+        { scaleY: 0.72, scaleX: 1.12, duration: 0.05 },
+        { scaleY: 1, scaleX: 1, y: 136, duration: 0.18, ease: "back.out(3)" }], transformOrigin: "50% 100%" }, 18.45 + rnd(i, 32) * 0.12));
+      tl.to("#s8-fall", { color: "#fff4d6", duration: 0.2 }, 18.62);
+      tl.fromTo("#s8-crack", { opacity: 0 }, { opacity: 1, duration: 0.04 }, 18.66);
+      draw("#s8-crack", 18.66, 0.15, "power1.out");
+      for (let i = 0; i < 14; i++) {
+        const c = el("circle", { cx: 0, cy: 0, r: 10 + rnd(i, 41) * 16, opacity: 0 }, $("#s8-dust"));
+        const x = 160 + rnd(i, 42) * 760, dir = x < 540 ? -1 : 1;
+        tl.fromTo(c, { x, y: 1128, opacity: 0, scale: 0.3 }, { keyframes: [{ opacity: 0.85, scale: 1, duration: 0.08 }, { x: x + dir * (40 + rnd(i, 43) * 90), y: 1080 - rnd(i, 44) * 70, opacity: 0, scale: 1.8, duration: 0.55, ease: "power2.out" }] }, 18.66 + rnd(i, 45) * 0.08);
+      }
+      shake("#s8", 18.66, 16);
+      tl.fromTo("#s8-face", { opacity: 0, y: -20, scaleX: 1.6 }, { opacity: 1, y: 0, scaleX: 1, duration: 0.3, ease }, 18.8);
+      out(["#s8-fall", "#s8-face", "#s8-ground", "#s8-crack"], 19.3, 40);
+
+      // ==================== S9 BACK IN LINE (19.55 - 21.57) ====================
+      glowIn("#s9-g", 19.55, 21.4);
+      wordsIn("#s9-l1 .a", 19.6, 0.15); // aur phir 19.62-19.98
+      const ln = letters("#s9-line", "STANDING IN LINE");
+      ln.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: 60, filter: "blur(8px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.28, ease }, 20.0 + i * 0.025)); // competition mein thair 20.0-20.93
+      // the queue: rivals shuffle in from the right, then YOU (gold) joins at the back (jaana padta 21.0)
+      const person = (g, col) => { el("circle", { cx: 0, cy: -92, r: 24, fill: col, stroke: "#0b0b0b", "stroke-width": 6 }, g); el("path", { d: "M-34 0 L -34 -42 Q -34 -64 -12 -64 L 12 -64 Q 34 -64 34 -42 L 34 0 Z", fill: col, stroke: "#0b0b0b", "stroke-width": 6, "stroke-linejoin": "round" }, g); };
+      for (let k = 0; k < 8; k++) {
+        const g = el("g", {}, $("#s9-q"));
+        person(g, "#fff4d6");
+        tl.fromTo(g, { x: 1200 + k * 40, y: 1150, opacity: 0 }, { x: 860 - k * 92, opacity: 1, duration: 0.5, ease: "power2.out" }, 20.1 + k * 0.05);
+        tl.to(g, { y: 1144, duration: 0.15, yoyo: true, repeat: 3, ease: "sine.inOut" }, 20.6 + k * 0.04);
+      }
+      const you = el("g", {}, $("#s9-q"));
+      person(you, "#ffd21f");
+      tl.fromTo(you, { x: 1200, y: 1150, opacity: 0 }, { x: 952, opacity: 1, duration: 0.45, ease: "power2.out" }, 20.95);
+      const yl = el("text", { x: 0, y: -140, "text-anchor": "middle", "font-family": "SpartanBlack", "font-size": 40, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 6, "paint-order": "stroke" }, you);
+      yl.textContent = "YOU";
+      tl.to(you, { keyframes: [{ y: 1138, duration: 0.1 }, { y: 1150, duration: 0.15, ease: "bounce.out" }] }, 21.42);
+      tl.to(["#s9-l1", "#s9-line", "#s9-q"], { opacity: 0, duration: 0.14, ease: "power2.in" }, 21.43);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

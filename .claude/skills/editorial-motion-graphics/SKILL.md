@@ -3,6 +3,8 @@ name: editorial-motion-graphics
 description: The Felix "editorial" motion-graphics system (user rule 2026-11-04, replaces the yellow Lucida Fax / League Spartan pop-ups that read as Gen Z) - ivory Fraunces serif lines that rise out of a mask, small tracked Geist labels, gold hairlines, soft scrims, no strokes, no boxes, no bounce; its HyperFrames kit (scripts/editorial_mg.py), the motion grammar, layout rules for the Felix shots, the Lumen build recipe for pop-ups, face-circle rings, text-behind titles, captions, SFX and covers, the research behind it and what was tested. Use for the graphics of every Felix reel from now on, together with lumen-editing, land-marketing-video and instagram-reels-editing.
 ---
 
+> **2026-11-06: Lumen is dropped, edits happen in DaVinci Resolve.** The look, kit and motion rules below still apply. Where a step says Lumen: render pop-ups/rings/text-behind words as HyperFrames alpha ProRes 4444 `.mov` overlays (own track each, new file name per re-render), captions as an SRT subtitle track or Text+ in the same Geist/ivory style, SFX on their own audio tracks, check with `timeline_frame capture`.
+
 # Editorial motion graphics (Felix house style v2)
 
 **Why this exists.** On 2026-11-04 the user reviewed the IMG_0357 / IMG_0359 reels: "i like your vid but ... the animation graphics and stuff still have a genz vibe". What read as Gen Z: bright yellow `#ffd21f` League Spartan Black with 8-11 px black strokes, Lucida Fax italic, paper-collage stickers, masking tape, marker scribbles, speech bubbles, emoji-like icons, 12 fps "boil", slaps, shakes and bounces, red alarm words, cartoon props. The replacement below is the look of a premium real-estate brand film and matches the Felix outro (ivory ground, gold hairline curves, bronze script signature, thin tracked caps). **It is the default for every Felix reel now.** The older rules in `land-marketing-video` §5a (yellow Text+ look) are history.
@@ -69,3 +71,9 @@ Workflow (template: `videos/img0357/work/ed2_popups.py`):
 - Lumen's title engine renders Fraunces at its default optical size (sturdier than opsz 144) and that still looks right for text-behind words.
 - `get_contact_sheet` through a direct `call()` returns a running status with no image; use `scripts/lumen_call.py get_contact_sheet @args --out x.png` (it polls). A caption clip's `get_clip` text block is the schema to patch.
 - A peer session that owns the project may be unreachable by message; a duplicate timeline is the safe way to work in its project.
+
+## Current Felix pop-up look (supersedes the thin ivory style above for on-video text; user rules 2026-11-07, used on 0439)
+- White serif (Fraunces, weight about 760) with a 10 px black OUTER stroke (-webkit-text-stroke: 10px #000; paint-order: stroke fill), key words in gold #F4C430 italic, a layered drop shadow on the letters only. No plate, no scrim, no glow box.
+- Labels: Geist 800, tracked caps, 40 px, black stroke. Captions: Poppins Bold, white with a black outer stroke, 2-3 words per cue.
+- Motion: rise (mask rise + fade, 0.7 s expo.out), sink exit (0.38 s), pop scale-in with back.out(1.6) for ONE hero number, lab fade + 18 px drift, hairline rules growing from centre. No bounce or shake.
+- Font files and full timings: REEL_WORKFLOW.md sections 6a and 6b (repo root).

@@ -1,0 +1,336 @@
+{
+"fps": 30,
+"pieces": [
+{
+"src_in": 78,
+"src_out": 175,
+"start": 0,
+"dur": 97,
+"scale": 1.0,
+"id": "foot_01"
+},
+{
+"src_in": 182,
+"src_out": 264,
+"start": 97,
+"dur": 82,
+"scale": 1.12,
+"id": "foot_02"
+},
+{
+"src_in": 276,
+"src_out": 329,
+"start": 179,
+"dur": 53,
+"scale": 1.0,
+"id": "foot_03"
+},
+{
+"src_in": 336,
+"src_out": 398,
+"start": 232,
+"dur": 62,
+"scale": 1.12,
+"id": "foot_04"
+},
+{
+"src_in": 406,
+"src_out": 432,
+"start": 294,
+"dur": 26,
+"scale": 1.0,
+"id": "foot_05"
+},
+{
+"src_in": 440,
+"src_out": 508,
+"start": 320,
+"dur": 68,
+"scale": 1.12,
+"id": "foot_06"
+},
+{
+"src_in": 514,
+"src_out": 650,
+"start": 388,
+"dur": 136,
+"scale": 1.0,
+"id": "foot_07"
+},
+{
+"src_in": 658,
+"src_out": 712,
+"start": 524,
+"dur": 54,
+"scale": 1.12,
+"id": "foot_08"
+},
+{
+"src_in": 724,
+"src_out": 1088,
+"start": 578,
+"dur": 364,
+"scale": 1.0,
+"id": "foot_09"
+},
+{
+"src_in": 1094,
+"src_out": 1162,
+"start": 942,
+"dur": 68,
+"scale": 1.12,
+"id": "foot_10"
+},
+{
+"src_in": 1189,
+"src_out": 1264,
+"start": 1010,
+"dur": 75,
+"scale": 1.0,
+"id": "foot_11"
+},
+{
+"src_in": 1273,
+"src_out": 1400,
+"start": 1085,
+"dur": 127,
+"scale": 1.12,
+"id": "foot_12"
+},
+{
+"src_in": 1420,
+"src_out": 1592,
+"start": 1212,
+"dur": 172,
+"scale": 1.0,
+"id": "foot_13"
+},
+{
+"src_in": 1611,
+"src_out": 1657,
+"start": 1384,
+"dur": 46,
+"scale": 1.12,
+"id": "foot_14"
+},
+{
+"src_in": 1682,
+"src_out": 1704,
+"start": 1430,
+"dur": 22,
+"scale": 1.0,
+"id": "foot_15"
+},
+{
+"src_in": 1722,
+"src_out": 1966,
+"start": 1452,
+"dur": 244,
+"scale": 1.12,
+"id": "foot_16"
+},
+{
+"src_in": 2011,
+"src_out": 2056,
+"start": 1696,
+"dur": 45,
+"scale": 1.0,
+"id": "foot_17"
+},
+{
+"src_in": 2065,
+"src_out": 2080,
+"start": 1741,
+"dur": 15,
+"scale": 1.12,
+"id": "foot_18"
+},
+{
+"src_in": 2094,
+"src_out": 2165,
+"start": 1756,
+"dur": 71,
+"scale": 1.0,
+"id": "foot_19"
+},
+{
+"src_in": 2188,
+"src_out": 2220,
+"start": 1827,
+"dur": 32,
+"scale": 1.12,
+"id": "foot_20"
+},
+{
+"src_in": 2248,
+"src_out": 2336,
+"start": 1859,
+"dur": 88,
+"scale": 1.0,
+"id": "foot_21"
+},
+{
+"src_in": 2344,
+"src_out": 2520,
+"start": 1947,
+"dur": 176,
+"scale": 1.12,
+"id": "foot_22"
+},
+{
+"src_in": 2526,
+"src_out": 2672,
+"start": 2123,
+"dur": 146,
+"scale": 1.0,
+"id": "foot_23"
+},
+{
+"src_in": 2683,
+"src_out": 2826,
+"start": 2269,
+"dur": 143,
+"scale": 1.12,
+"id": "foot_24"
+},
+{
+"src_in": 2841,
+"src_out": 2875,
+"start": 2412,
+"dur": 34,
+"scale": 1.0,
+"id": "foot_25"
+},
+{
+"src_in": 2914,
+"src_out": 2974,
+"start": 2446,
+"dur": 60,
+"scale": 1.12,
+"id": "foot_26"
+},
+{
+"src_in": 3000,
+"src_out": 3100,
+"start": 2506,
+"dur": 100,
+"scale": 1.0,
+"id": "foot_27"
+},
+{
+"src_in": 3119,
+"src_out": 3158,
+"start": 2606,
+"dur": 39,
+"scale": 1.12,
+"id": "foot_28"
+},
+{
+"src_in": 3164,
+"src_out": 3257,
+"start": 2645,
+"dur": 93,
+"scale": 1.0,
+"id": "foot_29"
+},
+{
+"src_in": 3266,
+"src_out": 3287,
+"start": 2738,
+"dur": 21,
+"scale": 1.12,
+"id": "foot_30"
+},
+{
+"src_in": 3301,
+"src_out": 3459,
+"start": 2759,
+"dur": 158,
+"scale": 1.0,
+"id": "foot_31"
+},
+{
+"src_in": 3467,
+"src_out": 3569,
+"start": 2917,
+"dur": 102,
+"scale": 1.12,
+"id": "foot_32"
+},
+{
+"src_in": 3591,
+"src_out": 3614,
+"start": 3019,
+"dur": 23,
+"scale": 1.0,
+"id": "foot_33"
+},
+{
+"src_in": 3644,
+"src_out": 3672,
+"start": 3042,
+"dur": 28,
+"scale": 1.12,
+"id": "foot_34"
+},
+{
+"src_in": 3691,
+"src_out": 3792,
+"start": 3070,
+"dur": 101,
+"scale": 1.0,
+"id": "foot_35"
+},
+{
+"src_in": 3799,
+"src_out": 3961,
+"start": 3171,
+"dur": 162,
+"scale": 1.12,
+"id": "foot_36"
+},
+{
+"src_in": 3972,
+"src_out": 4036,
+"start": 3333,
+"dur": 64,
+"scale": 1.0,
+"id": "foot_37"
+},
+{
+"src_in": 4090,
+"src_out": 4163,
+"start": 3397,
+"dur": 73,
+"scale": 1.12,
+"id": "foot_38"
+},
+{
+"src_in": 4172,
+"src_out": 4263,
+"start": 3470,
+"dur": 91,
+"scale": 1.0,
+"id": "foot_39"
+},
+{
+"src_in": 4277,
+"src_out": 4478,
+"start": 3561,
+"dur": 201,
+"scale": 1.12,
+"id": "foot_40"
+},
+{
+"src_in": 4499,
+"src_out": 4628,
+"start": 3762,
+"dur": 129,
+"scale": 1.0,
+"id": "foot_41"
+}
+],
+"outro_at": 3873,
+"end": 3891,
+"total": 4041
+}

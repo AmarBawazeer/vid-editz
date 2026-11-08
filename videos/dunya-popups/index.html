@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); font-weight: 900; }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Vibes"; src: url("assets/fonts/GreatVibes-Regular.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --white: #fff4d6; --cream: #fff4d6; --gold: #ffd21f; --navy: #0b0b0b; } /* house look of the earlier reels: yellow + cream, thick black ink outlines (--navy holds the ink) */
+      .clip { position: absolute; inset: 0; }
+      /* the Felix logo bug owns the top-right (y 50-295) and the hair starts at y ≈ 600: every pop-up is laid out for y 150-590
+         and the whole layer is scaled to 72 % from (540, 150) and dropped 150 px, so it lands in y 300-617 */
+      .clip { transform-origin: 540px 150px; transform: translateY(150px) scale(0.72); }
+      /* Reel 13 "Duniya ka system" — language: THE CLIMB. Geometric League Spartan caps that step up letter by letter like stairs,
+         rolling odometer counters, a staircase that builds under a gold dot, a pen that writes in script. Felix yellow/cream on thick black ink (the earlier reels' look, not Tranquil's).
+         Seated desk shot: face from y ≈ 600, gold FELIX sign y 260-620, so every pop-up lives in y 150-590 (layout space) with a tight dark edge shadow (no backdrop). */
+      /* the earlier reels' type (dilse / negative / comp / rainwater): ink-stroked Spartan Black caps, ink-stroked Lucida Fax italic lines */
+      .big { font-family: "Spartan", sans-serif; font-weight: 900; color: var(--white); line-height: .95; white-space: nowrap;
+             -webkit-text-stroke: 12px var(--navy); paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.55); }
+      .eb { font-family: "Spartan", sans-serif; font-weight: 800; color: var(--white); line-height: 1; white-space: nowrap;
+            -webkit-text-stroke: 8px var(--navy); paint-order: stroke fill; text-shadow: 0 6px 18px rgba(0,0,0,.55); }
+      .it { font-family: "LucidaFaxDI", serif; color: var(--gold); line-height: 1.12; white-space: nowrap;
+            -webkit-text-stroke: 9px var(--navy); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); }
+      .lab { font-family: "Spartan", sans-serif; font-weight: 800; color: var(--cream); letter-spacing: .2em; text-transform: uppercase; white-space: nowrap;
+             -webkit-text-stroke: 7px var(--navy); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); }
+      .it.gold { color: var(--cream); }
+      .gold { color: var(--gold); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .row { display: flex; align-items: baseline; justify-content: center; gap: 20px; }
+      .w, .l { display: inline-block; }
+      /* user (v3): no dark backdrop behind the graphics; legibility comes from a tight dark edge on every letter and line instead */
+      .glow { display: none; }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; filter: drop-shadow(3px 0 0 #0b0b0b) drop-shadow(-3px 0 0 #0b0b0b) drop-shadow(0 3px 0 #0b0b0b) drop-shadow(0 -3px 0 #0b0b0b) drop-shadow(0 8px 14px rgba(0,0,0,.45)); }
+      .grp { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      /* odometer: a masked window over a vertical strip of values */
+      .odo { overflow: hidden; display: inline-block; vertical-align: top; }
+      .odo .strip { display: flex; flex-direction: column; }
+      .odo .strip > div { text-align: center; }
+      .tag .strip > div { height: 72px; }
+      .tag { position: absolute; background: var(--gold); color: var(--navy); border-radius: 14px 6px 6px 14px; padding: 0 18px 0 30px; border: 6px solid var(--navy);
+             font-family: "Spartan", sans-serif; font-weight: 900; font-size: 56px; height: 84px; line-height: 80px; width: max-content; white-space: nowrap; box-shadow: 0 6px 20px rgba(0,0,0,.45); }
+      .tag::before { content: ""; position: absolute; left: 11px; top: 31px; width: 10px; height: 10px; border-radius: 50%; background: var(--navy); }
+      .badge { width: 84px; height: 84px; border-radius: 50%; background: var(--gold); color: var(--navy); font-family: "Spartan", sans-serif; font-weight: 900;
+               font-size: 58px; line-height: 80px; text-align: center; border: 6px solid var(--navy); box-shadow: 0 6px 20px rgba(0,0,0,.45); flex: none; }
+      .box { width: 58px; height: 58px; border: 6px solid var(--white); outline: 4px solid var(--navy); border-radius: 8px; flex: none; position: relative; box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+      .dot { position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; border-radius: 50%; background: var(--gold); border: 5px solid var(--navy); box-shadow: 0 4px 14px rgba(0,0,0,.5); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.57" data-width="1080" data-height="1920">
+
+      <!-- P0 HOOK: "You DREAM it" — the dot walks the path, the house keeps sliding away while its price tag rolls up, "it COSTS MORE" -->
+      <section id="p0" class="clip" data-start="0.0" data-duration="6.45" data-track-index="0">
+        <div class="glow" id="p0-g" style="left:-120px; top:90px; width:1320px; height:620px"></div>
+        <div class="grp" id="p0-w">
+          <div class="block" style="top:160px"><div class="row" id="p0-t1">
+            <div class="it" style="font-size:62px"><span class="w a">You</span></div>
+            <div class="big" id="p0-dream" style="font-size:112px"></div>
+            <div class="it" style="font-size:62px"><span class="w a">it…</span></div>
+          </div></div>
+          <div class="block" style="top:178px"><div class="it" id="p0-t2" style="font-size:56px"><span class="w b">by</span> <span class="w b">the</span> <span class="w b">time</span> <span class="w b">you</span> <span class="w b">get</span> <span class="w b">there…</span></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="p0-path" d="M130 452 L 960 452" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 18" fill="none" opacity=".8" /></svg>
+          <div class="abs" id="p0-house" style="left:560px; top:300px; width:150px; height:152px">
+            <svg width="150" height="152" viewBox="-75 -150 150 152" style="overflow:visible">
+              <path d="M-62 0 V-78 L0 -132 L62 -78 V0 Z" fill="rgba(0,0,0,.5)" stroke="#ffffff" stroke-width="5" stroke-linejoin="round" />
+              <path d="M-16 0 V-44 H16 V0" fill="none" stroke="#ffd21f" stroke-width="5" stroke-linejoin="round" />
+            </svg>
+            <div class="tag" id="p0-tag" style="left:92px; top:-40px"><div class="odo" style="height:72px"><div class="strip" id="p0-strip">
+              <div>₹</div><div>₹₹</div><div>₹₹₹</div><div>₹₹₹₹</div></div></div></div>
+          </div>
+          <div class="dot" id="p0-dot" style="left:150px; top:452px"></div>
+          <div class="block" style="top:486px"><div class="row" id="p0-t3">
+            <div class="it" style="font-size:56px"><span class="w c">it</span></div>
+            <div class="big gold" id="p0-costs" style="font-size:96px"></div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- P1 "Dream with INFLATION in mind": the word inflates letter by letter, gold chevrons float up off it -->
+      <section id="p1" class="clip" data-start="6.4" data-duration="3.8" data-track-index="1">
+        <div class="glow" id="p1-g" style="left:-120px; top:90px; width:1320px; height:600px"></div>
+        <div class="grp" id="p1-w">
+          <div class="block" style="top:176px"><div class="it" id="p1-l1" style="font-size:62px"><span class="w a">When</span> <span class="w a">you</span> <span class="w a">dream,</span> <span class="w a">keep</span></div></div>
+          <div class="block" style="top:282px"><div class="big" id="p1-inf" style="font-size:136px"></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="p1-chev"></g><path id="p1-ul" d="M200 432 L 880 432" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" fill="none" /></svg>
+          <div class="block" style="top:462px"><div class="it gold" id="p1-l2" style="font-size:58px"><span class="w b">in</span> <span class="w b">mind</span></div></div>
+        </div>
+      </section>
+
+      <!-- P2 HONESTY + HARD WORK: a staircase builds, the gold dot climbs it, "the only way UP" -->
+      <section id="p2" class="clip" data-start="10.25" data-duration="3.65" data-track-index="0">
+        <div class="glow" id="p2-g" style="left:-120px; top:90px; width:1320px; height:620px"></div>
+        <div class="grp" id="p2-w">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="p2-stairs" d="M110 566 H360 V456 H640 V346 H970" stroke="#ffffff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <g transform="translate(860 346)"><g id="p2-arrow">
+              <path d="M0 -14 V -150 M -34 -116 L 0 -150 L 34 -116" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            </g></g>
+          </svg>
+          <div class="abs eb" id="p2-h" style="left:110px; width:250px; top:505px; text-align:center; font-size:42px"></div>
+          <div class="abs eb gold" id="p2-w2" style="left:360px; width:280px; top:395px; text-align:center; font-size:42px"></div>
+          <div class="dot" id="p2-dot" style="left:150px; top:551px"></div>
+          <div class="abs" style="left:96px; top:168px">
+            <div class="it" id="p2-l1" style="font-size:58px"><span class="w a">the</span> <span class="w a">only</span> <span class="w a">way</span></div>
+            <div class="big gold" id="p2-up" style="font-size:132px; margin-top:6px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P3 24 MONTHS, NO GROWTH?: an odometer rolls through the months while the growth line stays flat -->
+      <section id="p3" class="clip" data-start="13.92" data-duration="2.85" data-track-index="1">
+        <div class="glow" id="p3-g" style="left:-120px; top:90px; width:1320px; height:620px"></div>
+        <div class="grp" id="p3-w">
+          <div class="block" style="top:160px"><div class="lab" id="p3-lab" style="font-size:28px">in the same job</div></div>
+          <div class="block" style="top:214px"><div class="row" style="align-items:flex-end; gap:18px">
+            <div class="big" id="p3-odo" style="font-size:150px; display:flex">
+              <div class="odo" style="height:135px; width:92px"><div class="strip" id="p3-tens"></div></div>
+              <div class="odo" style="height:135px; width:92px"><div class="strip" id="p3-ones"></div></div>
+            </div>
+            <div class="big" id="p3-mo" style="font-size:72px; padding-bottom:8px">MONTHS</div>
+          </div></div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="p3-axis" d="M150 430 L 930 430" stroke="#ffffff" stroke-width="3" stroke-linecap="round" fill="none" opacity=".35" />
+            <path id="p3-flat" d="M150 430 L 930 430" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" fill="none" />
+            <circle id="p3-end" cx="930" cy="430" r="12" fill="#ffd21f" />
+          </svg>
+          <div class="block" style="top:466px"><div class="row">
+            <div class="it" id="p3-l2" style="font-size:56px"><span class="w b">and</span></div>
+            <div class="big gold" id="p3-ng" style="font-size:96px"></div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- P4 CHANGE THE JOB → growth is your RIGHT: the flat line kinks upward onto a new path, RIGHT is stamped -->
+      <section id="p4" class="clip" data-start="16.6" data-duration="2.75" data-track-index="0">
+        <div class="glow" id="p4-g" style="left:-120px; top:90px; width:1320px; height:620px"></div>
+        <div class="grp" id="p4-w">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="p4-flat" d="M150 520 L 600 520" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" fill="none" />
+            <path id="p4-dead" d="M600 520 L 930 520" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="4 16" fill="none" />
+            <path id="p4-kink" d="M600 520 C 700 520 760 470 800 380 S 880 220 940 190" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" fill="none" />
+            <g transform="translate(940 190)"><g id="p4-head"><path d="M-40 -2 L 0 0 L -14 36" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" /></g></g>
+          </svg>
+          <div class="grp" id="p4-a">
+            <div class="abs" style="left:90px; top:176px">
+              <div class="big" id="p4-ch" style="font-size:124px"></div>
+              <div class="big gold" id="p4-job" style="font-size:124px; margin-top:8px"></div>
+            </div>
+          </div>
+          <div class="grp" id="p4-b">
+            <div class="abs" style="left:90px; top:180px">
+              <div class="it" id="p4-l1" style="font-size:60px"><span class="w b">Growth</span> <span class="w b">is</span> <span class="w b">your</span></div>
+              <div class="big gold" id="p4-right" style="font-size:150px; margin-top:12px">RIGHT</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P5 "IT'S MY FATE" → you're writing it, with your own hands (a pen writes the script line) -->
+      <section id="p5" class="clip" data-start="19.4" data-duration="4.5" data-track-index="1">
+        <div class="glow" id="p5-g" style="left:-120px; top:90px; width:1320px; height:640px"></div>
+        <div class="grp" id="p5-w">
+          <div class="block" style="top:160px"><div class="it" id="p5-l1" style="font-size:54px"><span class="w a">If</span> <span class="w a">you</span> <span class="w a">tell</span> <span class="w a">yourself</span></div></div>
+          <div class="block" style="top:232px"><div class="row" id="p5-fate-row" style="gap:10px">
+            <div class="big gold" id="p5-q1" style="font-size:110px">“</div>
+            <div class="big" id="p5-fate" style="font-size:104px"></div>
+            <div class="big gold" id="p5-q2" style="font-size:110px">”</div>
+          </div></div>
+          <div class="block" style="top:362px"><div class="it" id="p5-l2" style="font-size:52px"><span class="w b">you're</span> <span class="w b">writing</span> <span class="w b">it</span></div></div>
+          <div class="block" style="top:404px"><div class="it gold" id="p5-script" style="font-family:'Vibes'; font-size:126px; line-height:1.25; padding:0 20px; -webkit-text-stroke: 8px #0b0b0b">with your own hands</div></div>
+          <div class="abs" id="p5-pen" style="left:0; top:0; width:0; height:0">
+            <svg width="120" height="120" viewBox="0 -120 120 120" style="position:absolute; left:-6px; top:-114px; overflow:visible">
+              <g transform="rotate(38)">
+                <path d="M0 0 L -9 -30 L 9 -30 Z" fill="#ffd21f" stroke="#0b0b0b" stroke-width="2" />
+                <rect x="-11" y="-118" width="22" height="88" rx="6" fill="#0b0b0b" stroke="#ffd21f" stroke-width="3" />
+                <rect x="-11" y="-46" width="22" height="8" fill="#ffd21f" />
+              </g>
+            </svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- P6 In those two years: skill grew? company gained? ✕ ✕ → 1 FIX YOURSELF FIRST, 2 then change the job -->
+      <section id="p6" class="clip" data-start="24.25" data-duration="10.3" data-track-index="0">
+        <div class="glow" id="p6-g" style="left:-120px; top:90px; width:1320px; height:620px"></div>
+        <div class="grp" id="p6-b">
+          <div class="block" style="top:162px"><div class="it" id="p6-l1" style="font-size:54px"><span class="w b">In</span> <span class="w b">those</span> <span class="w b">two</span> <span class="w b">years…</span></div></div>
+          <div class="abs" style="left:110px; top:262px; display:flex; flex-direction:column; gap:40px">
+            <div class="row" id="p6-r1" style="justify-content:flex-start; align-items:center; gap:30px">
+              <div class="box" id="p6-b1"></div><div class="eb" style="font-size:58px">did your <span class="gold">SKILL</span> grow?</div>
+            </div>
+            <div class="row" id="p6-r2" style="justify-content:flex-start; align-items:center; gap:30px">
+              <div class="box" id="p6-b2"></div><div class="eb" style="font-size:58px">did the <span class="gold">COMPANY</span> gain?</div>
+            </div>
+          </div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="p6-x1a" d="M124 278 L 158 312" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="p6-x1b" d="M158 278 L 124 312" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="p6-x2a" d="M124 376 L 158 410" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" fill="none" />
+            <path id="p6-x2b" d="M158 376 L 124 410" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" fill="none" />
+          </svg>
+        </div>
+        <div class="grp" id="p6-c">
+          <div class="block" style="top:172px"><div class="row" style="align-items:center; gap:28px">
+            <div class="badge" id="p6-n1">1</div>
+            <div class="big" id="p6-fix" style="font-size:112px"></div>
+          </div></div>
+          <div class="block" style="top:290px"><div class="big gold" id="p6-first" style="font-size:128px"></div></div>
+          <div class="block" style="top:446px"><div class="row" style="align-items:center; gap:24px">
+            <div class="badge" id="p6-n2" style="width:70px; height:70px; font-size:46px; line-height:64px">2</div>
+            <div class="it" id="p6-then" style="font-size:58px"><span class="w d">then</span> <span class="w d">change</span> <span class="w d">the</span> <span class="w d">job</span></div>
+          </div></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ======== TIMING TABLE: t = pop-up start in the timeline (s); other keys = beats in seconds AFTER t; end = pop-up length ========
+      // Provisional, against the RAW clip (speech starts 3.74). Re-time from the transcript of the user's cut, then re-render.
+      const AT = {
+        p0: { t: 0.0, reach: 3.5, costs: 4.85, end: 6.45 },   // dream 2.76, achieve 3.86 (reach), mehngi 5.60 (costs)
+        p1: { t: 6.4, inf: 1.05, inn: 2.0, end: 3.8 },       // to dream 6.36, inflation 7.52 (inf), khayal 8.40 (inn)
+        p2: { t: 10.25, hon: 0.25, hard: 1.05, up: 2.55, end: 3.65 }, // sachchai 10.50, mehnat 11.34, aage 12.84
+        p3: { t: 13.92, ng: 1.75, end: 2.85 },              // agar do saal 13.92-14.64, grow nahi 15.90
+        p4: { t: 16.6, right: 1.15, end: 2.75 },             // change the job 16.74, har insaan ka haq 17.77-18.55
+        p5: { t: 19.4, hands: 2.6, pen: 1.0, end: 4.5 },     // yahi kismat 19.93, apne haathon 22.72-23.30
+        p6: { t: 24.25, r1: 2.45, x1: 3.75, r2: 4.35, x2: 6.65, fix: 7.25, then: 9.1, end: 10.3 }, // do saal 24.39, aapka hunar 26.71, nahi hua 27.95, company 29.54, nahi ho raha 30.88, pehle 31.50, baad mein 33.39, end 34.55
+      };
+      // the <section> data-start/data-duration attributes mirror t/end: work/retime.py rewrites both
+
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power2.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const letters = (sel, text) => { const e = $(sel); e.innerHTML = [...text].map((c) => (c === " " ? "&nbsp;" : `<span class="l">${c}</span>`)).join(""); return [...e.querySelectorAll(".l")]; };
+      const T = (t) => Math.max(0, t);
+      const glowIn = (sel, tin, tout) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 0.94, duration: 0.3, ease: "power1.out" }, T(tin));
+        tl.to(sel, { opacity: 0, duration: 0.3, ease: "power1.in" }, tout);
+      };
+      const wordsIn = (sel, t, step = 0.1) => $$(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 18, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease }, t + i * step));
+      // THE CLIMB: letters step up into place one after another, each from a little lower than the last, like stairs
+      const climb = (sel, text, t, dur = 0.42, rise = 26) => {
+        const ls = letters(sel, text);
+        ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: rise + (ls.length - i) * 6, x: -10 }, { opacity: 1, y: 0, x: 0, duration: dur, ease: "back.out(2.2)" }, t + i * 0.04));
+        return ls;
+      };
+      // heavy landing: letters drop from above and settle with a small bounce
+      const drop = (sel, text, t) => {
+        const ls = letters(sel, text);
+        ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -80 }, { opacity: 1, y: 0, duration: 0.28, ease: "power4.in" }, t + i * 0.035));
+        tl.fromTo(sel, { y: 0 }, { keyframes: [{ y: 7, duration: 0.06 }, { y: 0, duration: 0.22, ease: "power2.out" }], immediateRender: false }, t + 0.28 + (ls.length - 1) * 0.035);
+        return ls;
+      };
+      const out = (sels, t, d = 0.28) => tl.to(sels, { opacity: 0, y: -16, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+      const draw = (p, t, dur, e = "power2.inOut") => { p = typeof p === "string" ? $(p) : p; const L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      const pop = (sel, t, from = 0) => tl.fromTo(sel, { opacity: 0, scale: from, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.4)" }, t);
+      // the dot hops from (x0,y0) to (x1,y1) in an arc (it is positioned by left/top; hops move x/y offsets)
+      const hop = (sel, dx, dy, t, dur = 0.34, h = 46) => {
+        tl.to(sel, { x: dx, duration: dur, ease: "none" }, t);
+        tl.to(sel, { keyframes: [{ y: Math.min(0, dy) - h, duration: dur * 0.5, ease: "power2.out" }, { y: dy, duration: dur * 0.5, ease: "power2.in" }] }, t);
+      };
+
+      // ==================== P0 HOOK ====================
+      { const a = AT.p0, t = a.t;
+        glowIn("#p0-g", t - 0.1, t + a.end - 0.3);
+        wordsIn("#p0-t1 .a", t, 0.5);
+        climb("#p0-dream", "DREAM", t + 0.15);
+        draw("#p0-path", t + 0.3, 0.6, "power1.out");
+        pop("#p0-house", t + 0.5, 0.4);
+        pop("#p0-dot", t + 0.45, 0);
+        tl.fromTo("#p0-tag", { opacity: 0, rotation: -25, transformOrigin: "0% 50%" }, { opacity: 1, rotation: 0, duration: 0.45, ease: "back.out(2)" }, t + 0.8);
+        // the walk: the dot keeps walking, the house keeps sliding just as far ahead and shrinks a little
+        const walk = a.costs + 0.3 - 1.0;
+        tl.to("#p0-dot", { x: 560, duration: walk, ease: "none" }, t + 1.0);
+        tl.to("#p0-dot", { keyframes: [...Array(Math.round(walk / 0.3))].flatMap(() => [{ y: -12, duration: 0.15, ease: "power1.out" }, { y: 0, duration: 0.15, ease: "power1.in" }]) }, t + 1.0);
+        tl.to("#p0-house", { x: 230, scale: 0.86, transformOrigin: "50% 100%", duration: walk, ease: "power1.in" }, t + 1.0);
+        // the tag rolls ₹ → ₹₹ → ₹₹₹ → ₹₹₹₹
+        const rolls = [t + 1.6, t + (1.6 + a.costs) / 2, t + a.costs + 0.1];
+        rolls.forEach((rt, k) => tl.to("#p0-strip", { y: -72 * (k + 1), duration: 0.35, ease: "back.out(1.8)" }, rt));
+        out("#p0-t1", t + a.reach - 0.25, 0.22);
+        wordsIn("#p0-t2 .b", t + a.reach, 0.08);
+        wordsIn("#p0-t3 .c", t + a.costs - 0.15);
+        drop("#p0-costs", "COSTS MORE", t + a.costs - 0.05);
+        tl.to("#p0-tag", { keyframes: [{ scale: 1.25, duration: 0.12 }, { scale: 1, duration: 0.3, ease: "back.out(2)" }] }, t + a.costs + 0.15);
+        out("#p0-w", t + a.end - 0.3);
+      }
+
+      // ==================== P1 INFLATION ====================
+      { const a = AT.p1, t = a.t;
+        glowIn("#p1-g", t - 0.1, t + a.end - 0.3);
+        wordsIn("#p1-l1 .a", t, 0.12);
+        // the word inflates: every letter puffs up past full size and settles, from the middle outwards
+        const ls = letters("#p1-inf", "INFLATION"), c = (ls.length - 1) / 2;
+        ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, scale: 0.35, transformOrigin: "50% 80%" },
+          { keyframes: [{ opacity: 1, scale: 1.26, duration: 0.24, ease: "power2.out" }, { scale: 0.94, duration: 0.14 }, { scale: 1, duration: 0.2, ease: "power1.out" }] }, t + a.inf - 0.1 + Math.abs(i - c) * 0.035));
+        // and keeps swelling gently while it is on screen
+        tl.fromTo("#p1-inf", { scale: 1 }, { scale: 1.07, duration: a.end - a.inf - 0.3, ease: "sine.inOut", transformOrigin: "50% 60%", immediateRender: false }, t + a.inf + 0.5);
+        draw("#p1-ul", t + a.inf + 0.2, 0.5, "power2.out");
+        for (let i = 0; i < 9; i++) {
+          const x = i % 2 ? 60 + rnd(i, 1) * 70 : 950 + rnd(i, 1) * 70, g = el("g", { opacity: 0 }, $("#p1-chev"));
+          el("path", { d: "M-14 8 L 0 -6 L 14 8", stroke: "#ffd21f", "stroke-width": 5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g);
+          tl.fromTo(g, { x, y: 440, opacity: 0 }, { keyframes: [{ opacity: 0.95, duration: 0.15 }, { y: 250 - rnd(i, 2) * 60, opacity: 0, duration: 0.9, ease: "power1.out" }], immediateRender: false }, t + a.inf + 0.35 + rnd(i, 3) * 0.9);
+        }
+        wordsIn("#p1-l2 .b", t + a.inn, 0.1);
+        out("#p1-w", t + a.end - 0.3);
+      }
+
+      // ==================== P2 THE ONLY WAY UP ====================
+      { const a = AT.p2, t = a.t;
+        glowIn("#p2-g", t - 0.1, t + a.end - 0.3);
+        draw("#p2-stairs", t, 0.8, "power1.inOut");
+        pop("#p2-dot", t + 0.15);
+        climb("#p2-h", "HONESTY", t + a.hon);
+        hop("#p2-dot", 85, 0, t + a.hon + 0.2, 0.3, 30);
+        climb("#p2-w2", "HARD WORK", t + a.hard);
+        hop("#p2-dot", 355, -110, t + a.hard + 0.15);
+        hop("#p2-dot", 635, -220, t + a.up - 0.1);
+        tl.fromTo("#p2-arrow", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(2)" }, t + a.up + 0.2);
+        tl.to("#p2-arrow", { y: -14, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 1 }, t + a.up + 0.6);
+        wordsIn("#p2-l1 .a", t + a.up - 0.2, 0.1);
+        climb("#p2-up", "UP", t + a.up + 0.1, 0.45, 40);
+        out("#p2-w", t + a.end - 0.3);
+      }
+
+      // ==================== P3 24 MONTHS, NO GROWTH? ====================
+      { const a = AT.p3, t = a.t, H = 135;
+        $("#p3-tens").innerHTML = [0, 1, 2].map((d) => `<div style="height:${H}px">${d}</div>`).join("");
+        $("#p3-ones").innerHTML = [...Array(25)].map((_, d) => `<div style="height:${H}px">${d % 10}</div>`).join("");
+        glowIn("#p3-g", t - 0.1, t + a.end - 0.3);
+        tl.fromTo("#p3-lab", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.35, ease }, t);
+        tl.fromTo(["#p3-odo", "#p3-mo"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.3, ease, stagger: 0.08 }, t);
+        // the odometer: the ones wheel spins continuously, the tens wheel only turns as the ones roll from 9 to 0
+        const m = { v: 0 };
+        tl.to(m, { v: 24, duration: 1.5, ease: "power2.inOut", onUpdate: () => {
+          const v = m.v, tens = Math.floor(v / 10) + Math.max(0, (v % 10) - 9);
+          gsap.set("#p3-ones", { y: -v * H }); gsap.set("#p3-tens", { y: -tens * H });
+        } }, t + 0.15);
+        tl.set("#p3-ones", { y: 0 }, 0); tl.set("#p3-tens", { y: 0 }, 0);
+        draw("#p3-axis", t + 0.1, 0.4, "power1.out");
+        draw("#p3-flat", t + 0.15, 1.5, "power2.inOut");
+        tl.fromTo("#p3-end", { opacity: 0, x: -780 }, { opacity: 1, x: 0, duration: 1.5, ease: "power2.inOut" }, t + 0.15);
+        // flat: the end dot blinks
+        tl.to("#p3-end", { keyframes: [{ opacity: 0.2, duration: 0.15 }, { opacity: 1, duration: 0.15 }, { opacity: 0.2, duration: 0.15 }, { opacity: 1, duration: 0.15 }] }, t + 1.7);
+        wordsIn("#p3-l2 .b", t + a.ng - 0.1);
+        drop("#p3-ng", "NO GROWTH?", t + a.ng);
+        out("#p3-w", t + a.end - 0.3);
+      }
+
+      // ==================== P4 CHANGE THE JOB → RIGHT ====================
+      { const a = AT.p4, t = a.t;
+        glowIn("#p4-g", t - 0.1, t + a.end - 0.3);
+        draw("#p4-flat", t, 0.35, "power1.out");
+        tl.fromTo("#p4-dead", { opacity: 0 }, { opacity: 0.4, duration: 0.3 }, t + 0.2);
+        climb("#p4-ch", "CHANGE", t + 0.05);
+        climb("#p4-job", "THE JOB", t + 0.35);
+        // the line breaks off the flat path and climbs: arrowhead rides the end
+        draw("#p4-kink", t + 0.3, 0.5, "power2.in");
+        tl.fromTo("#p4-head", { opacity: 0, scale: 0.3, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(3)" }, t + 0.75);
+        tl.to("#p4-dead", { opacity: 0.12, duration: 0.4 }, t + 0.7);
+        out("#p4-a", t + a.right - 0.18, 0.18);
+        wordsIn("#p4-l1 .b", t + a.right - 0.1, 0.1);
+        // the stamp: RIGHT slams in from big, the whole group shakes once
+        tl.fromTo("#p4-right", { opacity: 0, scale: 2.2, transformOrigin: "30% 50%" }, { opacity: 1, scale: 1, duration: 0.24, ease: "power4.in" }, t + a.right + 0.25);
+        tl.to("#p4-b", { keyframes: [{ x: -7, duration: 0.04 }, { x: 6, duration: 0.05 }, { x: -3, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t + a.right + 0.49);
+        out("#p4-w", t + a.end - 0.3);
+      }
+
+      // ==================== P5 FATE, WRITTEN BY YOUR OWN HANDS ====================
+      { const a = AT.p5, t = a.t;
+        glowIn("#p5-g", t - 0.1, t + a.end - 0.3);
+        wordsIn("#p5-l1 .a", t, 0.1);
+        tl.fromTo("#p5-q1", { opacity: 0, x: 30 }, { opacity: 1, x: 0, duration: 0.35, ease }, t + 0.3);
+        tl.fromTo("#p5-q2", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease }, t + 0.3);
+        climb("#p5-fate", "IT'S MY FATE", t + 0.35);
+        tl.to("#p5-fate-row", { opacity: 0.75, scale: 0.9, transformOrigin: "50% 50%", duration: 0.4, ease }, t + a.hands - 0.4);
+        wordsIn("#p5-l2 .b", t + a.hands - 0.35, 0.1);
+        // the pen writes the script line: a left-to-right clip reveal with the nib riding its edge
+        const S = $("#p5-script"), dur = a.pen, x0 = 150, x1 = 930, yb = 548;
+        tl.fromTo(S, { clipPath: "inset(-20% 100% -20% 0%)" }, { clipPath: "inset(-20% 0% -20% 0%)", duration: dur, ease: "power1.inOut" }, t + a.hands);
+        tl.fromTo("#p5-pen", { opacity: 0, x: x0, y: yb }, { opacity: 1, duration: 0.15 }, t + a.hands - 0.1);
+        tl.to("#p5-pen", { x: x1, duration: dur, ease: "power1.inOut" }, t + a.hands);
+        tl.to("#p5-pen", { keyframes: [...Array(8)].flatMap((_, i) => [{ y: yb - 34 - rnd(i, 7) * 26, duration: dur / 16 }, { y: yb, duration: dur / 16 }]) }, t + a.hands);
+        tl.to("#p5-pen", { opacity: 0, x: x1 + 40, y: yb - 60, duration: 0.3, ease: "power1.in" }, t + a.hands + dur + 0.05);
+        out("#p5-w", t + a.end - 0.3);
+      }
+
+      // ==================== P6 WAIT → CHECKLIST → FIX YOURSELF FIRST ====================
+      { const a = AT.p6, t = a.t;
+        glowIn("#p6-g", t - 0.1, t + a.end - 0.3);
+        wordsIn("#p6-l1 .b", t, 0.12);
+        tl.fromTo("#p6-r1", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease }, t + a.r1);
+        draw("#p6-x1a", t + a.x1, 0.14, "power2.out"); draw("#p6-x1b", t + a.x1 + 0.12, 0.14, "power2.out");
+        tl.fromTo("#p6-r2", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease }, t + a.r2);
+        draw("#p6-x2a", t + a.x2, 0.14, "power2.out"); draw("#p6-x2b", t + a.x2 + 0.12, 0.14, "power2.out");
+        out("#p6-b", t + a.fix - 0.3, 0.25);
+        // the order: badge 1 drops onto its step, FIX YOURSELF climbs in, FIRST lands; later badge 2 and the second step
+        tl.fromTo("#p6-n1", { opacity: 0, y: -90 }, { keyframes: [{ opacity: 1, y: 0, duration: 0.3, ease: "power3.in" }, { y: -14, duration: 0.12, ease: "power1.out" }, { y: 0, duration: 0.12, ease: "power1.in" }] }, t + a.fix - 0.05);
+        climb("#p6-fix", "FIX YOURSELF", t + a.fix + 0.1);
+        drop("#p6-first", "FIRST", t + a.fix + 0.6);
+        tl.fromTo("#p6-n2", { opacity: 0, y: -70 }, { keyframes: [{ opacity: 1, y: 0, duration: 0.28, ease: "power3.in" }, { y: -10, duration: 0.1, ease: "power1.out" }, { y: 0, duration: 0.1, ease: "power1.in" }] }, t + a.then - 0.1);
+        wordsIn("#p6-then .d", t + a.then + 0.1, 0.1);
+        out("#p6-c", t + a.end - 0.3);
+      }
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

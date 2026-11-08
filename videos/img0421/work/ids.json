@@ -1,0 +1,22 @@
+{
+ "assets": {
+  "IMG_0421.MOV": "asset_0d5xvygve9",
+  "IMG_0421_clean.mp4": "asset_c2kpnvhlci",
+  "logo_shadow.png": "asset_w28qwuhdr5",
+  "split_divider.png": "asset_4yghruxmzf",
+  "Felix End Card.mp4": "asset_74l1jo8n2d",
+  "reels_safe_zone_1080x1920.png": "asset_3aween048o",
+  "whoosh_mixkit-1491.mp3": "asset_sgroj2peu5",
+  "whoosh_mixkit-1485.mp3": "asset_8bu9lm2voa"
+ },
+ "dur": {
+  "asset_0d5xvygve9": 156.523,
+  "asset_c2kpnvhlci": 156.5,
+  "asset_w28qwuhdr5": null,
+  "asset_4yghruxmzf": null,
+  "asset_74l1jo8n2d": 10.027,
+  "asset_3aween048o": null,
+  "asset_sgroj2peu5": 1.149,
+  "asset_8bu9lm2voa": 0.522
+ }
+}

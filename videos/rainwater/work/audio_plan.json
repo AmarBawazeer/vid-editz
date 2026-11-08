@@ -1,0 +1,269 @@
+{
+ "sfx": [
+  {
+   "name": "r10_hook_rain",
+   "record_s": 0.0,
+   "track": 2
+  },
+  {
+   "name": "r10_hook_pour",
+   "record_s": 0.1,
+   "track": 3
+  },
+  {
+   "name": "r10_must_splash",
+   "record_s": 1.8,
+   "track": 3
+  },
+  {
+   "name": "r10_must_body",
+   "record_s": 1.8,
+   "track": 4
+  },
+  {
+   "name": "r10_monsoon_whoosh",
+   "record_s": 2.22,
+   "track": 5
+  },
+  {
+   "name": "r10_alarm",
+   "record_s": 4.74,
+   "track": 2
+  },
+  {
+   "name": "r10_wake_hit",
+   "record_s": 5.3,
+   "track": 3
+  },
+  {
+   "name": "r10_regret_whoosh",
+   "record_s": 5.66,
+   "track": 4
+  },
+  {
+   "name": "r10_tear_drip",
+   "record_s": 6.86,
+   "track": 2
+  },
+  {
+   "name": "r10_e1_whoosh",
+   "record_s": 6.98,
+   "track": 3
+  },
+  {
+   "name": "r10_e1_rain",
+   "record_s": 7.1,
+   "track": 4
+  },
+  {
+   "name": "r10_step_hit",
+   "record_s": 7.64,
+   "track": 2
+  },
+  {
+   "name": "r10_feet_hit",
+   "record_s": 7.86,
+   "track": 5
+  },
+  {
+   "name": "r10_pit0",
+   "record_s": 7.94,
+   "track": 6
+  },
+  {
+   "name": "r10_pit1",
+   "record_s": 8.16,
+   "track": 2
+  },
+  {
+   "name": "r10_pit2",
+   "record_s": 8.38,
+   "track": 3
+  },
+  {
+   "name": "r10_pit3",
+   "record_s": 8.6,
+   "track": 5
+  },
+  {
+   "name": "r10_pit4",
+   "record_s": 8.82,
+   "track": 2
+  },
+  {
+   "name": "r10_years_hit",
+   "record_s": 10.05,
+   "track": 2
+  },
+  {
+   "name": "r10_year0",
+   "record_s": 10.08,
+   "track": 3
+  },
+  {
+   "name": "r10_year1",
+   "record_s": 10.3,
+   "track": 5
+  },
+  {
+   "name": "r10_year2",
+   "record_s": 10.52,
+   "track": 3
+  },
+  {
+   "name": "r10_year3",
+   "record_s": 10.74,
+   "track": 2
+  },
+  {
+   "name": "r10_year4",
+   "record_s": 10.96,
+   "track": 3
+  },
+  {
+   "name": "r10_tombs_whoosh",
+   "record_s": 12.33,
+   "track": 2
+  },
+  {
+   "name": "r10_city_sweep",
+   "record_s": 12.7,
+   "track": 3
+  },
+  {
+   "name": "r10_drop_land1",
+   "record_s": 13.88,
+   "track": 2
+  },
+  {
+   "name": "r10_next_sweep",
+   "record_s": 15.36,
+   "track": 2
+  },
+  {
+   "name": "r10_drop_land2",
+   "record_s": 16.33,
+   "track": 3
+  },
+  {
+   "name": "r10_arid_whoosh",
+   "record_s": 16.75,
+   "track": 2
+  },
+  {
+   "name": "r10_drain",
+   "record_s": 17.85,
+   "track": 2
+  },
+  {
+   "name": "r10_them_hit",
+   "record_s": 19.92,
+   "track": 2
+  },
+  {
+   "name": "r10_land_hit",
+   "record_s": 23.54,
+   "track": 2
+  },
+  {
+   "name": "r10_badge1",
+   "record_s": 24.42,
+   "track": 2
+  },
+  {
+   "name": "r10_tree_grow",
+   "record_s": 25.75,
+   "track": 2
+  },
+  {
+   "name": "r10_badge2",
+   "record_s": 26.58,
+   "track": 2
+  },
+  {
+   "name": "r10_list_rain",
+   "record_s": 27.95,
+   "track": 2
+  },
+  {
+   "name": "r10_list_pour",
+   "record_s": 27.95,
+   "track": 3
+  },
+  {
+   "name": "r10_check",
+   "record_s": 29.38,
+   "track": 3
+  },
+  {
+   "name": "r10_e2_whoosh",
+   "record_s": 29.6,
+   "track": 2
+  },
+  {
+   "name": "r10_e2_rain",
+   "record_s": 29.75,
+   "track": 4
+  },
+  {
+   "name": "r10_e2_pour",
+   "record_s": 30.12,
+   "track": 5
+  },
+  {
+   "name": "r10_pit_fill",
+   "record_s": 30.9,
+   "track": 2
+  },
+  {
+   "name": "r10_gw_sweep",
+   "record_s": 32.15,
+   "track": 2
+  },
+  {
+   "name": "r10_houses_pop",
+   "record_s": 33.27,
+   "track": 2
+  },
+  {
+   "name": "r10_hand_hit",
+   "record_s": 34.08,
+   "track": 2
+  },
+  {
+   "name": "r10_hand_splash",
+   "record_s": 34.1,
+   "track": 3
+  },
+  {
+   "name": "r10_waste_drip",
+   "record_s": 37.4,
+   "track": 2
+  },
+  {
+   "name": "r10_waste_drops",
+   "record_s": 37.52,
+   "track": 3
+  },
+  {
+   "name": "r10_answer_hit",
+   "record_s": 38.54,
+   "track": 2
+  },
+  {
+   "name": "r10_answer_body",
+   "record_s": 38.54,
+   "track": 3
+  },
+  {
+   "name": "r10_you_pop",
+   "record_s": 38.78,
+   "track": 4
+  },
+  {
+   "name": "r10_outro_whoosh",
+   "record_s": 39.08,
+   "track": 2
+  }
+ ]
+}

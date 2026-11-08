@@ -32,3 +32,6 @@ __pycache__/
 .hyperframes/
 node_modules/
 *.log
+
+# Raw PCM audio dumps from footage (work files)
+*.pcm

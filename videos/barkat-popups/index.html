@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); font-weight: 900; }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --cream: #fff4d6; --gold: #ffd21f; --ink: #0b0b0b; }
+      .clip { position: absolute; inset: 0; }
+      /* Reel 14 "Barkat" — language: THE LEDGER. Minimal and calm: words rise out of a hidden baseline (mask reveal), hairline rules draw,
+         UI status pills (ON HOLD / PAID FIRST) pop like app notifications, a payment queue reorders itself, a gold shine sweeps the key word.
+         House type of the earlier reels: ink-stroked League Spartan caps in cream/yellow, ink-stroked Lucida Fax italic, ink-bordered chips. No backdrop.
+         Layout: 0-14 s is a walk-and-talk (head y 450-900) → pop-ups sit at chest height, y 975-1248 (above the bottom UI zone).
+         14 s on is seated (head from y ≈ 800) → pop-ups sit in y 320-740, under the Felix logo bug (x 612-1000, y 50-295). */
+      .big { font-family: "Spartan", sans-serif; font-weight: 900; color: var(--cream); line-height: .95; white-space: nowrap;
+             -webkit-text-stroke: 12px var(--ink); paint-order: stroke fill; text-shadow: 0 8px 22px rgba(0,0,0,.4); }
+      .eb { font-family: "Spartan", sans-serif; font-weight: 800; color: var(--cream); line-height: 1; white-space: nowrap;
+            -webkit-text-stroke: 8px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 14px rgba(0,0,0,.4); }
+      .it { font-family: "LucidaFaxDI", serif; color: var(--gold); line-height: 1.12; white-space: nowrap;
+            -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; text-shadow: 0 5px 16px rgba(0,0,0,.4); }
+      .lab { font-family: "Spartan", sans-serif; font-weight: 800; color: var(--cream); letter-spacing: .22em; text-transform: uppercase; white-space: nowrap;
+             -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 14px rgba(0,0,0,.45); }
+      .gold { color: var(--gold); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      /* mask reveal: the line is clipped by its own box (padded so strokes/descenders show at rest); words rise into it from below */
+      .mask { display: inline-block; overflow: hidden; padding: 16px 22px 22px; margin: -16px -22px -22px; vertical-align: top; position: relative; }
+      .w { display: inline-block; }
+      /* the shine: a plain-text twin over the word, filled only by a moving white band */
+      .shine { position: absolute; left: 22px; top: 16px; -webkit-text-stroke: 0; text-shadow: none; color: transparent;
+               background: linear-gradient(100deg, rgba(255,255,255,0) 40%, rgba(255,255,255,.95) 50%, rgba(255,255,255,0) 60%);
+               background-size: 300% 100%; background-position: 100% 0; -webkit-background-clip: text; background-clip: text; }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .grp { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      /* UI status pill (app-notification look, in Felix colours) */
+      .pill { display: inline-flex; align-items: center; gap: 16px; height: 76px; padding: 0 30px 0 22px; border-radius: 40px; border: 6px solid var(--ink);
+              background: var(--cream); color: var(--ink); font-family: "Spartan", sans-serif; font-weight: 900; font-size: 38px; letter-spacing: .06em;
+              white-space: nowrap; box-shadow: 0 6px 18px rgba(0,0,0,.35); }
+      .pill.g { background: var(--gold); }
+      .pill.sm { height: 58px; font-size: 30px; padding: 0 22px 0 16px; gap: 12px; border-width: 5px; }
+      .pill .ic { width: 34px; height: 34px; flex: none; }
+      .pill.sm .ic { width: 26px; height: 26px; }
+      .pill .tx { padding-top: 6px; }
+      .badge { position: relative; width: 84px; height: 84px; border-radius: 50%; background: var(--gold); color: var(--ink); font-family: "Spartan", sans-serif; font-weight: 900;
+               font-size: 54px; text-align: center; border: 6px solid var(--ink); box-shadow: 0 6px 18px rgba(0,0,0,.35); flex: none; }
+      .badge span { position: absolute; left: 0; right: 0; top: 0; line-height: 84px; padding-top: 4px; }
+      .row { display: flex; align-items: center; gap: 26px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.85" data-width="1080" data-height="1920">
+
+      <!-- P0 HOOK: "Want BARAKAH in your business?" → "keep your dealings CLEAN ✓" (walk-and-talk: chest height) -->
+      <section id="p0" class="clip" data-start="0" data-duration="4.65" data-track-index="0">
+        <div class="grp" id="p0-a">
+          <div class="block" style="top:975px"><div class="it mask" id="p0-l1" style="font-size:62px"><span class="w">Want</span></div></div>
+          <div class="block" style="top:1040px"><div class="mask"><div class="big gold w" id="p0-bar" style="font-size:150px">BARAKAH</div><div class="big shine" id="p0-bar-s" style="font-size:150px">BARAKAH</div></div></div>
+          <div class="block" style="top:1186px"><div class="it mask" id="p0-l2" style="font-size:54px"><span class="w">in</span> <span class="w">your</span> <span class="w">business?</span></div></div>
+        </div>
+        <div class="grp" id="p0-b" data-layout-allow-overlap>
+          <div class="block" style="top:990px"><div class="it mask" id="p0-l3" style="font-size:60px"><span class="w">keep</span> <span class="w">your</span> <span class="w">dealings</span></div></div>
+          <div class="block" style="top:1068px"><div class="mask"><div class="big w" id="p0-clean" style="font-size:170px">CLEAN</div><div class="big shine" id="p0-clean-s" style="font-size:170px">CLEAN</div></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="p0-tick" d="M872 1150 L 902 1182 L 958 1112" stroke="#ffd21f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" style="filter: drop-shadow(0 0 0 #0b0b0b) drop-shadow(3px 3px 0 #0b0b0b) drop-shadow(-3px -3px 0 #0b0b0b) drop-shadow(3px -3px 0 #0b0b0b) drop-shadow(-3px 3px 0 #0b0b0b)" /></svg>
+        </div>
+      </section>
+
+      <!-- P1 "NEVER" + the pill [⏸ PAYMENT ON HOLD] gets struck through -->
+      <section id="p1" class="clip" data-start="4.7" data-duration="2.6" data-track-index="1">
+        <div class="grp" id="p1-w">
+          <div class="block" style="top:985px"><div class="mask"><div class="big w" id="p1-never" style="font-size:160px">NEVER</div></div></div>
+          <div class="block" style="top:1160px"><div class="pill" id="p1-pill" style="height:88px; font-size:46px; padding:0 34px 0 26px">
+            <svg class="ic" viewBox="0 0 34 34"><rect x="5" y="3" width="8" height="28" rx="2" fill="#0b0b0b" /><rect x="21" y="3" width="8" height="28" rx="2" fill="#0b0b0b" /></svg>
+            <span class="tx">PAYMENT <span id="p1-oh">ON HOLD</span></span></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="p1-strike" d="M0 0" stroke="#ffd21f" stroke-width="7" stroke-linecap="round" fill="none" style="filter: drop-shadow(2px 2px 0 #0b0b0b) drop-shadow(-2px -2px 0 #0b0b0b)" /></svg>
+        </div>
+      </section>
+
+      <!-- P2 "Then watch…" → "you won't need anyone's INVESTMENT" + [NOT NEEDED] stamp -->
+      <section id="p2" class="clip" data-start="7.38" data-duration="4.9" data-track-index="0">
+        <div class="grp" id="p2-a">
+          <div class="block" style="top:1060px"><div class="it mask" id="p2-l0" style="font-size:66px"><span class="w">Then</span> <span class="w">watch…</span></div></div>
+        </div>
+        <div class="grp" id="p2-b">
+          <div class="block" style="top:985px"><div class="it mask" id="p2-l1" style="font-size:56px"><span class="w">you</span> <span class="w">won't</span> <span class="w">need</span> <span class="w">anyone's</span></div></div>
+          <div class="block" style="top:1058px"><div class="mask"><div class="big w" id="p2-inv" style="font-size:112px">INVESTMENT</div></div></div>
+          <div class="block" style="top:1176px"><div class="pill g" id="p2-pill"><span class="tx">NOT NEEDED</span></div></div>
+        </div>
+      </section>
+
+      <!-- P3 "your business GROWS on its own": a hairline growth line draws up behind the word -->
+      <section id="p3" class="clip" data-start="12.3" data-duration="1.65" data-track-index="1">
+        <div class="grp" id="p3-w">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="p3-line" d="M150 1236 C 330 1236 420 1190 540 1130 S 760 1010 930 982" stroke="#fff4d6" stroke-width="7" stroke-linecap="round" fill="none" style="filter: drop-shadow(2px 2px 0 #0b0b0b) drop-shadow(-2px -2px 0 #0b0b0b) drop-shadow(2px -2px 0 #0b0b0b) drop-shadow(-2px 2px 0 #0b0b0b)" />
+            <g transform="translate(930 982)"><g id="p3-head"><path d="M-36 -8 L 0 0 L -22 30" stroke="#fff4d6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" fill="none" style="filter: drop-shadow(2px 2px 0 #0b0b0b) drop-shadow(-2px -2px 0 #0b0b0b)" /></g></g>
+          </svg>
+          <div class="block" style="top:1030px"><div class="mask"><div class="big gold w" id="p3-grows" style="font-size:150px">GROWS</div><div class="big shine" id="p3-grows-s" style="font-size:150px">GROWS</div></div></div>
+          <div class="block" style="top:1180px"><div class="it mask" id="p3-l1" style="font-size:58px"><span class="w">on</span> <span class="w">its</span> <span class="w">own</span></div></div>
+        </div>
+      </section>
+
+      <!-- P4 (seated) "The easiest payment to hold back?" → STAFF / SALARIES + [⏸ ON HOLD] -->
+      <section id="p4" class="clip" data-start="14.05" data-duration="5.45" data-track-index="0">
+        <div class="grp" id="p4-a">
+          <div class="block" style="top:380px"><div class="it mask" id="p4-l1" style="font-size:62px"><span class="w">The</span> <span class="w">easiest</span> <span class="w">payment</span></div></div>
+          <div class="block" style="top:460px"><div class="it mask" id="p4-l2" style="font-size:62px"><span class="w">to</span> <span class="w">hold</span> <span class="w">back?</span></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="p4-rule" d="M380 562 L 700 562" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" fill="none" opacity=".9" /></svg>
+        </div>
+        <div class="grp" id="p4-b">
+          <div class="block" style="top:345px"><div class="mask"><div class="big w" id="p4-staff" style="font-size:132px">STAFF</div></div></div>
+          <div class="block" style="top:470px"><div class="mask"><div class="big gold w" id="p4-sal" style="font-size:132px">SALARIES</div></div></div>
+          <div class="block" style="top:620px"><div class="pill sm" id="p4-pill">
+            <svg class="ic" viewBox="0 0 34 34"><rect x="5" y="3" width="8" height="28" rx="2" fill="#0b0b0b" /><rect x="21" y="3" width="8" height="28" rx="2" fill="#0b0b0b" /></svg>
+            <span class="tx">ON HOLD</span></div></div>
+        </div>
+      </section>
+
+      <!-- P5 "because your staff is HELPLESS / they can't fight back" → "so some people TAKE ADVANTAGE" -->
+      <section id="p5" class="clip" data-start="19.55" data-duration="4.75" data-track-index="1">
+        <div class="grp" id="p5-a">
+          <div class="block" style="top:350px"><div class="it mask" id="p5-l1" style="font-size:58px"><span class="w">because</span> <span class="w">your</span> <span class="w">staff</span> <span class="w">is</span></div></div>
+          <div class="block" style="top:425px"><div class="mask"><div class="big gold w" id="p5-help" style="font-size:140px">HELPLESS</div></div></div>
+          <div class="block" style="top:585px"><div class="it mask" id="p5-l2" style="font-size:56px; color:#fff4d6"><span class="w">they</span> <span class="w">can't</span> <span class="w">fight</span> <span class="w">back</span></div></div>
+        </div>
+        <div class="grp" id="p5-b" data-layout-allow-overlap>
+          <div class="block" style="top:360px"><div class="it mask" id="p5-l3" style="font-size:58px"><span class="w">so</span> <span class="w">some</span> <span class="w">people</span></div></div>
+          <div class="block" style="top:440px"><div class="mask"><div class="big w" id="p5-take" style="font-size:124px">TAKE</div></div></div>
+          <div class="block" style="top:562px"><div class="mask"><div class="big gold w" id="p5-adv" style="font-size:124px">ADVANTAGE</div></div></div>
+        </div>
+      </section>
+
+      <!-- P6 THE QUEUE: "people you know well" get bumped to 2 → PAID LAST; "those who act tough" cut in at 1 → PAID FIRST -->
+      <section id="p6" class="clip" data-start="24.38" data-duration="8.5" data-track-index="0">
+        <div class="grp" id="p6-w">
+          <div class="block" style="top:338px"><div class="lab" id="p6-lab" style="font-size:34px">who gets paid first?</div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="p6-rule" d="M120 392 L 960 392" stroke="#fff4d6" stroke-width="4" stroke-linecap="round" fill="none" opacity=".85" /></svg>
+          <div class="abs row" id="p6-A" style="left:110px; top:420px">
+            <div class="badge"><span id="p6-A1">1</span><span id="p6-A2" style="opacity:0">2</span></div>
+            <div><div class="eb" style="font-size:58px">PEOPLE YOU KNOW WELL</div>
+              <div class="pill sm" id="p6-Ap" style="margin-top:12px"><svg class="ic" viewBox="0 0 34 34"><circle cx="17" cy="17" r="13" fill="none" stroke="#0b0b0b" stroke-width="4" /><path d="M17 9 V 17 L 23 21" stroke="#0b0b0b" stroke-width="4" stroke-linecap="round" fill="none" /></svg><span class="tx">PAID LAST</span></div></div>
+          </div>
+          <div class="abs row" id="p6-B" style="left:110px; top:420px">
+            <div class="badge"><span>1</span></div>
+            <div><div class="eb" style="font-size:58px">THOSE WHO ACT TOUGH</div>
+              <div class="pill sm g" id="p6-Bp" style="margin-top:12px"><svg class="ic" viewBox="0 0 34 34"><path d="M6 18 L 14 26 L 29 8" stroke="#0b0b0b" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none" /></svg><span class="tx">PAID FIRST</span></div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- P7 "This HYPOCRISY (two halves lock together) is why they never RISE (it lifts and drops)" -->
+      <section id="p7" class="clip" data-start="32.92" data-duration="2.93" data-track-index="1">
+        <div class="grp" id="p7-w" data-layout-allow-overlap>
+          <div class="block" style="top:360px"><div class="lab" id="p7-lab" style="font-size:30px">this</div></div>
+          <div class="block" style="top:405px"><div style="position:relative">
+            <div class="big" id="p7-h1" style="font-size:132px; clip-path: inset(-30% -10% 50% -10%)">HYPOCRISY</div>
+            <div class="big" id="p7-h2" style="font-size:132px; position:absolute; left:0; top:0; clip-path: inset(50% -10% -30% -10%)">HYPOCRISY</div>
+          </div></div>
+          <div class="block" style="top:552px"><div class="it mask" id="p7-l1" style="font-size:56px"><span class="w">is</span> <span class="w">why</span> <span class="w">they</span> <span class="w">never</span></div></div>
+          <div class="block" style="top:640px"><div class="big gold" id="p7-rise" style="font-size:118px">RISE</div></div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      // ======== TIMING TABLE: t = pop-up start in the timeline (s); other keys = beats in seconds AFTER t; end = pop-up length ========
+      // From transcript/words.json + ranges.json of the compound (Timeline 1, 1084 f).
+      const AT = {
+        p0: { t: 0.0, bar: 1.1, l2: 1.6, swap: 2.95, clean: 3.88, end: 4.65 },  // barkat 1.23, apne mamlat 3.05-3.51, ache rakhna 3.95-4.6
+        p1: { t: 4.7, never: 0.5, pill: 1.4, strike: 1.95, end: 2.6 },         // kabhi 5.25, payment 6.15, nahi rokna 6.53-6.67
+        p2: { t: 7.38, b: 1.62, inv: 3.08, nn: 4.15, end: 4.9 },              // phir dekhiye 7.39, kabhi kisi ka 9.09, investment 10.51, zaroorat nahi 11.55-11.9
+        p3: { t: 12.3, grows: 0.58, end: 1.65 },                              // business 12.31, khud grow 12.7-12.93, hone lag jaata -13.95 (cut to seated 14.0)
+        p4: { t: 14.05, l2: 2.05, staff: 4.05, hold: 4.6, end: 5.45 },        // sabse aasan 15.21-15.59, payment rokna 16.91-17.25, staff 18.16, salary 18.66
+        p5: { t: 19.55, help: 0.62, fight: 1.8, adv: 3.1, end: 4.75 },        // majboor 20.23, ladna mushkil 21.37-21.75, isliye kuch log fayda 22.66-23.52
+        p6: { t: 24.38, A: 0.9, last: 4.05, B: 5.35, first: 7.75, end: 8.5 },  // jinko aap achhe se jaante 25.32-26.62, last 28.47, jo tedha 29.52-29.76, pehle 32.17
+        p7: { t: 32.92, hyp: 0.25, never: 1.65, rise: 2.05, end: 2.93 },       // yahi munafiqat 32.95-33.23, kabhi upar 34.61-35.00, nahi aate aise log -36.1
+      };
+      // the <section> data-start/data-duration attributes mirror t/end: work/retime.py rewrites both
+
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const T = (t) => Math.max(0, t);
+      // mask reveal: each word rises out of its line's hidden baseline (yPercent), a calm premium move
+      const rise = (sel, t, step = 0.08, dur = 0.6) => {
+        const ws = $$(`${sel} .w`).length ? $$(`${sel} .w`) : [$(sel)];
+        ws.forEach((w, i) => tl.fromTo(w, { yPercent: 118, opacity: 0 }, { yPercent: 0, opacity: 1, duration: dur, ease: "power4.out" }, T(t + i * step)));
+      };
+      // the shine: a white band sweeps across the word once
+      const shine = (sel, t, dur = 0.8) => tl.fromTo(sel, { backgroundPosition: "100% 0" }, { backgroundPosition: "0% 0", duration: dur, ease: "power1.inOut" }, t);
+      const out = (sels, t, d = 0.26) => tl.to(sels, { opacity: 0, y: -14, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+      const draw = (p, t, dur, e = "power2.inOut") => { p = typeof p === "string" ? $(p) : p; const L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      // a UI pill arrives like an app notification: drops in from a little above, overshoots, settles
+      const pillIn = (sel, t) => tl.fromTo(sel, { opacity: 0, y: -26, scale: 0.86, transformOrigin: "50% 50%" }, { opacity: 1, y: 0, scale: 1, duration: 0.42, ease: "back.out(2.2)" }, t);
+      const hide = (sel) => tl.set(sel, { opacity: 0 }, 0);
+
+      // ==================== P0 HOOK ====================
+      { const a = AT.p0, t = a.t;
+        rise("#p0-l1", t + 0.05);
+        rise("#p0-bar", t + a.bar, 0, 0.7);
+        shine("#p0-bar-s", t + a.bar + 0.5, 0.9);
+        rise("#p0-l2", t + a.l2, 0.09);
+        out("#p0-a", t + a.swap - 0.22, 0.22);
+        rise("#p0-l3", t + a.swap, 0.09);
+        rise("#p0-clean", t + a.clean - 0.1, 0, 0.6);
+        draw("#p0-tick", t + a.clean + 0.3, 0.3, "power2.out");
+        shine("#p0-clean-s", t + a.clean + 0.35, 0.6);
+        out("#p0-b", t + a.end - 0.26);
+      }
+
+      // ==================== P1 NEVER HOLD A PAYMENT ====================
+      { const a = AT.p1, t = a.t;
+        // strike line spans the pill exactly (static layout, measured once)
+        const r = $("#p1-oh").getBoundingClientRect(), y = r.top + r.height * 0.42;
+        $("#p1-strike").setAttribute("d", `M${r.left - 10} ${y + 3} L ${r.right + 10} ${y - 3}`);
+        rise("#p1-never", t + a.never, 0, 0.6);
+        pillIn("#p1-pill", t + a.pill);
+        draw("#p1-strike", t + a.strike, 0.22, "power2.out");
+        tl.to("#p1-pill", { keyframes: [{ x: -8, duration: 0.04 }, { x: 7, duration: 0.05 }, { x: -4, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t + a.strike + 0.2);
+        tl.to("#p1-pill", { opacity: 0.7, duration: 0.2 }, t + a.strike + 0.25);
+        out("#p1-w", t + a.end - 0.26);
+      }
+
+      // ==================== P2 NO INVESTMENT NEEDED ====================
+      { const a = AT.p2, t = a.t;
+        rise("#p2-l0", t + 0.05, 0.12);
+        out("#p2-a", t + a.b - 0.2, 0.2);
+        rise("#p2-l1", t + a.b, 0.1);
+        rise("#p2-inv", t + a.inv - 0.05, 0, 0.6);
+        // the stamp: lands from big, tilted, with a tiny shake
+        tl.fromTo("#p2-pill", { opacity: 0, scale: 1.9, rotation: -9, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, rotation: -4, duration: 0.22, ease: "power4.in" }, t + a.nn);
+        tl.to("#p2-b", { keyframes: [{ x: -5, duration: 0.04 }, { x: 4, duration: 0.05 }, { x: 0, duration: 0.06 }] }, t + a.nn + 0.22);
+        out("#p2-b", t + a.end - 0.26);
+      }
+
+      // ==================== P3 GROWS ON ITS OWN ====================
+      { const a = AT.p3, t = a.t;
+        draw("#p3-line", t + 0.05, 0.75, "power2.inOut");
+        tl.fromTo("#p3-head", { opacity: 0, scale: 0.3, transformOrigin: "0% 0%" }, { opacity: 1, scale: 1, duration: 0.22, ease: "back.out(3)" }, t + 0.75);
+        rise("#p3-grows", t + a.grows - 0.25, 0, 0.6);
+        shine("#p3-grows-s", t + a.grows + 0.25, 0.6);
+        rise("#p3-l1", t + a.grows + 0.05, 0.09);
+        out("#p3-w", t + a.end - 0.24, 0.22);
+      }
+
+      // ==================== P4 EASIEST TO HOLD BACK: STAFF SALARIES ====================
+      { const a = AT.p4, t = a.t;
+        rise("#p4-l1", t + 0.45, 0.14);
+        rise("#p4-l2", t + a.l2, 0.16);
+        draw("#p4-rule", t + a.l2 + 0.5, 0.6, "power2.out");
+        out("#p4-a", t + a.staff - 0.25, 0.22);
+        rise("#p4-staff", t + a.staff, 0, 0.55);
+        rise("#p4-sal", t + a.staff + 0.35, 0, 0.55);
+        pillIn("#p4-pill", t + a.hold);
+        out("#p4-b", t + a.end - 0.26);
+      }
+
+      // ==================== P5 HELPLESS → TAKE ADVANTAGE ====================
+      { const a = AT.p5, t = a.t;
+        rise("#p5-l1", t, 0.09);
+        rise("#p5-help", t + a.help - 0.05, 0, 0.6);
+        rise("#p5-l2", t + a.fight, 0.1);
+        out("#p5-a", t + a.adv - 0.24, 0.22);
+        rise("#p5-l3", t + a.adv, 0.1);
+        rise("#p5-take", t + a.adv + 0.55, 0, 0.55);
+        rise("#p5-adv", t + a.adv + 0.85, 0, 0.55);
+        out("#p5-b", t + a.end - 0.26);
+      }
+
+      // ==================== P6 THE QUEUE ====================
+      { const a = AT.p6, t = a.t, SLOT = 180;
+        hide(["#p6-A", "#p6-B", "#p6-Ap", "#p6-Bp"]);
+        tl.fromTo("#p6-lab", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.4, ease }, t + 0.1);
+        draw("#p6-rule", t + 0.15, 0.6, "power2.out");
+        tl.fromTo("#p6-A", { opacity: 0, x: -50 }, { opacity: 1, x: 0, duration: 0.5, ease, immediateRender: false }, t + a.A);
+        // "last": row A is bumped down one slot, its number turns 1 → 2, PAID LAST pops under it
+        tl.to("#p6-A", { y: SLOT, duration: 0.55, ease: "power3.inOut" }, t + a.last - 0.1);
+        tl.to("#p6-A1", { opacity: 0, yPercent: -40, duration: 0.2 }, t + a.last + 0.05);
+        tl.fromTo("#p6-A2", { opacity: 0, yPercent: 40 }, { opacity: 1, yPercent: 0, duration: 0.25, ease, immediateRender: false }, t + a.last + 0.15);
+        pillIn("#p6-Ap", t + a.last + 0.35);
+        // "those who act tough" cut in at the front, PAID FIRST lands
+        tl.fromTo("#p6-B", { opacity: 0, x: 140 }, { opacity: 1, x: 0, duration: 0.55, ease: "back.out(1.4)", immediateRender: false }, t + a.B);
+        tl.to("#p6-A", { opacity: 0.6, duration: 0.4 }, t + a.B + 0.2);
+        pillIn("#p6-Bp", t + a.first - 0.05);
+        tl.to("#p6-B", { keyframes: [{ scale: 1.04, duration: 0.1 }, { scale: 1, duration: 0.25, ease: "power2.out" }], transformOrigin: "0% 50%" }, t + a.first + 0.3);
+        out("#p6-w", t + a.end - 0.28);
+      }
+
+      // ==================== P7 HYPOCRISY → NEVER RISE ====================
+      { const a = AT.p7, t = a.t;
+        tl.fromTo("#p7-lab", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease }, t);
+        // two-faced: the top half slides in from the left, the bottom half from the right, they lock together
+        tl.fromTo("#p7-h1", { opacity: 0, x: -120 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + a.hyp);
+        tl.fromTo("#p7-h2", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + a.hyp);
+        tl.to(["#p7-h1", "#p7-h2"], { keyframes: [{ y: 5, duration: 0.05 }, { y: 0, duration: 0.15, ease: "power2.out" }] }, t + a.hyp + 0.5);
+        rise("#p7-l1", t + a.never, 0.08);
+        // RISE pops in, tries to lift… and drops
+        tl.fromTo("#p7-rise", { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.3, ease }, t + a.rise);
+        tl.to("#p7-rise", { keyframes: [{ y: -16, duration: 0.22, ease: "power2.out" }, { y: 22, duration: 0.2, ease: "power3.in" }, { y: 16, duration: 0.12 }] }, t + a.rise + 0.3);
+        tl.to("#p7-rise", { opacity: 0.55, duration: 0.2 }, t + a.rise + 0.55);
+        out("#p7-w", t + a.end - 0.28);
+      }
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

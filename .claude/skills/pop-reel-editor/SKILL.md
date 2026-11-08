@@ -5,7 +5,7 @@ description: Edit talking-head Instagram Reels / Shorts in the premium "pop reel
 
 # Pop reel editor
 
-On this machine editing happens in Lumen: follow the mapping in `lumen-editing` wherever this says Resolve. The Resolve-bound scripts below don't apply there. The look and the ground rules are unchanged.
+On this machine editing happens in DaVinci Resolve (user, 2026-11-06: Lumen dropped): the Resolve scripts below apply.
 
 A style and a working pipeline for talking-head reels. The look is calm, premium and clean: one font, white and gold, soft shadows, no boxes, no bounce. Everything lands in Resolve on its own named track, so the editor can still change anything.
 

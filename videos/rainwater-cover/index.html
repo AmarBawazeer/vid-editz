@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0e1a24; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* Cover for Reel 10 (rainwater) in the reel's water + illustrated-cutaway language, Felix colours.
+         Title + face sit inside the 3:4 grid crop (y 240-1680). */
+      #sky { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 900px at 540px 760px, #3f6a82 0%, #24435a 45%, #0e1a24 100%); }
+      #svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #logo { position: absolute; left: 50%; top: 64px; width: 180px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+      #subject { position: absolute; left: -10px; top: 170px; width: 1100px;
+                 -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1330px, transparent 1470px); mask-image: linear-gradient(to bottom, #000 0, #000 1330px, transparent 1470px);
+                 filter: drop-shadow(0 0 40px rgba(124,196,242,.35)) drop-shadow(0 20px 30px rgba(0,0,0,.5)); }
+      .t { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+      #k { top: 262px; font-family: "LucidaFaxDI"; font-size: 70px; color: #fff4d6; -webkit-text-stroke: 7px #0b0b0b; paint-order: stroke fill; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+      .big { font-family: "SpartanBlack"; -webkit-text-stroke: 12px #0b0b0b; paint-order: stroke fill; letter-spacing: .01em; }
+      .liq { position: relative; display: inline-block; }
+      .liq .a { color: #ffd21f; text-shadow: 0 0 60px rgba(255,210,31,.25), 0 12px 30px rgba(0,0,0,.6); }
+      .liq .b { position: absolute; left: 0; top: 0; color: #3d9be0; clip-path: polygon(0% 62%, 8% 58%, 17% 63%, 26% 59%, 35% 64%, 44% 59%, 53% 63%, 62% 58%, 71% 63%, 80% 59%, 89% 64%, 100% 59%, 100% 100%, 0% 100%); }
+      #h1 { top: 345px; font-size: 184px; }
+      #h2 { top: 525px; font-size: 168px; }
+      #stamp { position: absolute; left: 34px; top: 790px; transform: rotate(-7deg); padding: 18px 30px 8px; border: 9px solid #0b0b0b; border-radius: 22px; background: #ffd21f;
+               font-family: "SpartanBlack"; font-size: 92px; color: #0b0b0b; box-shadow: 0 14px 30px rgba(0,0,0,.5); white-space: nowrap; }
+      .stk { position: absolute; filter: drop-shadow(0 14px 18px rgba(0,0,0,.45)); }
+      #tag { top: 1548px; font-family: "Spartan"; font-size: 54px; letter-spacing: .16em; color: #fff4d6; -webkit-text-stroke: 6px #0b0b0b; paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="sky"></div>
+      <svg id="svg" viewBox="0 0 1080 1920">
+        <defs>
+          <linearGradient id="soil" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8653a" /><stop offset="1" stop-color="#6e3519" /></linearGradient>
+          <linearGradient id="gw" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ba8ea" /><stop offset="1" stop-color="#1b5a95" /></linearGradient>
+        </defs>
+        <g id="rain" stroke="#cfe8ff" stroke-width="5" stroke-linecap="round" opacity="0.55"></g>
+        <!-- ground cross-section: grass, red Deccan soil, recharge drops, rising groundwater -->
+        <rect x="0" y="1424" width="1080" height="22" fill="#6e9b3a" stroke="#0b0b0b" stroke-width="6" />
+        <rect x="0" y="1444" width="1080" height="480" fill="url(#soil)" />
+        <g fill="#6b3418" opacity="0.5"><circle cx="90" cy="1500" r="9" /><circle cx="300" cy="1620" r="7" /><circle cx="760" cy="1510" r="10" /><circle cx="980" cy="1640" r="8" /></g>
+        <path d="M-40 1690 Q 95 1670, 230 1690 T 500 1690 T 770 1690 T 1040 1690 T 1310 1690 L 1310 1920 L -40 1920 Z" fill="url(#gw)" stroke="#0b0b0b" stroke-width="7" />
+        <g fill="#3d9be0" stroke="#0b0b0b" stroke-width="4">
+          <path d="M150 1470 c -10 18, -10 30, 0 32 c 10 -2, 10 -14, 0 -32 Z" /><path d="M185 1540 c -10 18, -10 30, 0 32 c 10 -2, 10 -14, 0 -32 Z" />
+          <path d="M900 1480 c -10 18, -10 30, 0 32 c 10 -2, 10 -14, 0 -32 Z" /><path d="M935 1560 c -10 18, -10 30, 0 32 c 10 -2, 10 -14, 0 -32 Z" />
+        </g>
+        <g fill="none" stroke="#6fcf6a" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M60 1660 V1590 M40 1612 L60 1586 L80 1612" stroke="#0b0b0b" stroke-width="20" /><path d="M60 1660 V1590 M40 1612 L60 1586 L80 1612" stroke-width="10" />
+          <path d="M1020 1660 V1590 M1000 1612 L1020 1586 L1040 1612" stroke="#0b0b0b" stroke-width="20" /><path d="M1020 1660 V1590 M1000 1612 L1020 1586 L1040 1612" stroke-width="10" />
+        </g>
+      </svg>
+      <img id="logo" src="assets/logo_light.png" />
+      <img id="subject" src="assets/cutout.png" />
+      <img class="stk" src="assets/illus/cloud_with_rain.png" style="left:34px; top:150px; width:200px; transform: rotate(-8deg)" />
+      <img class="stk" src="assets/illus/droplet.png" style="left:900px; top:250px; width:110px; transform: rotate(12deg)" />
+      <img class="stk" src="assets/illus/seedling.png" style="left:40px; top:1290px; width:150px" />
+      <img class="stk" src="assets/illus/house.png" style="left:880px; top:1270px; width:170px" />
+      <div class="t" id="k">Why is</div>
+      <div class="t big" id="h1"><span class="liq"><span class="a">RAINWATER</span><span class="b">RAINWATER</span></span></div>
+      <div class="t big" id="h2"><span class="liq"><span class="a">HARVESTING</span><span class="b">HARVESTING</span></span></div>
+      <div id="stamp">A MUST?</div>
+      <div class="t" id="tag">SAVE EVERY DROP</div>
+    </div>
+    <script>
+      // static rain streaks (deterministic)
+      const g = document.getElementById("rain"), NS = "http://www.w3.org/2000/svg";
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      for (let i = 0; i < 70; i++) {
+        const x = rnd(i, 1) * 1100, y = 120 + rnd(i, 2) * 1280, l = 30 + rnd(i, 3) * 30, e = document.createElementNS(NS, "line");
+        e.setAttribute("x1", x); e.setAttribute("y1", y); e.setAttribute("x2", x - 9); e.setAttribute("y2", y + l); g.appendChild(e);
+      }
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>

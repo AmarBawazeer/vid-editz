@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Playfair"; src: url("assets/fonts/PlayfairDisplay.ttf"); font-weight: 400 900; }
+      @font-face { font-family: "PlayfairIt"; src: url("assets/fonts/PlayfairDisplay-Italic.ttf"); font-weight: 400 900; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --white: #ffffff; --cream: #f6eedd; --gold: #e6c27a; --ink: #0b0b0b; }
+      .clip { position: absolute; inset: 0; }
+      /* Reel 12 v2 (Tranquil by Felix): the TRANQUIL logo's language (user request: "use something like that for graphics").
+         White Playfair Display caps with wide tracking, italic serif lines, thin rules with dot ends that draw out from the centre,
+         the logo's lotus blooming, soft champagne-gold key words. Calm motion: letters settle out of a blur and a wide spread, exits fade.
+         Seated desk shot: the face sits at y 780-1020 and the gold FELIX sign at y 500-700, so every pop-up lives in y 290-770 on a dark glow. */
+      .ser { font-variant-numeric: lining-nums; font-family: "Playfair", serif; font-weight: 500; color: var(--white); letter-spacing: .14em; text-transform: uppercase; line-height: 1;
+             text-shadow: 0 2px 2px rgba(0,0,0,.55), 0 6px 26px rgba(0,0,0,.6); white-space: nowrap; text-align: center; }
+      .it { font-family: "PlayfairIt", serif; font-weight: 400; color: var(--cream); line-height: 1.15; text-shadow: 0 2px 2px rgba(0,0,0,.5), 0 4px 20px rgba(0,0,0,.6); white-space: nowrap; text-align: center; }
+      .lab { font-family: "Playfair", serif; font-weight: 600; color: var(--cream); letter-spacing: .32em; text-transform: uppercase; text-shadow: 0 2px 2px rgba(0,0,0,.5), 0 4px 16px rgba(0,0,0,.6); white-space: nowrap; text-align: center; }
+      .gold { color: var(--gold); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .row { display: flex; align-items: baseline; justify-content: center; gap: 22px; }
+      .col { position: absolute; display: flex; flex-direction: column; align-items: center; }
+      .w, .l { display: inline-block; }
+      .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(16,13,9,.93), rgba(16,13,9,.86) 58%, rgba(16,13,9,.5) 82%, rgba(16,13,9,0)); opacity: 0; }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .grp { position: absolute; inset: 0; }
+      img.logo { position: absolute; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.2" data-width="1080" data-height="1920">
+
+      <!-- S1 HOOK (0 - 2.85): the Tranquil logo builds itself: lotus blooms, wordmark opens from the centre, the dot rules draw out -->
+      <section id="s1" class="clip" data-start="0" data-duration="2.85" data-track-index="0">
+        <div class="glow" id="s1-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grp" id="s1-w">
+          <img class="logo" id="s1-lotus" src="assets/brand/lotus.png" style="left:410px; top:292px; width:260px" />
+          <img class="logo" id="s1-word" src="assets/brand/wordmark.png" style="left:120px; top:460px; width:840px" />
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s1-rule"></g></svg>
+          <img class="logo" id="s1-by" src="assets/brand/byfelix.png" style="left:420px; top:604px; width:240px" />
+          <div class="block" style="top:700px"><div class="it" id="s1-story" style="font-size:50px">the story behind it</div></div>
+        </div>
+      </section>
+
+      <!-- S2 ONLY 4 PLOTS (2.88 - 5.58): four plots are outlined and filled, then the price settles in -->
+      <section id="s2" class="clip" data-start="2.88" data-duration="2.7" data-track-index="1">
+        <div class="glow" id="s2-g" style="left:-80px; top:210px; width:1240px; height:680px"></div>
+        <div class="grp" id="s2-w">
+          <div class="block" style="top:300px"><div class="row">
+            <div class="it" id="s2-only" style="font-size:70px"><span class="w a">Only</span></div>
+            <div class="ser" id="s2-four" style="font-size:104px"></div>
+          </div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s2-tiles"></g><g id="s2-rule"></g></svg>
+          <div class="block" style="top:628px"><div class="ser gold" id="s2-price" style="font-size:100px">₹<span id="s2-num">0</span> LAKH</div></div>
+        </div>
+      </section>
+
+      <!-- S3 FARMHOUSE / INJUSTICE (9.78 - 13.78): a farmhouse is drawn in fine line, struck through, then INJUSTICE -->
+      <section id="s3" class="clip" data-start="9.78" data-duration="4.0" data-track-index="0">
+        <div class="glow" id="s3-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grp" id="s3-a">
+          <svg class="fx" viewBox="0 0 1080 1920"><g transform="translate(540 540)"><g id="s3-house"></g></g></svg>
+          <div class="block" style="top:566px">
+            <div class="it" id="s3-l1" style="font-size:56px"><span class="w a">If</span> <span class="w a">I</span> <span class="w a">don't</span> <span class="w a">build</span> <span class="w a">a</span></div>
+            <div class="ser" id="s3-fh" style="font-size:98px; margin-top:12px"></div>
+          </div>
+        </div>
+        <div class="grp" id="s3-b">
+          <div class="block" style="top:350px"><div class="it" id="s3-l2" style="font-size:62px"><span class="w b">it's</span> <span class="w b">an</span></div></div>
+          <div class="block" style="top:446px"><div class="ser gold" id="s3-inj" style="font-size:108px"></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s3-rule"></g></svg>
+          <div class="block" style="top:612px"><div class="it" id="s3-land" style="font-size:54px">to this land</div></div>
+        </div>
+      </section>
+
+      <!-- S4 EASY vs TOUGH (13.82 - 18.64): one table, two columns split by a dot rule -->
+      <section id="s4" class="clip" data-start="13.82" data-duration="4.82" data-track-index="1">
+        <div class="glow" id="s4-g" style="left:-160px; top:190px; width:1400px; height:720px"></div>
+        <div class="grp" id="s4-w">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <g id="s4-div"></g>
+            <path id="s4-chk" d="M150 640 L 176 664 L 222 614" stroke="#e6c27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path id="s4-ul" d="M650 532 L 970 532" stroke="#e6c27a" stroke-width="9" stroke-linecap="round" fill="none" />
+          </svg>
+          <div class="col" id="s4-left" style="left:40px; width:480px; top:340px">
+            <div class="lab" id="s4-h1" style="font-size:30px">land trading</div>
+            <div class="ser" id="s4-easy" style="font-size:108px; margin-top:28px"></div>
+            <div class="it" id="s4-s1" style="font-size:46px; margin-top:34px; padding-left:96px"><span class="w a">plot</span> <span class="w a">it,</span> <span class="w a">sell</span> <span class="w a">it</span></div>
+          </div>
+          <div class="col" id="s4-right" style="left:560px; width:480px; top:340px">
+            <div class="lab" id="s4-h2" style="font-size:30px">building homes</div>
+            <div class="ser gold" id="s4-tough" style="font-size:108px; margin-top:28px"></div>
+            <div class="it" id="s4-s2" style="font-size:46px; margin-top:34px"><span class="w b">to</span> <span class="w b">sell</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 DIFFERENT DEMANDS (18.66 - 20.8): three different floor plans are drawn in fine line -->
+      <section id="s5" class="clip" data-start="18.66" data-duration="2.14" data-track-index="0">
+        <div class="glow" id="s5-g" style="left:-80px; top:210px; width:1240px; height:680px"></div>
+        <div class="grp" id="s5-w">
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s5-plans"></g></svg>
+          <div class="block" style="top:452px"><div class="it" id="s5-l1" style="font-size:54px"><span class="w a">because</span> <span class="w a">everyone</span> <span class="w a">has</span></div></div>
+          <div class="block" style="top:540px"><div class="ser" id="s5-diff" style="font-size:98px"></div></div>
+          <div class="block" style="top:652px"><div class="ser gold" id="s5-dem" style="font-size:98px"></div></div>
+        </div>
+      </section>
+
+      <!-- S6 MIDWAY (26.88 - 28.98): a fine rule fills to the halfway dot -->
+      <section id="s6" class="clip" data-start="26.88" data-duration="2.1" data-track-index="1">
+        <div class="glow" id="s6-g" style="left:-80px; top:210px; width:1240px; height:660px"></div>
+        <div class="grp" id="s6-w">
+          <div class="block" style="top:296px">
+            <div class="it" id="s6-l1" style="font-size:58px"><span class="w a">Right</span> <span class="w a">now,</span> <span class="w a">the</span></div>
+            <div class="lab" id="s6-dev" style="font-size:30px; margin-top:22px">venture's development is</div>
+          </div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <g id="s6-ticks"></g>
+            <g id="s6-track"></g>
+            <path id="s6-fill" d="M140 520 L 540 520" stroke="#e6c27a" stroke-width="9" stroke-linecap="round" fill="none" />
+            <g transform="translate(540 520)"><g id="s6-pin">
+              <circle r="15" fill="#e6c27a" stroke="#0b0b0b" stroke-width="3" />
+              <text id="s6-pct" style="font-variant-numeric: lining-nums" y="-34" text-anchor="middle" font-family="Playfair" font-weight="600" font-size="40" fill="#ffffff" stroke="#0b0b0b" stroke-width="5" paint-order="stroke">0%</text>
+            </g></g>
+          </svg>
+          <div class="block" style="top:592px"><div class="ser" id="s6-mid" style="font-size:122px"></div></div>
+        </div>
+      </section>
+
+      <!-- S7 INVESTMENT x MULTIPLY (34.88 - 36.9): a fine growth line is plotted, MULTIPLY multiplies -->
+      <section id="s7" class="clip" data-start="34.88" data-duration="2.02" data-track-index="0">
+        <div class="glow" id="s7-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grp" id="s7-a">
+          <div class="block" style="top:290px"><div class="it" id="s7-l1" style="font-size:58px"><span class="w a">and</span> <span class="w a">their</span></div></div>
+          <div class="block" style="top:372px"><div class="ser" id="s7-inv" style="font-size:96px"></div></div>
+        </div>
+        <div class="grp" id="s7-b">
+          <div class="block" style="top:296px"><div class="it" id="s7-l2" style="font-size:58px"><span class="w b">will</span></div></div>
+          <div class="block" style="top:378px; height:140px">
+            <div class="ser" id="s7-e2" style="position:absolute; font-size:108px; opacity:0">MULTIPLY</div>
+            <div class="ser" id="s7-e1" style="position:absolute; font-size:108px; opacity:0">MULTIPLY</div>
+            <div class="ser gold" id="s7-mul" style="position:absolute; font-size:108px"></div>
+          </div>
+        </div>
+        <div class="grp" id="s7-c">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="s7-axes" d="M210 540 L 210 760 L 880 760" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".8" />
+            <path id="s7-line" d="M210 744 L 330 712 L 440 726 L 560 660 L 680 618 L 860 548" stroke="#e6c27a" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <g id="s7-dots"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- S8 FROM NOTHING TO SOMETHING (39.36 - 42.24): NOTHING fades to a single dot, the dot blooms into the Tranquil lotus -->
+      <section id="s8" class="clip" data-start="39.36" data-duration="2.88" data-track-index="1">
+        <div class="glow" id="s8-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grp" id="s8-w">
+          <div class="block" id="s8-a" style="top:390px">
+            <div class="it" id="s8-l1" style="font-size:66px"><span class="w a">From</span></div>
+            <div class="ser" id="s8-noth" style="font-size:108px; margin-top:14px; color:#d8d1c4"></div>
+          </div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <circle id="s8-ring" cx="540" cy="452" r="40" fill="none" stroke="#e6c27a" stroke-width="3" />
+            <circle id="s8-dot" cx="540" cy="452" r="12" fill="#ffffff" />
+            <g id="s8-motes"></g>
+          </svg>
+          <img class="logo" id="s8-lotus" src="assets/brand/lotus.png" style="left:385px; top:362px; width:310px" />
+          <div class="block" id="s8-b" style="top:568px">
+            <div class="it" id="s8-l2" style="font-size:54px"><span class="w b">I'm</span> <span class="w b">making</span></div>
+            <div class="ser gold" id="s8-some" style="font-size:100px; margin-top:14px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S9 CHALLENGE YOURSELF / BIGGER TARGETS (42.26 - 45.2): fine target rings, they grow, an arrow lands -->
+      <section id="s9" class="clip" data-start="42.26" data-duration="2.94" data-track-index="0">
+        <div class="glow" id="s9-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grp" id="s9-a">
+          <div class="block" style="top:316px">
+            <div class="it" id="s9-l1" style="font-size:66px"><span class="w a">Always</span></div>
+            <div class="ser" id="s9-ch" style="font-size:104px; margin-top:16px"></div>
+            <div class="ser gold" id="s9-ys" style="font-size:104px; margin-top:20px"></div>
+          </div>
+        </div>
+        <div class="grp" id="s9-b">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <g transform="translate(225 480)"><g id="s9-tgt">
+              <circle id="s9-c3" r="118" fill="none" stroke="#ffffff" stroke-width="3" />
+              <circle id="s9-c2" r="80" fill="none" stroke="#e6c27a" stroke-width="5" />
+              <circle id="s9-c1" r="42" fill="none" stroke="#ffffff" stroke-width="3" />
+              <circle id="s9-c0" r="11" fill="#e6c27a" />
+            </g></g>
+            <g transform="translate(225 480)"><g id="s9-arrow">
+              <path d="M0 0 L 230 -170" stroke="#0b0b0b" stroke-width="8" stroke-linecap="round" opacity=".5" />
+              <path d="M0 0 L 230 -170" stroke="#ffffff" stroke-width="4" stroke-linecap="round" />
+              <path d="M212 -150 L 246 -186 M224 -142 L 262 -170" stroke="#e6c27a" stroke-width="5" stroke-linecap="round" />
+            </g></g>
+            <g id="s9-motes"></g>
+          </svg>
+          <div class="col" style="left:390px; width:660px; top:330px">
+            <div class="it" id="s9-l2" style="font-size:60px"><span class="w b">make</span></div>
+            <div class="ser" id="s9-big" style="font-size:100px; margin-top:16px"></div>
+            <div class="ser gold" id="s9-tg" style="font-size:100px; margin-top:20px"></div>
+            <div class="lab" id="s9-next" style="font-size:28px; margin-top:34px">for the next time</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power2.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const letters = (sel, text) => { const e = $(sel); e.innerHTML = [...text].map((c) => (c === " " ? "&nbsp;" : `<span class="l">${c}</span>`)).join(""); return [...e.querySelectorAll(".l")]; };
+      const T = (t) => Math.max(0, t);
+      const glowIn = (sel, tin, tout) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 0.92, duration: 0.35, ease: "power1.out" }, T(tin));
+        tl.to(sel, { opacity: 0, duration: 0.3, ease: "power1.in" }, tout);
+      };
+      // words: a gentle rise out of a blur
+      const wordsIn = (sel, t, step = 0.12) => $$(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease }, t + i * step));
+      // the logo's wide tracking: letters start spread apart and blurred and settle into place, from the centre outwards
+      const settle = (sel, text, t, dur = 0.55, gap = 22) => {
+        const ls = letters(sel, text), c = (ls.length - 1) / 2;
+        ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: (i - c) * gap, filter: "blur(10px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: dur, ease: "power3.out" }, t + Math.abs(i - c) * 0.025));
+        return ls;
+      };
+      // small-caps labels: same settle, quicker and tighter
+      const spread = (sel, t) => settle(sel, $(sel).textContent, t, 0.5, 12);
+      // exits: a soft fade upwards into a blur
+      const out = (sels, t, d = 0.3) => tl.to(sels, { opacity: 0, y: -14, filter: "blur(8px)", duration: d, ease: "power2.in" }, t);
+      const draw = (p, t, dur, e = "power2.inOut") => { p = typeof p === "string" ? $(p) : p; const L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      // the logo's rule: a fine line drawn from the centre outwards, a dot lands on each end
+      const rule = (g, x1, y1, x2, y2, t, dur = 0.5, col = "#ffffff", w = 3) => {
+        const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+        [[x1, y1], [x2, y2]].forEach(([x, y]) => {
+          draw(el("path", { d: `M${mx} ${my} L ${x} ${y}`, stroke: col, "stroke-width": w, "stroke-linecap": "round", fill: "none" }, g), t, dur, "power2.out");
+          const d = el("circle", { cx: x, cy: y, r: w * 2.6, fill: col }, g);
+          tl.fromTo(d, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, t + dur * 0.85);
+        });
+      };
+      // a farmhouse elevation in fine line, stroke by stroke
+      const HOUSE = ["M-230 0 L 230 0", "M-150 0 L -150 -130 L 150 -130 L 150 0", "M-190 -118 L 0 -236 L 190 -118", "M-26 0 L -26 -78 L 26 -78 L 26 0",
+        "M-118 -98 L -66 -98 L -66 -56 L -118 -56 Z", "M66 -98 L 118 -98 L 118 -56 L 66 -56 Z", "M196 0 L 196 -62", "M196 -60 m -38 0 a 38 38 0 1 0 76 0 a 38 38 0 1 0 -76 0"];
+      const sketch = (g, t, total) => {
+        const ps = HOUSE.map((d, i) => el("path", { d, stroke: i === 2 ? "#e6c27a" : "#ffffff", "stroke-width": i === 2 ? 5 : 3.5, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g));
+        const step = total / ps.length;
+        ps.forEach((p, i) => draw(p, t + i * step * 0.85, step * 1.3, "power1.inOut"));
+      };
+      // soft light motes drifting up (the calm replacement for sparkles)
+      const motes = (g, cx, cy, t, n = 12, r = 200) => {
+        for (let i = 0; i < n; i++) {
+          const a = rnd(i, 3) * Math.PI * 2, d = 40 + rnd(i, 4) * r;
+          const m = el("circle", { cx: 0, cy: 0, r: 3 + rnd(i, 5) * 4, fill: i % 3 ? "#ffffff" : "#e6c27a" }, g);
+          tl.fromTo(m, { x: cx, y: cy, opacity: 0 }, { keyframes: [{ opacity: 0.9, duration: 0.15 }, { x: cx + Math.cos(a) * d, y: cy + Math.sin(a) * d * 0.6 - 60, opacity: 0, duration: 0.9, ease: "power2.out" }] }, t + rnd(i, 6) * 0.15);
+        }
+      };
+
+      // ==================== S1 HOOK (0 - 2.85) ====================
+      glowIn("#s1-g", 0, 2.6);
+      // tranquil 0.03-0.39: the lotus opens from its base while the wordmark opens out from the centre
+      tl.fromTo("#s1-lotus", { opacity: 0, scaleY: 0.2, scaleX: 0.6, filter: "blur(8px)", transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, scaleX: 1, filter: "blur(0px)", duration: 0.6, ease: "back.out(1.6)" }, 0.0);
+      tl.fromTo("#s1-word", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0.2 }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, duration: 0.6, ease: "power3.out" }, 0.08);
+      tl.fromTo("#s1-word", { scale: 1.06, filter: "blur(6px)" }, { scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power2.out", immediateRender: false }, 0.08);
+      // by 0.39 felix 0.64: the rules draw out from "by FELIX" and dots land
+      rule($("#s1-rule"), 395, 640, 132, 640, 0.42, 0.5);
+      rule($("#s1-rule"), 685, 640, 948, 640, 0.42, 0.5);
+      tl.fromTo("#s1-by", { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease }, 0.4);
+      spread("#s1-story", 1.04); // ke peeche ki kahani 1.04-2.2
+      out("#s1-w", 2.6);
+
+      // ==================== S2 ONLY 4 PLOTS (2.88 - 5.58) ====================
+      glowIn("#s2-g", 2.88, 5.32);
+      wordsIn("#s2-only .a", 3.14); // sirf 3.19
+      settle("#s2-four", "4 PLOTS", 3.46); // 4 plots 3.50-4.10
+      for (let k = 0; k < 4; k++) {
+        const x = 260 + k * 150, y = 450;
+        const r = el("path", { d: `M${x} ${y} L ${x + 110} ${y} L ${x + 110} ${y + 110} L ${x} ${y + 110} Z`, stroke: "#ffffff", "stroke-width": 3, "stroke-linejoin": "round", fill: "none" }, $("#s2-tiles"));
+        draw(r, 3.55 + k * 0.1, 0.4, "power1.inOut");
+        const f = el("rect", { x: x + 8, y: y + 8, width: 94, height: 94, fill: "rgba(230,194,122,.32)" }, $("#s2-tiles"));
+        tl.fromTo(f, { opacity: 0, scale: 0.6, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.35, ease }, 3.95 + k * 0.08);
+        const n = el("text", { x: x + 55, y: y + 74, "text-anchor": "middle", "font-family": "Playfair", "font-weight": 500, "font-size": 54, fill: "#ffffff", style: "font-variant-numeric: lining-nums" }, $("#s2-tiles"));
+        n.textContent = k + 1;
+        tl.fromTo(n, { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.3, ease }, 4.02 + k * 0.08);
+      }
+      rule($("#s2-rule"), 260, 598, 820, 598, 4.25, 0.4, "#e6c27a");
+      // price 33.3 lakh (4.40-5.27)
+      tl.fromTo("#s2-price", { opacity: 0, y: 16, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.4, ease }, 4.36);
+      const pv = { v: 0 };
+      tl.to(pv, { v: 33.3, duration: 0.6, ease: "power2.out", onUpdate: () => ($("#s2-num").textContent = pv.v.toFixed(1)) }, 4.4);
+      out("#s2-w", 5.32);
+
+      // ==================== S3 FARMHOUSE / INJUSTICE (9.78 - 13.78) ====================
+      glowIn("#s3-g", 9.78, 13.5);
+      wordsIn("#s3-l1 .a", 9.8, 0.09); // agar yahan 9.82-10.44
+      sketch($("#s3-house"), 10.0, 0.9);
+      settle("#s3-fh", "FARMHOUSE", 10.7); // farmhouse 10.78-11.20
+      // nahi banaya 11.28: a fine line strikes the sketch through
+      const x1 = el("path", { d: "M-210 -250 L 210 10", stroke: "#e6c27a", "stroke-width": 5, "stroke-linecap": "round", fill: "none" }, $("#s3-house"));
+      draw(x1, 11.3, 0.22, "power2.out");
+      out("#s3-a", 11.6, 0.22);
+      wordsIn("#s3-l2 .b", 11.76, 0.14); // to ye 11.78
+      tl.fromTo("#s3-land", { opacity: 0, y: 12, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease }, 12.1); // land ke saath 12.12-12.86
+      settle("#s3-inj", "INJUSTICE", 12.88, 0.45, 30); // nainsaafi 12.96
+      rule($("#s3-rule"), 330, 584, 750, 584, 13.15, 0.35, "#e6c27a");
+      out("#s3-b", 13.5);
+
+      // ==================== S4 EASY vs TOUGH (13.82 - 18.64) ====================
+      glowIn("#s4-g", 13.82, 18.4);
+      rule($("#s4-div"), 540, 340, 540, 680, 13.84, 0.5);
+      spread("#s4-h1", 13.86); // land trading 13.88-14.36
+      settle("#s4-easy", "EASY", 14.68); // easy 14.74
+      draw("#s4-chk", 15.05, 0.3, "power2.out");
+      wordsIn("#s4-s1 .a", 15.28, 0.2); // plotting karke sale 15.30-16.14
+      tl.to("#s4-left", { opacity: 0.45, duration: 0.4 }, 16.85);
+      spread("#s4-h2", 17.1); // ghar bana ke 17.12-17.56
+      wordsIn("#s4-s2 .b", 17.74, 0.12); // bechna 17.76
+      // tough 18.16: the word comes down with weight and settles, a heavy gold rule underlines it
+      const tough = letters("#s4-tough", "TOUGH");
+      tough.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -70 }, { opacity: 1, y: 0, duration: 0.24, ease: "power4.in" }, 18.0 + i * 0.03));
+      tl.fromTo("#s4-tough", { y: 0 }, { keyframes: [{ y: 6, duration: 0.06 }, { y: 0, duration: 0.2, ease: "power2.out" }], immediateRender: false }, 18.26);
+      draw("#s4-ul", 18.22, 0.2, "power2.out");
+      out("#s4-w", 18.4);
+
+      // ==================== S5 DIFFERENT DEMANDS (18.66 - 20.8) ====================
+      glowIn("#s5-g", 18.66, 20.55);
+      wordsIn("#s5-l1 .a", 18.68, 0.3); // kyunki 18.68 sabke 19.38
+      const PLANS = [
+        ["M0 0 H150 V110 H0 Z", "M70 0 V110", "M70 55 H150"],
+        ["M0 0 H150 V110 H0 Z", "M0 45 H150", "M50 45 V110", "M100 45 V110"],
+        ["M0 0 H150 V110 H0 Z", "M90 0 V70", "M0 70 H150", "M40 70 V110"],
+      ];
+      PLANS.forEach((ds, k) => {
+        const g = el("g", { transform: `translate(${165 + k * 300} 296)` }, $("#s5-plans"));
+        ds.forEach((d, j) => draw(el("path", { d, stroke: j ? "#ffffff" : "#e6c27a", "stroke-width": j ? 3 : 4, "stroke-linejoin": "round", "stroke-linecap": "round", fill: "none" }, g), 19.62 + k * 0.16 + j * 0.06, 0.35, "power1.inOut"));
+      });
+      settle("#s5-diff", "DIFFERENT", 19.66); // alag alag 19.68-20.02
+      settle("#s5-dem", "DEMANDS", 20.04); // demands 20.10
+      out("#s5-w", 20.55);
+
+      // ==================== S6 MIDWAY (26.88 - 28.98) ====================
+      glowIn("#s6-g", 26.88, 28.75);
+      wordsIn("#s6-l1 .a", 26.9, 0.12); // abhi 26.89
+      spread("#s6-dev", 27.12); // venture ka development 27.13-28.11
+      rule($("#s6-track"), 140, 520, 940, 520, 27.2, 0.45);
+      for (let k = 1; k < 10; k++) {
+        const x = 140 + k * 80, h = k === 5 ? 18 : 9;
+        const tk = el("path", { d: `M${x} ${520 - h} L ${x} ${520 + h}`, stroke: "#ffffff", "stroke-width": 2.5, "stroke-linecap": "round", opacity: 0.85 }, $("#s6-ticks"));
+        tl.fromTo(tk, { opacity: 0 }, { opacity: 0.85, duration: 0.2 }, 27.35 + Math.abs(k - 5) * 0.03);
+      }
+      // the gold rule fills to the halfway mark, the dot rides along it (midway 28.27)
+      const pc = { v: 0 };
+      draw("#s6-fill", 27.6, 0.7, "power2.inOut");
+      tl.fromTo("#s6-pin", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.inOut" }, 27.6);
+      tl.to(pc, { v: 50, duration: 0.7, ease: "power2.inOut", onUpdate: () => ($("#s6-pct").textContent = Math.round(pc.v) + "%") }, 27.6);
+      settle("#s6-mid", "MIDWAY", 28.22); // midway 28.27
+      out("#s6-w", 28.75);
+
+      // ==================== S7 INVESTMENT x MULTIPLY (34.88 - 36.9) ====================
+      glowIn("#s7-g", 34.88, 36.65);
+      wordsIn("#s7-l1 .a", 34.88, 0.12); // unke 34.90
+      settle("#s7-inv", "INVESTMENT", 35.02); // investment 35.06-35.94
+      draw("#s7-axes", 35.1, 0.4);
+      draw("#s7-line", 35.35, 0.75, "power1.inOut");
+      [[330, 712], [560, 660], [680, 618], [860, 548]].forEach(([x, y], k) => {
+        const c = el("circle", { cx: x, cy: y, r: 8, fill: "#ffffff" }, $("#s7-dots"));
+        tl.fromTo(c, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 35.5 + k * 0.17);
+      });
+      out("#s7-a", 35.96, 0.18);
+      wordsIn("#s7-l2 .b", 36.02); // bhi 35.98
+      settle("#s7-mul", "MULTIPLY", 36.08, 0.4); // multiply 36.12
+      tl.fromTo("#s7-e1", { opacity: 0, y: 0 }, { opacity: 0.2, y: 24, duration: 0.35, ease }, 36.3);
+      tl.fromTo("#s7-e2", { opacity: 0, y: 0 }, { opacity: 0.09, y: 48, duration: 0.35, ease }, 36.42);
+      out(["#s7-b", "#s7-c"], 36.65, 0.22);
+
+      // ==================== S8 FROM NOTHING TO SOMETHING (39.36 - 42.24) ====================
+      glowIn("#s8-g", 39.36, 42.0);
+      tl.set(["#s8-dot", "#s8-ring", "#s8-lotus"], { opacity: 0 }, 0);
+      wordsIn("#s8-l1 .a", 39.36); // from 39.37
+      settle("#s8-noth", "NOTHING", 39.82); // nothing 39.85-40.31
+      // I am 40.39: NOTHING draws in to a single point of light
+      tl.to("#s8-a", { scale: 0.05, opacity: 0, y: 30, transformOrigin: "50% 60%", filter: "blur(6px)", duration: 0.3, ease: "power3.in" }, 40.28);
+      tl.fromTo("#s8-dot", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)", immediateRender: false }, 40.5);
+      tl.fromTo("#s8-ring", { opacity: 0, scale: 0.3, transformOrigin: "50% 50%" }, { keyframes: [{ opacity: 0.9, scale: 1, duration: 0.25 }, { opacity: 0, scale: 3.2, duration: 0.5, ease: "power2.out" }], immediateRender: false }, 40.62);
+      // making 40.65: the dot blooms into the Tranquil lotus
+      tl.to("#s8-dot", { scale: 0, opacity: 0, duration: 0.2 }, 40.75);
+      tl.fromTo("#s8-lotus", { opacity: 0, scaleY: 0.1, scaleX: 0.3, filter: "blur(8px)", transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, scaleX: 1, filter: "blur(0px)", duration: 0.65, ease: "back.out(1.6)", immediateRender: false }, 40.72);
+      wordsIn("#s8-l2 .b", 40.4, 0.25);
+      settle("#s8-some", "SOMETHING", 41.1); // something 41.15-41.95
+      motes($("#s8-motes"), 540, 470, 41.4, 14, 260);
+      out("#s8-w", 42.0);
+
+      // ==================== S9 CHALLENGE YOURSELF / BIGGER TARGETS (42.26 - 45.2) ====================
+      glowIn("#s9-g", 42.26, 45.4);
+      wordsIn("#s9-l1 .a", 42.28); // always 42.33
+      settle("#s9-ch", "CHALLENGE", 42.6, 0.45); // challenge 42.65
+      settle("#s9-ys", "YOURSELF", 42.96, 0.4); // yourself 43.01
+      out("#s9-a", 43.34, 0.2);
+      // and make 43.39-43.81: the target is drawn ring by ring
+      ["#s9-c3", "#s9-c2", "#s9-c1"].forEach((c, k) => draw(c, 43.4 + k * 0.08, 0.4));
+      tl.fromTo("#s9-c0", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 43.62);
+      wordsIn("#s9-l2 .b", 43.5);
+      settle("#s9-big", "BIGGER", 43.84, 0.45); // bigger 43.89
+      tl.fromTo("#s9-tgt", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.2, duration: 0.45, ease: "power2.out", immediateRender: false }, 43.9);
+      settle("#s9-tg", "TARGETS", 44.18, 0.4); // targets 44.27
+      // the arrow glides in and lands in the centre
+      tl.fromTo("#s9-arrow", { opacity: 0, x: 700, y: -520 }, { opacity: 1, x: 0, y: 0, duration: 0.26, ease: "power3.in" }, 44.08);
+      tl.to("#s9-arrow", { keyframes: [{ rotation: -3, duration: 0.06 }, { rotation: 2, duration: 0.06 }, { rotation: 0, duration: 0.08 }], transformOrigin: "0% 100%" }, 44.34);
+      motes($("#s9-motes"), 225, 480, 44.34, 12, 160);
+      spread("#s9-next", 44.64); // for the next time 44.68
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

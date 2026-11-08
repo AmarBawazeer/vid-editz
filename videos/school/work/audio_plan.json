@@ -1,0 +1,114 @@
+{
+ "viral": {
+  "name": "s16_viral_hook_audio_v1",
+  "record_s": 0.0,
+  "track": 2
+ },
+ "sfx": [
+  {
+   "name": "s16_hook_knock",
+   "record_s": 0.0,
+   "track": 3
+  },
+  {
+   "name": "s16_hook_cut",
+   "record_s": 1.38,
+   "track": 3
+  },
+  {
+   "name": "s16_fees_circle",
+   "record_s": 2.45,
+   "track": 3
+  },
+  {
+   "name": "s16_grade_pen",
+   "record_s": 5.0,
+   "track": 3
+  },
+  {
+   "name": "s16_parent_cut",
+   "record_s": 5.4,
+   "track": 4
+  },
+  {
+   "name": "s16_parent_line",
+   "record_s": 8.4,
+   "track": 3
+  },
+  {
+   "name": "s16_copydad_cut",
+   "record_s": 10.8,
+   "track": 3
+  },
+  {
+   "name": "s16_march_cut",
+   "record_s": 16.78,
+   "track": 3
+  },
+  {
+   "name": "s16_job_cut",
+   "record_s": 23.22,
+   "track": 3
+  },
+  {
+   "name": "s16_job_lines",
+   "record_s": 24.05,
+   "track": 3
+  },
+  {
+   "name": "s16_revisit_circle",
+   "record_s": 28.22,
+   "track": 3
+  },
+  {
+   "name": "s16_rupees_cut",
+   "record_s": 30.8,
+   "track": 3
+  },
+  {
+   "name": "s16_lakhs_coins",
+   "record_s": 32.31,
+   "track": 3
+  },
+  {
+   "name": "s16_skill_cut",
+   "record_s": 34.25,
+   "track": 3
+  },
+  {
+   "name": "s16_lakhs_strike",
+   "record_s": 36.0,
+   "track": 3
+  },
+  {
+   "name": "s16_skill_tone",
+   "record_s": 36.3,
+   "track": 4
+  },
+  {
+   "name": "s16_sadboy_cut",
+   "record_s": 52.35,
+   "track": 3
+  },
+  {
+   "name": "s16_home_line",
+   "record_s": 54.8,
+   "track": 3
+  },
+  {
+   "name": "s16_capital_zigzag",
+   "record_s": 57.9,
+   "track": 3
+  },
+  {
+   "name": "s16_ourselves_line",
+   "record_s": 62.1,
+   "track": 3
+  },
+  {
+   "name": "s16_outro_whoosh",
+   "record_s": 62.6,
+   "track": 3
+  }
+ ]
+}

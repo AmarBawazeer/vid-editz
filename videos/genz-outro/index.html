@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Bric"; src: url("assets/fonts/BricolageGrotesque.ttf"); font-weight: 200 800; font-stretch: 75% 100%; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --brown: #6b4a22; --ink: #0b0b0b; --night: #120f0a; }
+      /* Reel 08 only, v3 "POP in Felix colours": the pop outro's animation language (burst wipe, sunburst,
+         wave name, Follow tap -> confetti, paper plane) in the brand palette (black / yellow-gold / gold / cream),
+         no face, quieter decoration. Earlier versions: index_v1_profile.html, index_v2_pop.html. */
+      .burst { position: absolute; left: 906px; top: 1168px; width: 4800px; height: 4800px; margin: -2400px 0 0 -2400px; border-radius: 50%; transform: scale(0); }
+      #card { position: absolute; inset: 0; clip-path: circle(0px at 906px 1168px); }
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 820px 1000px at 540px 640px, #2b2114 0%, #17120b 55%, #0b0a07 100%); }
+      #rays { position: absolute; left: -460px; top: -440px; width: 2000px; height: 2000px; opacity: .9; }
+      #dots { position: absolute; left: -40px; top: -40px; width: 1160px; height: 2000px; background-image: radial-gradient(rgba(227,176,75,.13) 2.5px, transparent 3px); background-size: 30px 30px;
+        -webkit-mask-image: radial-gradient(ellipse 700px 900px at 540px 700px, #000 30%, transparent 100%); }
+      .rule { position: absolute; left: 140px; width: 800px; height: 2px; background: linear-gradient(90deg, rgba(227,176,75,0), #e3b04b 30%, #ffd21f 50%, #e3b04b 70%, rgba(227,176,75,0)); transform-origin: 50% 50%; }
+      #rule1 { top: 1336px; } #rule2 { top: 1350px; }
+      #stk { position: absolute; inset: 0; }
+      .st { position: absolute; }
+
+      #ring { position: absolute; left: 310px; top: 330px; width: 460px; height: 460px; }
+      #logo { position: absolute; left: 50%; top: 452px; width: 330px; margin-left: -165px; filter: drop-shadow(0 10px 30px rgba(0,0,0,.6)); }
+
+      .stk { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bric", sans-serif; font-weight: 800; font-stretch: 92%; line-height: 1; white-space: nowrap; }
+      #name { top: 812px; font-size: 128px; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 0 34px rgba(255,210,31,.28), 6px 8px 0 #000; }
+      .l { display: inline-block; }
+      #role { top: 958px; font-size: 32px; font-weight: 600; color: var(--cream); letter-spacing: .34em; padding-left: .34em; }
+      #co { top: 1004px; font-size: 54px; color: var(--gold); letter-spacing: .08em; }
+      .w { display: inline-block; }
+
+      #fol { position: absolute; left: 315px; top: 1078px; width: 450px; height: 116px; }
+      #hand { position: absolute; left: 0; top: 0; width: 120px; height: 150px; }
+      #fx { position: absolute; inset: 0; }
+      .cf { position: absolute; width: 14px; height: 26px; border-radius: 3px; }
+      #send { position: absolute; left: 0; right: 0; top: 1214px; text-align: center; font-family: "Bric", sans-serif; font-weight: 600; font-size: 52px; color: var(--cream); line-height: 1; white-space: nowrap; letter-spacing: .01em; }
+      #send .y { color: var(--yellow); font-weight: 800; }
+      #plane { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.6" data-width="1080" data-height="1920">
+      <section id="o" class="clip" data-start="0" data-duration="5.6" data-track-index="0" style="position:absolute;inset:0" data-layout-allow-overlap data-layout-allow-occlusion>
+        <div class="burst" id="b1" style="background:#e3b04b"></div>
+        <div class="burst" id="b2" style="background:#ffd21f"></div>
+        <div class="burst" id="b3" style="background:#fff4d6"></div>
+        <div id="card">
+          <div id="bg"></div>
+          <svg id="rays" viewBox="-1000 -1000 2000 2000"><g id="raysg"></g></svg>
+          <div id="dots"></div>
+          <div id="stk"></div>
+          <svg id="ring" viewBox="-230 -230 460 460"><g id="ringg"></g></svg>
+          <img id="logo" src="assets/logo_light.png" />
+          <div id="name" class="stk"></div>
+          <div id="role" class="stk"><span class="w">MANAGING</span> <span class="w">DIRECTOR</span> <span class="w">OF</span></div>
+          <div id="co" class="stk"><span class="w">FELIX</span> <span class="w">REAL</span> <span class="w">ESTATE</span></div>
+          <svg id="fol" viewBox="0 0 450 116"><g id="folg"></g></svg>
+          <div id="send"><span class="w">send</span> <span class="w">this</span> <span class="w">to</span> <span class="w">your</span> <span class="w y">Gen Z</span></div>
+          <div id="rule1" class="rule"></div><div id="rule2" class="rule"></div>
+          <svg id="plane" viewBox="0 0 1080 1920"><g id="trail"></g><g id="pl"></g></svg>
+          <div id="fx"></div>
+          <svg id="hand" viewBox="0 0 120 150"><g id="handg"></g></svg>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      const INK = "#0b0b0b", Y = "#ffd21f", GOLD = "#e3b04b", CREAM = "#fff4d6", BROWN = "#6b4a22", W = "#ffffff";
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      let seed = 31; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      const pop = (target, t, rot = 0, dur = 0.45) =>
+        tl.fromTo(target, { opacity: 0, scaleX: 0.2, scaleY: 1.7, rotation: rot * 3, y: 40 }, { opacity: 1, scaleX: 1, scaleY: 1, rotation: rot, y: 0, duration: dur, ease: "elastic.out(1.15,0.5)" }, t);
+
+      // ---------- burst wipe: gold -> yellow -> cream -> the dark card, out of the comment send button ----------
+      ["#b1", "#b2", "#b3"].forEach((b, i) => tl.fromTo(b, { scale: 0 }, { scale: 1, duration: 0.42, ease: "power2.in" }, i * 0.07));
+      const iris = { r: 0 };
+      const setIris = () => { document.querySelector("#card").style.clipPath = `circle(${iris.r}px at 906px 1168px)`; };
+      tl.to(iris, { r: 2300, duration: 0.42, ease: "power2.in", onUpdate: setIris }, 0.21);
+      tl.set(["#b1", "#b2", "#b3"], { opacity: 0 }, 0.66);
+      setIris();
+
+      // ---------- background life: slow gold sunburst, drifting dots ----------
+      const rg = document.querySelector("#raysg");
+      for (let k = 0; k < 32; k += 2) {
+        const a0 = (k / 32) * Math.PI * 2, a1 = ((k + 1) / 32) * Math.PI * 2;
+        el("path", { d: `M0 0 L${Math.cos(a0) * 1400} ${Math.sin(a0) * 1400} L${Math.cos(a1) * 1400} ${Math.sin(a1) * 1400} Z`, fill: "rgba(227,176,75,0.055)" }, rg);
+      }
+      tl.fromTo("#rays", { rotation: 0 }, { rotation: 40, duration: 5.6, ease: "none" }, 0);
+      tl.fromTo("#dots", { x: 0, y: 0 }, { x: 30, y: 60, duration: 5.6, ease: "none" }, 0);
+
+      // ---------- a few twinkling gold sparkles ----------
+      const stk = document.querySelector("#stk");
+      const spark = (c, s) => `<svg viewBox="-30 -30 60 60" width="${s}" height="${s}"><path d="M0 -28 C 3 -6, 6 -3, 28 0 C 6 3, 3 6, 0 28 C -3 6, -6 3, -28 0 C -6 -3, -3 -6, 0 -28 Z" fill="${c}"/></svg>`;
+      [[GOLD, 46, 170, 420, 0.5], [Y, 34, 910, 360, 0.56], [CREAM, 28, 890, 700, 0.62], [GOLD, 38, 150, 860, 0.68], [Y, 30, 960, 1000, 0.74], [CREAM, 24, 120, 1180, 0.8]].forEach(([c, s, x, y, t]) => {
+        const d = document.createElement("div"); d.className = "st"; d.innerHTML = spark(c, s); stk.appendChild(d);
+        d.style.left = x + "px"; d.style.top = y + "px"; gsap.set(d, { xPercent: -50, yPercent: -50 });
+        tl.fromTo(d, { opacity: 0, scale: 0, rotation: -90 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(3)" }, t);
+        tl.to(d, { scale: 0.55, opacity: 0.55, rotation: 45, duration: 0.6 + rnd() * 0.3, ease: "sine.inOut", yoyo: true, repeat: 5 }, t + 0.5);
+      });
+
+      // ---------- logo inside a slowly turning gold ring ----------
+      const ringg = document.querySelector("#ringg");
+      el("circle", { r: 214, fill: "none", stroke: GOLD, "stroke-width": 3, "stroke-dasharray": "2 14", "stroke-linecap": "round" }, ringg);
+      const arc = el("circle", { r: 196, fill: "none", stroke: Y, "stroke-width": 6, "stroke-linecap": "round", pathLength: 1, "stroke-dasharray": "0.62 0.38", "stroke-dashoffset": 1 }, ringg);
+      el("circle", { r: 182, fill: "none", stroke: "rgba(227,176,75,.35)", "stroke-width": 2 }, ringg);
+      tl.fromTo("#ring", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.6, ease: "elastic.out(1.05,0.6)" }, 0.4);
+      tl.fromTo(arc, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0.38 }, duration: 0.7, ease: "power2.out" }, 0.45);
+      tl.fromTo("#ring", { rotation: 0 }, { rotation: 140, duration: 5.2, ease: "none" }, 0.4);
+      pop("#logo", 0.5, 0, 0.65);
+      tl.to("#logo", { keyframes: [{ scale: 1.03, duration: 0.4 }, { scale: 1, duration: 0.4 }], ease: "sine.inOut", repeat: 4 }, 1.4);
+
+      // ---------- name that keeps waving ----------
+      const nm = document.querySelector("#name");
+      "Abid Razvi".split("").forEach((ch) => { const s = document.createElement("span"); s.className = "l"; s.innerHTML = ch === " " ? "&nbsp;" : ch; nm.appendChild(s); });
+      const letters = gsap.utils.toArray("#name .l");
+      letters.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -170, scaleY: 1.6, rotation: (i % 2 ? 1 : -1) * 12 }, { opacity: 1, y: 0, scaleY: 1, rotation: 0, duration: 0.34, ease: "bounce.out" }, 0.74 + i * 0.035));
+      letters.forEach((l, i) => tl.to(l, { keyframes: [{ y: -20, duration: 0.16, ease: "power2.out" }, { y: 0, duration: 0.2, ease: "bounce.out" }], repeat: 3, repeatDelay: 0.55 }, 1.5 + i * 0.05));
+      gsap.utils.toArray("#role .w").forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 22, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.12 + i * 0.08));
+      gsap.utils.toArray("#co .w").forEach((w, i) => pop(w, 1.32 + i * 0.08, 0, 0.5));
+      tl.to("#co", { keyframes: [{ color: Y, textShadow: "0 0 26px rgba(255,210,31,.55)", duration: 0.25 }, { color: GOLD, textShadow: "0 0 0 rgba(255,210,31,0)", duration: 0.35 }], repeat: 1, repeatDelay: 0.5 }, 3.2);
+
+      // ---------- FOLLOW button: tap -> FOLLOWING + gold confetti ----------
+      const fg = document.querySelector("#folg");
+      const btn = el("rect", { x: 6, y: 10, width: 432, height: 96, rx: 48, fill: Y, stroke: Y, "stroke-width": 4 }, fg);
+      const lab1 = el("text", { x: 222, y: 74, "text-anchor": "middle", "font-family": "Bric", "font-weight": 800, "font-size": 46, "letter-spacing": "2", fill: INK }, fg); lab1.textContent = "+ FOLLOW";
+      const lab2 = el("text", { x: 222, y: 74, "text-anchor": "middle", "font-family": "Bric", "font-weight": 800, "font-size": 46, "letter-spacing": "2", fill: Y, opacity: 0 }, fg); lab2.textContent = "FOLLOWING ✓";
+      pop("#fol", 1.6, 0, 0.55);
+      tl.to("#fol", { keyframes: [{ scale: 1.05, duration: 0.14 }, { scale: 1, duration: 0.14 }], repeat: 1, ease: "sine.inOut" }, 2.0);
+      const hg = document.querySelector("#handg");
+      el("path", { d: "M44 8 Q44 -2 54 -2 Q64 -2 64 8 L64 60 L70 58 Q80 54 84 64 L90 62 Q100 58 104 70 L108 70 Q118 70 118 82 L118 112 Q118 146 84 146 L58 146 Q36 146 26 124 L8 90 Q2 78 14 74 Q24 70 32 82 L44 98 Z", fill: CREAM, stroke: INK, "stroke-width": 7, "stroke-linejoin": "round" }, hg);
+      tl.set("#hand", { opacity: 0 }, 0);
+      tl.fromTo("#hand", { x: 1000, y: 1500, opacity: 1, rotation: -12 }, { x: 620, y: 1136, rotation: -12, duration: 0.42, ease: "power3.out" }, 1.95);
+      tl.to("#hand", { keyframes: [{ scale: 0.86, y: 1144, duration: 0.08 }, { scale: 1, y: 1136, duration: 0.12 }] }, 2.38);
+      tl.to("#fol", { keyframes: [{ scaleX: 1.1, scaleY: 0.86, duration: 0.07 }, { scaleX: 1, scaleY: 1, duration: 0.3, ease: "elastic.out(1.3,0.45)" }] }, 2.4);
+      tl.to(btn, { attr: { fill: INK }, duration: 0.05 }, 2.42);
+      tl.set(lab1, { opacity: 0 }, 2.42); tl.set(lab2, { opacity: 1 }, 2.42);
+      tl.to("#hand", { x: 1000, y: 1560, opacity: 0, duration: 0.35, ease: "power2.in" }, 2.75);
+      const fx = document.querySelector("#fx"), cols = [Y, GOLD, CREAM, W, "#c8902e"];
+      for (let k = 0; k < 36; k++) {
+        const d = document.createElement("div"); d.className = "cf"; d.style.background = cols[k % cols.length]; fx.appendChild(d);
+        const x0 = 540 + (rnd() - 0.5) * 200, y0 = 1130, ang = -Math.PI / 2 + (rnd() - 0.5) * 2.8, sp = 360 + rnd() * 500;
+        gsap.set(d, { x: x0, y: y0, opacity: 0 });
+        const t0 = 2.43 + rnd() * 0.06;
+        tl.set(d, { opacity: 1 }, t0);
+        tl.fromTo(d, { x: x0, y: y0, rotation: 0, scale: 0.6 + rnd() * 0.6 }, { x: x0 + Math.cos(ang) * sp, y: y0 + Math.sin(ang) * sp + 220, rotation: (rnd() - 0.5) * 1000, duration: 1.1, ease: "power2.out" }, t0);
+        tl.to(d, { opacity: 0, duration: 0.2 }, t0 + 0.95);
+      }
+      for (let k = 0; k < 8; k++) {
+        const d = document.createElement("div"); d.className = "st"; d.innerHTML = spark([Y, CREAM, GOLD][k % 3], 30 + rnd() * 20); fx.appendChild(d);
+        const x0 = 440 + rnd() * 200, y0 = 1120;
+        gsap.set(d, { x: x0, y: y0, xPercent: -50, yPercent: -50, opacity: 0 });
+        const t0 = 2.46 + rnd() * 0.2;
+        tl.set(d, { opacity: 1 }, t0);
+        tl.fromTo(d, { x: x0, y: y0, scale: 0.3 }, { x: x0 + (rnd() - 0.5) * 520, y: y0 - 280 - rnd() * 360, scale: 0.8 + rnd() * 0.5, rotation: (rnd() - 0.5) * 120, duration: 1.2, ease: "power2.out" }, t0);
+        tl.to(d, { opacity: 0, duration: 0.25 }, t0 + 1.0);
+      }
+
+      // ---------- share nudge + paper plane with a gold trail ----------
+      gsap.utils.toArray("#send .w").forEach((w, i) => tl.fromTo(w, { opacity: 0, y: 26, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.32, ease: "back.out(2.6)" }, 3.0 + i * 0.09));
+      tl.to("#send .y", { keyframes: [{ scale: 1.12, duration: 0.14 }, { scale: 1, duration: 0.16 }], repeat: 2, repeatDelay: 0.4 }, 3.5);
+      tl.fromTo(".rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.7, ease: "power3.out", stagger: 0.08 }, 3.0);
+      const trailD = "M-60 1440 C 200 1380, 360 1470, 560 1400 S 900 1320, 1180 1330";
+      const trg = document.querySelector("#trail");
+      el("path", { d: trailD, fill: "none", stroke: "rgba(227,176,75,.35)", "stroke-width": 10, "stroke-linecap": "round" }, trg);
+      el("path", { d: trailD, fill: "none", stroke: Y, "stroke-width": 3, "stroke-linecap": "round", "stroke-dasharray": "2 16" }, trg);
+      const tr = trg.querySelector("path");
+      tl.set("#trail", { clipPath: "inset(0 100% 0 0)" }, 0);
+      tl.to("#trail", { clipPath: "inset(0 0% 0 0)", duration: 1.1, ease: "power1.inOut" }, 3.1);
+      const plane = el("g", {}, document.querySelector("#pl"));
+      el("path", { d: "M-46 -10 L46 -34 L10 34 L0 8 Z", fill: CREAM, stroke: INK, "stroke-width": 5, "stroke-linejoin": "round" }, plane);
+      el("path", { d: "M0 8 L46 -34 L-12 14 Z", fill: GOLD, stroke: INK, "stroke-width": 4, "stroke-linejoin": "round" }, plane);
+      const pp = { p: 0 };
+      const setPlane = () => {
+        const real = tr.getTotalLength(), a = tr.getPointAtLength(real * pp.p), b = tr.getPointAtLength(Math.min(real, real * pp.p + 2));
+        const ang = Math.atan2(b.y - a.y, b.x - a.x) * 180 / Math.PI;
+        plane.setAttribute("transform", `translate(${a.x} ${a.y}) rotate(${ang + 20}) scale(1.3)`);
+      };
+      setPlane();
+      tl.to(pp, { p: 1, duration: 1.1, ease: "power1.inOut", onUpdate: setPlane }, 3.1);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --ink: #0b0b0b; --water: #3d9be0; --sky: #7cc4f2; }
+      .clip { position: absolute; inset: 0; overflow: hidden; }
+      .ill { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 22px rgba(0,0,0,.45); text-align: center; line-height: 1.1; white-space: nowrap; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 28px rgba(0,0,0,.5); line-height: 1; white-space: nowrap; }
+      .chip { font-family: "Spartan", sans-serif; font-size: 36px; letter-spacing: .12em; color: var(--cream); -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; white-space: nowrap; }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .w, .l { display: inline-block; }
+      .stk { position: absolute; filter: drop-shadow(0 14px 18px rgba(0,0,0,.4)); }
+      .liq { position: relative; }
+      .liq .base { color: rgba(255,244,214,.25); }
+      .liq .fill { position: absolute; left: 0; top: 0; color: var(--water); clip-path: inset(0 100% 0 0); }
+      .tag { position: absolute; display: flex; align-items: center; gap: 12px; }
+      .num { width: 58px; height: 58px; border-radius: 50%; background: var(--gold); border: 5px solid var(--ink); font-family: "SpartanBlack", sans-serif; font-size: 32px; color: var(--ink); display: flex; align-items: center; justify-content: center; padding-top: 5px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="explainers" data-start="0" data-duration="8.03" data-width="1080" data-height="1920">
+
+      <!-- E1 (0 - 4.37) = timeline 7.067 - 11.433: everyone takes one step -> years of benefit -->
+      <section id="e1" class="clip" data-start="0" data-duration="4.37" data-track-index="0">
+        <svg class="ill" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5f7f96" /><stop offset="1" stop-color="#d4e2e4" /></linearGradient>
+            <linearGradient id="soil1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8653a" /><stop offset="1" stop-color="#6e3519" /></linearGradient>
+            <linearGradient id="gw1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ba8ea" /><stop offset="1" stop-color="#1b5a95" /></linearGradient>
+          </defs>
+          <rect width="1080" height="1160" fill="url(#sky1)" />
+          <g id="e1-rain" stroke="#eef7ff" stroke-width="5" stroke-linecap="round"></g>
+          <rect y="1150" width="1080" height="770" fill="url(#soil1)" />
+          <g fill="#6b3418" opacity="0.5"><circle cx="70" cy="1350" r="9" /><circle cx="330" cy="1420" r="7" /><circle cx="610" cy="1360" r="10" /><circle cx="880" cy="1440" r="8" /><circle cx="460" cy="1480" r="6" /></g>
+          <path id="e1-gw" d="M0 1600 L 1080 1600 L 1080 1920 L 0 1920 Z" fill="url(#gw1)" stroke="#0b0b0b" stroke-width="6" />
+          <g id="e1-seep" fill="#3d9be0" stroke="#0b0b0b" stroke-width="3"></g>
+          <rect x="0" y="1138" width="1080" height="20" fill="#6e9b3a" stroke="#0b0b0b" stroke-width="5" />
+          <g id="e1-houses"></g>
+        </svg>
+        <img class="stk" id="e1-c1" src="assets/illus/cloud_with_rain.png" style="left:60px; top:600px; width:230px" />
+        <img class="stk" id="e1-c2" src="assets/illus/cloud_with_rain.png" style="left:640px; top:640px; width:200px" />
+        <div id="e1-trees"></div>
+        <div class="block" id="e1-h1" style="top:300px">
+          <div class="en" style="font-size:72px"><span class="w a">If</span> <span class="w a">we</span> <span class="w a">ALL</span> <span class="w a">take</span></div>
+          <div style="display:flex; align-items:center; gap:22px; margin-top:4px">
+            <div class="big" id="e1-step" style="font-size:150px"></div>
+            <div style="position:relative; width:150px; height:150px"><img class="stk" id="e1-feet" src="assets/illus/footprints.png" style="left:0; top:0; width:150px" /></div>
+          </div>
+        </div>
+        <div class="block" id="e1-h2" style="top:296px">
+          <div class="en" style="font-size:66px"><span class="w b">the</span> <span class="w b">benefits</span> <span class="w b">flow</span> <span class="w b">for</span></div>
+          <div style="display:flex; align-items:center; gap:22px; margin-top:6px">
+            <div style="position:relative; width:150px; height:150px"><img class="stk" id="e1-cal" src="assets/illus/calendar.png" style="left:0; top:0; width:150px" /></div>
+            <div class="big" id="e1-yrs" style="font-size:146px">YEARS</div>
+          </div>
+        </div>
+        <div class="tag" id="e1-yr" style="left:690px; top:1350px"><span class="big" id="e1-yrn" style="font-size:58px; color:#fff4d6">YEAR 1</span></div>
+        <div class="tag" id="e1-gwl" style="left:60px; top:1500px"><span class="chip">GROUNDWATER</span><svg width="50" height="62" viewBox="0 0 50 62"><path id="e1-arrow" d="M25 58 V8 M6 26 L25 4 L44 26" fill="none" stroke="#6fcf6a" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+      </section>
+
+      <!-- E2 (4.4 - 8.03) = timeline 29.717 - 33.35: save the rainwater -> raise the groundwater -->
+      <section id="e2" class="clip" data-start="4.4" data-duration="3.63" data-track-index="0">
+        <svg class="ill" viewBox="0 0 1080 1920">
+          <defs>
+            <linearGradient id="sky2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#58778d" /><stop offset="1" stop-color="#d9e4e2" /></linearGradient>
+            <linearGradient id="soil2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8653a" /><stop offset="1" stop-color="#6e3519" /></linearGradient>
+            <linearGradient id="gw2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4ba8ea" /><stop offset="1" stop-color="#1b5a95" /></linearGradient>
+            <clipPath id="pit2"><rect x="716" y="1176" width="168" height="270" /></clipPath>
+            <clipPath id="bore2"><rect x="960" y="1160" width="36" height="700" /></clipPath>
+            <pattern id="gravel2" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#8f8a80" /><circle cx="10" cy="10" r="8" fill="#b9b3a6" stroke="#5e5a52" stroke-width="2" /><circle cx="30" cy="26" r="9" fill="#a8a294" stroke="#5e5a52" stroke-width="2" /><circle cx="28" cy="6" r="5" fill="#c8c2b4" /></pattern>
+          </defs>
+          <rect width="1080" height="1160" fill="url(#sky2)" />
+          <g id="e2-rain" stroke="#eef7ff" stroke-width="5" stroke-linecap="round"></g>
+          <rect y="1150" width="1080" height="770" fill="url(#soil2)" />
+          <g fill="#6b3418" opacity="0.5"><circle cx="90" cy="1300" r="9" /><circle cx="300" cy="1390" r="7" /><circle cx="560" cy="1330" r="10" /><circle cx="420" cy="1460" r="7" /></g>
+          <path id="e2-gw" d="M0 1640 L 1080 1640 L 1080 1920 L 0 1920 Z" fill="url(#gw2)" stroke="#0b0b0b" stroke-width="6" />
+          <!-- borewell: casing + rising water column -->
+          <rect x="954" y="1130" width="48" height="740" fill="#5c564f" stroke="#0b0b0b" stroke-width="6" />
+          <g clip-path="url(#bore2)"><rect id="e2-bore" x="960" y="1160" width="36" height="700" fill="#3d9be0" style="transform-origin: 978px 1860px" /></g>
+          <rect x="940" y="1104" width="76" height="34" rx="6" fill="#8d8981" stroke="#0b0b0b" stroke-width="6" />
+          <g id="e2-seep" fill="#3d9be0" stroke="#0b0b0b" stroke-width="3"></g>
+          <rect x="0" y="1138" width="1080" height="20" fill="#6e9b3a" stroke="#0b0b0b" stroke-width="5" />
+          <!-- recharge pit: sand / gravel / boulders -->
+          <g id="e2-pit">
+            <rect x="708" y="1168" width="184" height="286" fill="#3b2a20" stroke="#0b0b0b" stroke-width="8" />
+            <g clip-path="url(#pit2)">
+              <rect x="716" y="1176" width="168" height="70" fill="#d9c69b" />
+              <rect x="716" y="1246" width="168" height="200" fill="url(#gravel2)" />
+              <rect id="e2-pitw" x="716" y="1176" width="168" height="270" fill="#3d9be0" opacity="0.6" style="transform-origin: 800px 1446px" />
+            </g>
+            <rect x="694" y="1150" width="212" height="22" fill="#9a958c" stroke="#0b0b0b" stroke-width="6" />
+          </g>
+          <!-- the house: two floors, flat terrace with parapet -->
+          <g id="e2-house" style="transform-origin: 320px 1150px">
+            <rect x="100" y="760" width="440" height="390" fill="#f3e3c3" stroke="#0b0b0b" stroke-width="8" />
+            <rect x="80" y="938" width="480" height="24" fill="#d9c7a3" stroke="#0b0b0b" stroke-width="6" />
+            <rect x="80" y="726" width="480" height="40" fill="#e8d6b2" stroke="#0b0b0b" stroke-width="8" />
+            <rect x="140" y="800" width="110" height="100" fill="#9fd0ee" stroke="#0b0b0b" stroke-width="6" /><path d="M195 800 V900 M140 850 H250" stroke="#0b0b0b" stroke-width="4" />
+            <rect x="390" y="800" width="110" height="100" fill="#9fd0ee" stroke="#0b0b0b" stroke-width="6" /><path d="M445 800 V900 M390 850 H500" stroke="#0b0b0b" stroke-width="4" />
+            <rect x="140" y="990" width="110" height="100" fill="#9fd0ee" stroke="#0b0b0b" stroke-width="6" /><path d="M195 990 V1090 M140 1040 H250" stroke="#0b0b0b" stroke-width="4" />
+            <rect x="330" y="1000" width="90" height="150" rx="6" fill="#7a4a2a" stroke="#0b0b0b" stroke-width="6" />
+            <!-- down pipe from the terrace + filter + pipe into the pit -->
+            <path d="M556 744 H 600 V 1100 Q 600 1118, 618 1118 H 640" fill="none" stroke="#0b0b0b" stroke-width="32" />
+            <path d="M556 744 H 600 V 1100 Q 600 1118, 618 1118 H 640" fill="none" stroke="#9a958c" stroke-width="20" />
+            <rect x="634" y="1076" width="96" height="76" rx="8" fill="#5f7d8c" stroke="#0b0b0b" stroke-width="6" />
+            <path d="M646 1096 H718 M646 1114 H718 M646 1132 H718" stroke="#c9d6dc" stroke-width="5" />
+          </g>
+          <path d="M730 1114 H 770 V 1172" fill="none" stroke="#0b0b0b" stroke-width="32" />
+          <path d="M730 1114 H 770 V 1172" fill="none" stroke="#9a958c" stroke-width="20" />
+          <rect id="e2-roofw" x="88" y="712" width="464" height="16" rx="8" fill="#3d9be0" stroke="#0b0b0b" stroke-width="4" />
+          <path id="e2-flow" d="M556 744 H 600 V 1100 Q 600 1118, 618 1118 H 640 M730 1114 H 770 V 1178" fill="none" stroke="#3d9be0" stroke-width="11" stroke-linecap="round" stroke-dasharray="26 18" opacity="0" />
+        </svg>
+        <img class="stk" id="e2-cloud" src="assets/illus/cloud_with_rain.png" style="left:200px; top:520px; width:220px" />
+        <div class="block" id="e2-h1" style="top:300px">
+          <div class="en" style="font-size:70px"><span class="w a">Save</span> <span class="w a">the</span></div>
+          <div class="liq big" id="e2-rw" style="font-size:140px; margin-top:2px"><span class="base">RAINWATER</span><span class="fill">RAINWATER</span></div>
+        </div>
+        <div class="block" id="e2-h2" style="top:300px">
+          <div class="en" style="font-size:66px"><span class="w b">&amp;</span> <span class="w b">raise</span> <span class="w b">the</span></div>
+          <div style="display:flex; align-items:center; gap:10px; margin-top:2px">
+            <div class="big" id="e2-gwt" style="font-size:118px"></div>
+            <svg width="90" height="120" viewBox="0 0 90 120" style="overflow:visible"><g id="e2-up"><path d="M45 112 V16 M10 50 L45 8 L80 50" fill="none" stroke="#0b0b0b" stroke-width="26" stroke-linecap="round" stroke-linejoin="round" /><path d="M45 112 V16 M10 50 L45 8 L80 50" fill="none" stroke="#6fcf6a" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" /></g></svg>
+          </div>
+        </div>
+        <div class="tag" id="e2-t1" style="left:600px; top:630px"><div class="num">1</div><span class="chip">TERRACE</span></div>
+        <div class="tag" id="e2-t2" style="left:420px; top:1180px"><div class="num">2</div><span class="chip">FILTER</span></div>
+        <div class="tag" id="e2-t3" style="left:420px; top:1290px"><div class="num">3</div><span class="chip">RECHARGE PIT</span></div>
+        <div class="tag" id="e2-t4" style="left:80px; top:1500px"><div class="num">4</div><span class="chip">BOREWELL REFILLS</span></div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const letters = (sel, text) => { const e = $(sel); e.innerHTML = [...text].map((c) => (c === " " ? "&nbsp;" : `<span class="l">${c}</span>`)).join(""); return [...e.querySelectorAll(".l")]; };
+      const wordsIn = (sel, t, step = 0.12, y = 34) => $$(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, y, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "back.out(2)" }, t + i * step));
+      const rain = (g, n, x0, x1, y0, y1, t0, t1, seed) => {
+        for (let i = 0; i < n; i++) {
+          const x = x0 + rnd(i, seed) * (x1 - x0), l = el("line", { x1: x, x2: x - 8, y1: 0, y2: 46 }, g);
+          const dur = 0.4 + rnd(i, seed + 1) * 0.22, off = rnd(i, seed + 2) * dur;
+          tl.fromTo(l, { y: y0 - 50, x: 0 }, { y: y1, x: -14, duration: dur, ease: "none", repeat: Math.ceil((t1 - t0) / dur) + 1 }, Math.max(0, t0 - off));
+        }
+      };
+      const wave = (level, phase, amp) => {
+        const pts = [];
+        for (let x = -40; x <= 1120; x += 40) pts.push(`${x} ${(level + Math.sin(x / 70 + phase) * amp).toFixed(1)}`);
+        return `M${pts.join(" L ")} L 1120 1920 L -40 1920 Z`;
+      };
+      const pour = (sel, t, dur) => {
+        const f = $(sel + " .fill"), lv = { p: 0 };
+        tl.fromTo(lv, { p: 0 }, { p: 1, duration: dur, ease: "power1.inOut", onUpdate: () => {
+          const pts = [];
+          for (let y = 0; y <= 100; y += 5) pts.push(`${Math.max(0, Math.min(100, lv.p * 116 - 8 + Math.sin(y / 11 + lv.p * 16) * 5)).toFixed(1)}% ${y}%`);
+          f.style.clipPath = `polygon(0% 0%, ${pts.join(",")}, 0% 100%)`;
+        } }, t);
+      };
+      // scene dissolves (baked alpha, 8 frames each side)
+      const scene = (sel, t0, dur) => {
+        tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: 0.267, ease: "none" }, t0);
+        tl.to(sel, { opacity: 0, duration: 0.267, ease: "none" }, t0 + dur - 0.267);
+      };
+
+      // ==================== E1 (local = timeline - 7.067) ====================
+      scene("#e1", 0, 4.37);
+      // a street of flat-roof houses, each with a down pipe into its own recharge pit
+      const H = $("#e1-houses"), houses = [[40, 170, "#f3e3c3"], [240, 220, "#f6d7c3"], [440, 150, "#e5ecef"], [640, 200, "#f3e3c3"], [840, 175, "#f0dcc0"]];
+      const pits = [];
+      houses.forEach(([x, h, col], i) => {
+        const g = el("g", {}, H), top = 1140 - h;
+        el("rect", { x, y: top, width: 170, height: h, fill: col, stroke: "#0b0b0b", "stroke-width": 7 }, g);
+        el("rect", { x: x - 10, y: top - 18, width: 190, height: 24, fill: "#d9c7a3", stroke: "#0b0b0b", "stroke-width": 6 }, g);
+        el("rect", { x: x + 22, y: top + 30, width: 50, height: 46, fill: "#9fd0ee", stroke: "#0b0b0b", "stroke-width": 5 }, g);
+        el("rect", { x: x + 98, y: top + 30, width: 50, height: 46, fill: "#9fd0ee", stroke: "#0b0b0b", "stroke-width": 5 }, g);
+        el("rect", { x: x + 62, y: 1140 - 70, width: 46, height: 70, rx: 4, fill: "#7a4a2a", stroke: "#0b0b0b", "stroke-width": 5 }, g);
+        g.style.transformOrigin = `${x + 85}px 1140px`;
+        tl.fromTo(g, { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.35, ease: "back.out(1.8)" }, 0.08 + i * 0.06);
+        // pipe + pit (lights up when this home "takes the step")
+        const px = x + 176, pg = el("g", {}, H);
+        el("path", { d: `M${px} ${top - 6} V 1210`, stroke: "#0b0b0b", "stroke-width": 20, fill: "none" }, pg);
+        el("path", { d: `M${px} ${top - 6} V 1210`, stroke: "#9a958c", "stroke-width": 10, fill: "none" }, pg);
+        el("rect", { x: px - 40, y: 1200, width: 80, height: 120, fill: "#3b2a20", stroke: "#0b0b0b", "stroke-width": 6 }, pg);
+        const pw = el("rect", { x: px - 34, y: 1206, width: 68, height: 108, fill: "#3d9be0" }, pg);
+        pw.style.transformOrigin = `${px}px 1314px`;
+        const fl = el("path", { d: `M${px} ${top - 6} V 1206`, stroke: "#3d9be0", "stroke-width": 6, fill: "none", "stroke-dasharray": "18 14", "stroke-linecap": "round" }, pg);
+        const t = 0.72 + i * 0.22; // agar 7.78 .. uthaye 8.34 (local 0.71 .. 1.27)
+        tl.fromTo(pg, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease }, t);
+        tl.fromTo(pw, { scaleY: 0 }, { scaleY: 1, duration: 0.7, ease: "power1.inOut" }, t + 0.15);
+        tl.fromTo(fl, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -400 }, duration: 3.6, ease: "none" }, t);
+        pits.push(px);
+      });
+      tl.fromTo(["#e1-c1", "#e1-c2"], { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)", stagger: 0.1 }, 0.05);
+      tl.to(["#e1-c1", "#e1-c2"], { x: 26, duration: 2, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.4);
+      rain($("#e1-rain"), 38, 20, 1060, 820, 1140, 0.15, 4.37, 3);
+      // headline 1: ONE STEP (ek kadam 7.24-7.46 = local 0.17-0.39)
+      wordsIn("#e1-h1 .a", 0.12, 0.12);
+      const step = letters("#e1-step", "ONE STEP");
+      step.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -160, scaleY: 1.4 }, { opacity: 1, y: 0, scaleY: 1, duration: 0.22, ease: "power2.in" }, 0.36 + i * 0.035));
+      tl.fromTo("#e1-feet", { opacity: 0, scale: 2.2, rotation: -25 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.2, ease: "power4.in" }, 0.6);
+      tl.fromTo("#e1-h1", { y: 0 }, { keyframes: [{ y: 10, duration: 0.04 }, { y: 0, duration: 0.12, ease: "back.out(3)" }] }, 0.8);
+      tl.to("#e1-h1", { opacity: 0, y: -50, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, 2.2);
+      // headline 2: benefits flow for YEARS (faida 9.48 = local 2.41, kai saalon 9.88 = 2.81)
+      wordsIn("#e1-h2 .b", 2.36, 0.11);
+      tl.fromTo("#e1-cal", { opacity: 0, scale: 0, rotation: 30 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.6)" }, 2.75);
+      tl.fromTo("#e1-yrs", { opacity: 0, scale: 2.3 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 2.78);
+      // the counter runs YEAR 1 -> YEAR 10 while trees sprout and the groundwater climbs
+      tl.fromTo("#e1-yr", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease }, 2.85);
+      const yr = { n: 1 };
+      tl.fromTo(yr, { n: 1 }, { n: 10, duration: 1.1, ease: "power1.inOut", onUpdate: () => { $("#e1-yrn").textContent = `YEAR ${Math.round(yr.n)}`; } }, 2.95);
+      tl.fromTo("#e1-yrn", { scale: 1 }, { keyframes: [{ scale: 1.2, duration: 0.08 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }] }, 4.05);
+      const T = $("#e1-trees");
+      [[200, 0], [400, 1], [600, 2], [800, 3]].forEach(([x, i]) => {
+        const s = document.createElement("img"), t = document.createElement("img");
+        s.src = "assets/illus/seedling.png"; t.src = "assets/illus/deciduous_tree.png";
+        s.className = t.className = "stk";
+        Object.assign(s.style, { left: `${x - 45}px`, top: "1052px", width: "90px" });
+        Object.assign(t.style, { left: `${x - 70}px`, top: "1000px", width: "140px" });
+        T.appendChild(s); T.appendChild(t);
+        const t0 = 2.9 + i * 0.18;
+        tl.fromTo(s, { opacity: 0, scale: 0, transformOrigin: "50% 95%" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(3)" }, t0);
+        tl.to(s, { opacity: 0, duration: 0.15 }, t0 + 0.55);
+        tl.fromTo(t, { opacity: 0, scale: 0.3, transformOrigin: "50% 95%" }, { opacity: 1, scale: 1, duration: 0.5, ease: "elastic.out(1, 0.55)" }, t0 + 0.5);
+      });
+      // seepage from every pit + rising groundwater
+      const sp = $("#e1-seep");
+      pits.forEach((px, k) => {
+        for (let j = 0; j < 3; j++) {
+          const d = el("path", { d: `M${px - 20 + j * 20} 1330 c -8 14, -8 24, 0 26 c 8 -2, 8 -12, 0 -26 Z` }, sp);
+          tl.fromTo(d, { y: 0, opacity: 0 }, { y: 150, opacity: 1, duration: 0.5, ease: "power1.in", repeat: 4, repeatDelay: 0.06 }, 1.4 + k * 0.1 + rnd(j, k) * 0.3);
+        }
+      });
+      const gw = { lvl: 1600, ph: 0 };
+      tl.fromTo(gw, { lvl: 1600, ph: 0 }, { lvl: 1430, ph: 12, duration: 2.6, ease: "power1.inOut", onUpdate: () => $("#e1-gw").setAttribute("d", wave(gw.lvl, gw.ph, 9)) }, 1.7);
+      tl.fromTo("#e1-gwl", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.3, ease }, 1.75);
+      tl.to("#e1-gwl", { y: -140, duration: 2.6, ease: "power1.inOut" }, 1.7);
+      tl.fromTo("#e1-arrow", { y: 6 }, { y: -8, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 7 }, 1.8);
+
+      // ==================== E2 (local = timeline - 29.717 + 4.4) ====================
+      const B = 4.4;
+      scene("#e2", B, 3.63);
+      tl.fromTo("#e2-house", { scaleY: 0, opacity: 0 }, { scaleY: 1, opacity: 1, duration: 0.4, ease: "back.out(1.6)" }, B + 0.02);
+      tl.fromTo("#e2-pit", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.3, ease }, B + 0.15);
+      tl.fromTo("#e2-cloud", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.4, ease: "back.out(1.8)" }, B + 0.05);
+      tl.to("#e2-cloud", { x: 30, duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, B + 0.4);
+      rain($("#e2-rain"), 26, 60, 1040, 720, 1130, B + 0.12, B + 3.63, 5);
+      // headline 1: Save the RAINWATER (baarish 29.87 = B+0.15, save 30.79 = B+1.07)
+      wordsIn("#e2-h1 .a", B + 0.2, 0.14);
+      tl.fromTo("#e2-rw", { opacity: 0, y: -30 }, { opacity: 1, y: 0, duration: 0.25, ease }, B + 0.3);
+      pour("#e2-rw", B + 0.4, 0.8);
+      tl.to("#e2-rw .fill", { color: "#ffd21f", duration: 0.3 }, B + 1.25);
+      // 1 terrace catches it, 2 filter, 3 recharge pit
+      tl.fromTo("#e2-roofw", { scaleX: 0, transformOrigin: "88px 720px" }, { scaleX: 1, duration: 0.5, ease: "power2.out" }, B + 0.35);
+      tl.fromTo("#e2-t1", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, B + 0.5);
+      tl.fromTo("#e2-flow", { opacity: 0 }, { opacity: 1, duration: 0.2 }, B + 0.8);
+      tl.fromTo("#e2-flow", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -400 }, duration: 2.8, ease: "none" }, B + 0.8);
+      tl.fromTo("#e2-t2", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, B + 1.05);
+      tl.fromTo("#e2-pitw", { scaleY: 0 }, { scaleY: 1, duration: 1.0, ease: "power1.inOut" }, B + 1.2);
+      tl.fromTo("#e2-t3", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, B + 1.4);
+      tl.to("#e2-h1", { opacity: 0, y: -50, filter: "blur(8px)", duration: 0.2, ease: "power2.in" }, B + 1.68);
+      // headline 2: & raise the GROUNDWATER (aur 31.49 = B+1.77, ground water 31.71 = B+1.99, badhane 32.47 = B+2.75)
+      wordsIn("#e2-h2 .b", B + 1.74, 0.1);
+      const gwt = letters("#e2-gwt", "GROUNDWATER");
+      gwt.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 90 }, { opacity: 1, y: 0, duration: 0.28, ease: "back.out(2.2)" }, B + 1.95 + i * 0.03));
+      tl.fromTo("#e2-up", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, B + 2.5);
+      tl.to("#e2-up", { y: -14, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 3 }, B + 2.8);
+      const sp2 = $("#e2-seep");
+      for (let i = 0; i < 7; i++) {
+        const x = 724 + i * 24, d = el("path", { d: `M${x} 1460 c -8 14, -8 24, 0 26 c 8 -2, 8 -12, 0 -26 Z` }, sp2);
+        tl.fromTo(d, { y: 0, opacity: 0 }, { y: 150, opacity: 1, duration: 0.45, ease: "power1.in", repeat: 3, repeatDelay: 0.05 }, B + 1.9 + rnd(i, 11) * 0.35);
+      }
+      const gw2 = { lvl: 1640, ph: 0 };
+      tl.fromTo(gw2, { lvl: 1640, ph: 0 }, { lvl: 1540, ph: 10, duration: 1.6, ease: "power1.inOut", onUpdate: () => $("#e2-gw").setAttribute("d", wave(gw2.lvl, gw2.ph, 9)) }, B + 2.0);
+      tl.fromTo("#e2-bore", { scaleY: 0.18 }, { scaleY: 0.62, duration: 1.4, ease: "power1.inOut" }, B + 2.15);
+      tl.fromTo("#e2-t4", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, B + 2.6);
+      tl.to("#e2-t4", { y: -100, duration: 1.0, ease: "power1.inOut" }, B + 2.6);
+
+      window.__timelines["explainers"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

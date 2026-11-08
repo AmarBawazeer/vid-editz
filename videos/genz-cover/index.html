@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "Bric"; src: url("assets/fonts/BricolageGrotesque.ttf"); font-weight: 200 800; font-stretch: 75% 100%; }
+      @font-face { font-family: "Marker"; src: url("assets/fonts/PermanentMarker-Regular.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0b0a07; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --ink: #0b0b0b; --red: #ff3b47; }
+
+      /* v2 in Felix colours (matches the reel's outro): dark warm sunburst, yellow-gold sticker type,
+         gold disc behind him, the useful-o-meter stuck at ??%. Violet v1: index_v1_violet.html */
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 820px 1000px at 540px 900px, #2e2315 0%, #17120b 55%, #0b0a07 100%); }
+      #rays { position: absolute; left: -460px; top: -100px; width: 2000px; height: 2000px; }
+      #dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(227,176,75,.13) 2.5px, transparent 3px); background-size: 30px 30px;
+        -webkit-mask-image: radial-gradient(ellipse 700px 900px at 540px 800px, #000 30%, transparent 100%); }
+      #disc { position: absolute; left: 150px; top: 850px; width: 780px; height: 780px; border-radius: 50%;
+        background: radial-gradient(circle at 40% 35%, #ffe066 0%, #ffd21f 45%, #e3b04b 100%); box-shadow: 0 0 0 10px #0b0b0b, 0 0 0 16px #e3b04b, 0 30px 80px rgba(0,0,0,.6); }
+      #ring { position: absolute; left: 100px; top: 800px; width: 880px; height: 880px; }
+      #logo { position: absolute; left: 50%; top: 80px; width: 200px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5)); }
+
+      .stk { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bric", sans-serif; font-weight: 800; font-stretch: 92%; line-height: 1; white-space: nowrap; }
+      #pov { top: 300px; font-size: 54px; font-weight: 600; color: var(--cream); letter-spacing: .04em; }
+      #genz { top: 372px; font-size: 300px; color: var(--yellow); -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-shadow: 0 0 60px rgba(255,210,31,.3), 12px 14px 0 #000; }
+      #genz .z { display: inline-block; transform: rotate(8deg); color: var(--cream); }
+      #q { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-family: "Marker", cursive; font-size: 100px; line-height: 1;
+        color: var(--cream); -webkit-text-stroke: 9px var(--ink); paint-order: stroke fill; text-shadow: 6px 7px 0 #000; transform: rotate(-3deg); white-space: nowrap; }
+      #q .g { color: var(--yellow); }
+      .sp { position: absolute; }
+
+      #subject { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 0%; transform: translate(-20px, 330px) scale(1.0);
+        filter: saturate(1.06) contrast(1.04) drop-shadow(0 24px 40px rgba(0,0,0,.7)); }
+
+      #meter { position: absolute; left: 110px; top: 1470px; width: 860px; height: 150px; transform: rotate(-2deg); }
+      #name { position: absolute; left: 0; right: 0; top: 1700px; text-align: center; font-family: "Bric", sans-serif; font-weight: 800; font-size: 42px; color: var(--yellow);
+        -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; letter-spacing: .04em; }
+      #name small { display: block; margin-top: 10px; font-size: 22px; font-weight: 600; color: var(--cream); letter-spacing: .34em; -webkit-text-stroke: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.1" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <svg id="rays" viewBox="-1000 -1000 2000 2000"><g id="raysg"></g></svg>
+      <div id="dots"></div>
+      <div id="disc"></div>
+      <svg id="ring" viewBox="-440 -440 880 880"><circle r="430" fill="none" stroke="#e3b04b" stroke-width="4" stroke-dasharray="2 16" stroke-linecap="round" /></svg>
+      <img id="logo" src="assets/logo_light.png" />
+      <div id="pov" class="stk">every boss with</div>
+      <div id="genz" class="stk">GEN <span class="z">Z</span></div>
+      <div id="q">useful… or <span class="g">NOT?</span></div>
+      <svg class="sp" style="left:70px;top:430px" width="70" height="70" viewBox="-30 -30 60 60"><path d="M0 -28 C 3 -6, 6 -3, 28 0 C 6 3, 3 6, 0 28 C -3 6, -6 3, -28 0 C -6 -3, -3 -6, 0 -28 Z" fill="#ffd21f"/></svg>
+      <svg class="sp" style="left:950px;top:600px" width="54" height="54" viewBox="-30 -30 60 60"><path d="M0 -28 C 3 -6, 6 -3, 28 0 C 6 3, 3 6, 0 28 C -3 6, -6 3, -28 0 C -6 -3, -3 -6, 0 -28 Z" fill="#fff4d6"/></svg>
+      <svg class="sp" style="left:120px;top:830px" width="40" height="40" viewBox="-30 -30 60 60"><path d="M0 -28 C 3 -6, 6 -3, 28 0 C 6 3, 3 6, 0 28 C -3 6, -6 3, -28 0 C -6 -3, -3 -6, 0 -28 Z" fill="#e3b04b"/></svg>
+      <img id="subject" src="assets/cutout.png" />
+      <svg id="meter" viewBox="0 0 860 150">
+        <rect x="14" y="28" width="820" height="100" rx="50" fill="#000" transform="translate(8 10)" opacity=".7" />
+        <rect x="14" y="28" width="820" height="100" rx="50" fill="#0b0b0b" stroke="#ffd21f" stroke-width="8" />
+        <clipPath id="c"><rect x="22" y="36" width="804" height="84" rx="42" /></clipPath>
+        <g clip-path="url(#c)">
+          <rect x="22" y="36" width="250" height="84" fill="#ffd21f" />
+          <rect x="272" y="36" width="130" height="84" fill="#e3b04b" opacity=".55" />
+          <g fill="rgba(227,176,75,.45)">
+            <path d="M402 130 L442 26 L462 26 L422 130 Z" /><path d="M452 130 L492 26 L512 26 L472 130 Z" /><path d="M502 130 L542 26 L562 26 L522 130 Z" />
+          </g>
+        </g>
+        <text x="790" y="98" text-anchor="end" font-family="Bric" font-weight="800" font-size="56" fill="#ffd21f">??%</text>
+        <g transform="translate(40 24)"><circle r="40" fill="#ffd21f" stroke="#0b0b0b" stroke-width="9" /><path d="M-17 1 L-5 13 L18 -12" fill="none" stroke="#0b0b0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g transform="translate(830 24)"><circle r="40" fill="#0b0b0b" stroke="#ffd21f" stroke-width="7" /><path d="M-14 -14 L14 14 M14 -14 L-14 14" fill="none" stroke="#ffd21f" stroke-width="10" stroke-linecap="round" /></g>
+      </svg>
+      <div id="name">Abid Razvi<small>MANAGING DIRECTOR · FELIX REAL ESTATE</small></div>
+    </div>
+    <script>
+      const g = document.querySelector("#raysg");
+      for (let k = 0; k < 32; k += 2) {
+        const a0 = (k / 32) * Math.PI * 2, a1 = ((k + 1) / 32) * Math.PI * 2;
+        const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        p.setAttribute("d", `M0 0 L${Math.cos(a0) * 1400} ${Math.sin(a0) * 1400} L${Math.cos(a1) * 1400} ${Math.sin(a1) * 1400} Z`);
+        p.setAttribute("fill", "rgba(227,176,75,0.06)"); g.appendChild(p);
+      }
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>

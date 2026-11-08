@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* Reel 12 outro (user request: "modify the outro to fit" the Tranquil logo): the Felix end card (Abid Razvi, Managing Director,
+         from src frame 2) with the TRANQUIL by FELIX logo building itself above the signature in the signature's warm brown.
+         The whole card dissolves in over the last 8 frames of speech (alpha), like every Felix outro since Reel 08. */
+      #all { position: absolute; inset: 0; opacity: 0; }
+      #card { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      img.logo { position: absolute; display: block; }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="5.6" data-width="1080" data-height="1920">
+      <div id="all">
+        <video id="card" class="clip" src="assets/endcard.mp4" data-start="0" data-duration="5.6" data-track-index="0" muted playsinline></video>
+        <div class="clip" data-start="0" data-duration="5.6" data-track-index="1" style="position:absolute; inset:0">
+          <img class="logo" id="lotus" src="assets/brand/lotus_brown.png" style="left:440px; top:318px; width:200px" />
+          <img class="logo" id="word" src="assets/brand/wordmark_brown.png" style="left:210px; top:462px; width:660px" />
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="rule"></g></svg>
+          <img class="logo" id="by" src="assets/brand/byfelix_brown.png" style="left:450px; top:582px; width:180px" />
+        </div>
+      </div>
+    </div>
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const draw = (p, t, dur, e = "power2.out") => { const L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      const BROWN = "#6e4c26";
+      // the card dissolves in over the presenter (8 frames)
+      tl.fromTo("#all", { opacity: 0 }, { opacity: 1, duration: 8 / 30, ease: "none" }, 0);
+      // the lotus opens from its base, the wordmark opens out from the centre, the rules draw out and dots land
+      tl.fromTo("#lotus", { opacity: 0, scaleY: 0.2, scaleX: 0.6, filter: "blur(6px)", transformOrigin: "50% 100%" }, { opacity: 1, scaleY: 1, scaleX: 1, filter: "blur(0px)", duration: 0.7, ease: "back.out(1.6)" }, 0.3);
+      tl.fromTo("#word", { clipPath: "inset(0% 50% 0% 50%)", opacity: 0.2, filter: "blur(5px)" }, { clipPath: "inset(0% 0% 0% 0%)", opacity: 1, filter: "blur(0px)", duration: 0.75, ease: "power3.out" }, 0.45);
+      [[440, 160], [640, 920]].forEach(([a, b]) => {
+        draw(el("path", { d: `M${a} 606 L ${b} 606`, stroke: BROWN, "stroke-width": 2.5, "stroke-linecap": "round", fill: "none" }, $("#rule")), 0.85, 0.55);
+        const d = el("circle", { cx: b, cy: 606, r: 6, fill: BROWN }, $("#rule"));
+        tl.fromTo(d, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.32);
+      });
+      tl.fromTo("#by", { opacity: 0, y: 8, filter: "blur(5px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.5, ease: "power2.out" }, 0.9);
+      tl.to({}, { duration: 0.01 }, 5.59);
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

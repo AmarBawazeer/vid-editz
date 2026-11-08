@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #141210; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      /* Cover for Reel 11 (competition) in the reel's race / leaderboard language, Felix gold + black.
+         Title + face sit inside the 3:4 grid crop (y 240-1680). */
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 820px 900px at 540px 760px, #4a3a1c 0%, #241c10 50%, #0d0b08 100%); }
+      #svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+      #logo { position: absolute; left: 50%; top: 64px; width: 180px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,.5)); }
+      #subject { position: absolute; left: -160px; top: 300px; width: 1400px;
+                 -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 1180px, transparent 1330px); mask-image: linear-gradient(to bottom, #000 0, #000 1180px, transparent 1330px);
+                 filter: drop-shadow(0 0 40px rgba(227,176,75,.35)) drop-shadow(0 20px 30px rgba(0,0,0,.6)); }
+      .t { position: absolute; left: 0; right: 0; text-align: center; white-space: nowrap; line-height: 1; }
+      #k { top: 258px; font-family: "LucidaFaxDI"; font-size: 70px; color: #fff4d6; -webkit-text-stroke: 7px #0b0b0b; paint-order: stroke fill; text-shadow: 0 6px 20px rgba(0,0,0,.6); }
+      .big { font-family: "SpartanBlack"; -webkit-text-stroke: 12px #0b0b0b; paint-order: stroke fill; color: #ffd21f; text-shadow: 0 0 60px rgba(255,210,31,.25), 0 12px 30px rgba(0,0,0,.6); }
+      #h1 { top: 345px; font-size: 146px; transform: skewX(-8deg); }
+      #stamp { position: absolute; left: 50%; top: 1290px; transform: translateX(-50%) rotate(-4deg); padding: 20px 34px 10px; border: 9px solid #0b0b0b; border-radius: 22px; background: #ffd21f;
+               font-family: "SpartanBlack"; font-size: 80px; color: #0b0b0b; box-shadow: 0 14px 30px rgba(0,0,0,.55); white-space: nowrap; }
+      #stamp em { font-style: normal; color: #d7262e; }
+      .tag { position: absolute; font-family: "SpartanBlack"; font-size: 54px; color: #0b0b0b; background: #fff4d6; border: 7px solid #0b0b0b; border-radius: 20px; padding: 14px 20px 4px; box-shadow: 0 10px 22px rgba(0,0,0,.5); }
+      #tag { top: 1490px; font-family: "Spartan"; font-size: 50px; letter-spacing: .16em; color: #fff4d6; -webkit-text-stroke: 6px #0b0b0b; paint-order: stroke fill; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="1" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <svg id="svg" viewBox="0 0 1080 1920">
+        <!-- running track in perspective: lanes converge behind the presenter -->
+        <path d="M-300 1920 L 470 900 L 610 900 L 1380 1920 Z" fill="#8c3a24" opacity=".55" />
+        <g id="lanes" stroke="#fff4d6" stroke-width="5" opacity=".55"></g>
+        <g fill="none" stroke="#e3b04b" stroke-width="6" stroke-linecap="round" opacity=".7" id="streaks"></g>
+        <!-- #1 medal -->
+        <g transform="translate(140 760) rotate(-12)">
+          <path d="M-52 -30 L -22 -30 L 8 82 L -22 82 Z" fill="#d7262e" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" />
+          <path d="M52 -30 L 22 -30 L -8 82 L 22 82 Z" fill="#b51d24" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" />
+          <circle cy="142" r="72" fill="#e3b04b" stroke="#0b0b0b" stroke-width="8" />
+          <circle cy="142" r="54" fill="none" stroke="#fff4d6" stroke-width="4" opacity=".75" />
+          <text y="172" text-anchor="middle" font-family="SpartanBlack" font-size="84" fill="#0b0b0b">1</text>
+        </g>
+      </svg>
+      <img id="logo" src="assets/logo_light.png" />
+      <img id="subject" src="assets/cutout.png" />
+      <div class="tag" style="left:860px; top:780px; transform: rotate(8deg)">#7</div>
+      <div class="tag" style="left:880px; top:1020px; transform: rotate(-6deg)">#9</div>
+      <div class="tag" style="left:40px; top:1080px; transform: rotate(-8deg)">#4</div>
+      <div class="t" id="k">In business,</div>
+      <div class="t big" id="h1">COMPETITION</div>
+      <div id="stamp">#1 or <em>BACK IN LINE?</em></div>
+      <div class="t" id="tag">NEVER TAKE IT EASY</div>
+    </div>
+    <script>
+      const NS = "http://www.w3.org/2000/svg", lanes = document.getElementById("lanes"), st = document.getElementById("streaks");
+      for (let k = 0; k <= 6; k++) {
+        const xb = -300 + (k / 6) * 1680, xt = 470 + (k / 6) * 140, e = document.createElementNS(NS, "line");
+        e.setAttribute("x1", xb); e.setAttribute("y1", 1920); e.setAttribute("x2", xt); e.setAttribute("y2", 900); lanes.appendChild(e);
+      }
+      [[60, 560, 250], [820, 610, 230], [40, 650, 170], [860, 700, 190]].forEach(([x, y, l]) => {
+        const e = document.createElementNS(NS, "line");
+        e.setAttribute("x1", x); e.setAttribute("y1", y); e.setAttribute("x2", x + l); e.setAttribute("y2", y); st.appendChild(e);
+      });
+      window.__timelines = window.__timelines || {};
+    </script>
+  </body>
+</html>

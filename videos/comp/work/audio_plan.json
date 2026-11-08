@@ -1,0 +1,249 @@
+{
+ "sfx": [
+  {
+   "name": "c11_hook_race",
+   "record_s": 0.0,
+   "track": 2
+  },
+  {
+   "name": "c11_hook_streak",
+   "record_s": 0.05,
+   "track": 3
+  },
+  {
+   "name": "c11_broll1",
+   "record_s": 0.85,
+   "track": 2
+  },
+  {
+   "name": "c11_fierce_hit",
+   "record_s": 1.11,
+   "track": 3
+  },
+  {
+   "name": "c11_heard_sweep",
+   "record_s": 1.5,
+   "track": 4
+  },
+  {
+   "name": "c11_every_whoosh",
+   "record_s": 3.2,
+   "track": 2
+  },
+  {
+   "name": "c11_tag0",
+   "record_s": 3.05,
+   "track": 3
+  },
+  {
+   "name": "c11_tag1",
+   "record_s": 3.17,
+   "track": 4
+  },
+  {
+   "name": "c11_tag2",
+   "record_s": 3.29,
+   "track": 5
+  },
+  {
+   "name": "c11_tag3",
+   "record_s": 3.41,
+   "track": 6
+  },
+  {
+   "name": "c11_tag4",
+   "record_s": 3.53,
+   "track": 3
+  },
+  {
+   "name": "c11_tag5",
+   "record_s": 3.65,
+   "track": 4
+  },
+  {
+   "name": "c11_tag6",
+   "record_s": 3.77,
+   "track": 5
+  },
+  {
+   "name": "c11_tag7",
+   "record_s": 3.89,
+   "track": 2
+  },
+  {
+   "name": "c11_study_whoosh",
+   "record_s": 5.2,
+   "track": 2
+  },
+  {
+   "name": "c11_np_hit",
+   "record_s": 6.5,
+   "track": 2
+  },
+  {
+   "name": "c11_check",
+   "record_s": 6.85,
+   "track": 3
+  },
+  {
+   "name": "c11_business",
+   "record_s": 7.9,
+   "track": 2
+  },
+  {
+   "name": "c11_medal_drop",
+   "record_s": 8.72,
+   "track": 2
+  },
+  {
+   "name": "c11_medal_land",
+   "record_s": 9.1,
+   "track": 3
+  },
+  {
+   "name": "c11_medal_harp",
+   "record_s": 9.12,
+   "track": 4
+  },
+  {
+   "name": "c11_give_whoosh",
+   "record_s": 9.86,
+   "track": 2
+  },
+  {
+   "name": "c11_star0",
+   "record_s": 10.72,
+   "track": 2
+  },
+  {
+   "name": "c11_star1",
+   "record_s": 10.84,
+   "track": 3
+  },
+  {
+   "name": "c11_star2",
+   "record_s": 10.96,
+   "track": 4
+  },
+  {
+   "name": "c11_star3",
+   "record_s": 11.08,
+   "track": 2
+  },
+  {
+   "name": "c11_star_done",
+   "record_s": 11.2,
+   "track": 3
+  },
+  {
+   "name": "c11_sunrise_sweep",
+   "record_s": 11.55,
+   "track": 2
+  },
+  {
+   "name": "c11_shrink",
+   "record_s": 13.25,
+   "track": 2
+  },
+  {
+   "name": "c11_small_pop",
+   "record_s": 13.6,
+   "track": 3
+  },
+  {
+   "name": "c11_easy_stop",
+   "record_s": 15.5,
+   "track": 2
+  },
+  {
+   "name": "c11_rank_in",
+   "record_s": 16.35,
+   "track": 3
+  },
+  {
+   "name": "c11_rank0",
+   "record_s": 16.6,
+   "track": 2
+  },
+  {
+   "name": "c11_rank1",
+   "record_s": 16.73,
+   "track": 4
+  },
+  {
+   "name": "c11_rank2",
+   "record_s": 16.86,
+   "track": 2
+  },
+  {
+   "name": "c11_rank3",
+   "record_s": 16.99,
+   "track": 3
+  },
+  {
+   "name": "c11_rank_fail",
+   "record_s": 16.78,
+   "track": 5
+  },
+  {
+   "name": "c11_fall_in",
+   "record_s": 17.12,
+   "track": 2
+  },
+  {
+   "name": "c11_riser",
+   "record_s": 17.95,
+   "track": 2
+  },
+  {
+   "name": "c11_crash_thud",
+   "record_s": 18.64,
+   "track": 3
+  },
+  {
+   "name": "c11_crash_body",
+   "record_s": 18.64,
+   "track": 4
+  },
+  {
+   "name": "c11_crash_hit",
+   "record_s": 18.66,
+   "track": 5
+  },
+  {
+   "name": "c11_back_whoosh",
+   "record_s": 19.58,
+   "track": 2
+  },
+  {
+   "name": "c11_queue0",
+   "record_s": 20.15,
+   "track": 3
+  },
+  {
+   "name": "c11_queue1",
+   "record_s": 20.25,
+   "track": 2
+  },
+  {
+   "name": "c11_queue2",
+   "record_s": 20.35,
+   "track": 4
+  },
+  {
+   "name": "c11_queue3",
+   "record_s": 20.45,
+   "track": 3
+  },
+  {
+   "name": "c11_you_pop",
+   "record_s": 20.95,
+   "track": 2
+  },
+  {
+   "name": "c11_outro_whoosh",
+   "record_s": 21.38,
+   "track": 3
+  }
+ ]
+}

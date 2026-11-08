@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #d7262e; --ink: #0b0b0b; --grey: #9a958a; }
+      .clip { position: absolute; inset: 0; }
+      /* Reel 12 (Tranquil by Felix): house type (yellow, black outline) + ARCHITECT'S BLUEPRINT motion language:
+         letters are drafted as pencil outlines then inked, guide lines with dimension ticks draw themselves on a faint grid,
+         a farmhouse elevation sketches in, plot tiles, a progress ruler, floor plans, a rising chart, a target.
+         Seated desk shot: the face sits at y 780-1020 and the gold FELIX sign at y 500-700, so every pop-up lives in y 290-770 on a dark glow. */
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); text-align: center; line-height: 1.12; white-space: nowrap; }
+      .caps { font-family: "Spartan", sans-serif; color: var(--cream); letter-spacing: .16em; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); text-align: center; white-space: nowrap; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; line-height: 1; white-space: nowrap; }
+      .cr { color: var(--cream); }
+      /* drafted letters: a thin cream pencil outline first, then inked (thick black outline + fill) */
+      .dr .l { --sw: 3px; --sk: rgba(255,244,214,1); --fl: rgba(255,210,31,0); -webkit-text-stroke: var(--sw) var(--sk); color: var(--fl); }
+      .block { position: absolute; left: 0; right: 0; display: flex; flex-direction: column; align-items: center; }
+      .row { display: flex; align-items: baseline; justify-content: center; gap: 22px; }
+      .wrap { position: absolute; inset: 0; clip-path: inset(0% 0% 0% 0%); }
+      .w, .l { display: inline-block; }
+      .glow { position: absolute; border-radius: 50%; background: radial-gradient(closest-side, rgba(11,11,11,.9), rgba(11,11,11,.8) 50%, rgba(11,11,11,.42) 78%, rgba(11,11,11,0)); opacity: 0; }
+      .grid { position: absolute; opacity: 0; clip-path: inset(0% 100% 0% 0%);
+        background-image: linear-gradient(rgba(255,244,214,.16) 2px, transparent 2px), linear-gradient(90deg, rgba(255,244,214,.16) 2px, transparent 2px);
+        background-size: 54px 54px; -webkit-mask-image: radial-gradient(closest-side, black 35%, transparent 100%); }
+      .fx { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+      .col { position: absolute; display: flex; flex-direction: column; align-items: center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="45.2" data-width="1080" data-height="1920">
+
+      <!-- S1 HOOK (0 - 2.85): TRANQUIL is drafted on a dimension line, by Felix, the story behind it -->
+      <section id="s1" class="clip" data-start="0" data-duration="2.85" data-track-index="0">
+        <div class="glow" id="s1-g" style="left:-80px; top:220px; width:1240px; height:640px"></div>
+        <div class="grid" id="s1-grid" style="left:40px; top:250px; width:1000px; height:560px"></div>
+        <div class="wrap" id="s1-w">
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s1-dim"></g></svg>
+          <div class="block" style="top:330px"><div class="big dr" id="s1-name" style="font-size:146px"></div></div>
+          <div class="block" style="top:520px"><div class="en" id="s1-by" style="font-size:78px"><span class="w a">by</span> <span class="w a">Felix</span></div></div>
+          <div class="block" style="top:660px"><div class="caps" id="s1-story" style="font-size:42px">the story behind it</div></div>
+        </div>
+      </section>
+
+      <!-- S2 ONLY 4 PLOTS (2.88 - 5.58): four plot tiles are drawn, then the price is measured out -->
+      <section id="s2" class="clip" data-start="2.88" data-duration="2.7" data-track-index="1">
+        <div class="glow" id="s2-g" style="left:-80px; top:220px; width:1240px; height:660px"></div>
+        <div class="grid" id="s2-grid" style="left:40px; top:260px; width:1000px; height:560px"></div>
+        <div class="wrap" id="s2-w">
+          <div class="block" style="top:300px"><div class="row">
+            <div class="en" id="s2-only" style="font-size:76px"><span class="w a">Only</span></div>
+            <div class="big dr" id="s2-four" style="font-size:124px"></div>
+          </div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s2-tiles"></g><g id="s2-dim"></g></svg>
+          <div class="block" style="top:612px"><div class="big" id="s2-price" style="font-size:118px">₹<span id="s2-num">0</span> LAKH</div></div>
+        </div>
+      </section>
+
+      <!-- S3 FARMHOUSE / INJUSTICE (9.78 - 13.78): a farmhouse elevation sketches itself, then INJUSTICE is stamped -->
+      <section id="s3" class="clip" data-start="9.78" data-duration="4.0" data-track-index="0">
+        <div class="glow" id="s3-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grid" id="s3-grid" style="left:40px; top:240px; width:1000px; height:600px"></div>
+        <div class="wrap" id="s3-a">
+          <svg class="fx" viewBox="0 0 1080 1920"><g transform="translate(540 540)"><g id="s3-house"></g></g></svg>
+          <div class="block" style="top:560px">
+            <div class="en" id="s3-l1" style="font-size:62px"><span class="w a">If</span> <span class="w a">I</span> <span class="w a">don't</span> <span class="w a">build</span> <span class="w a">a</span></div>
+            <div class="big dr" id="s3-fh" style="font-size:118px; margin-top:4px"></div>
+          </div>
+        </div>
+        <div class="wrap" id="s3-b">
+          <div class="block" style="top:360px">
+            <div class="en" id="s3-l2" style="font-size:66px"><span class="w b">it's</span> <span class="w b">an</span></div>
+          </div>
+          <div class="block" style="top:440px"><div class="big" id="s3-inj" style="font-size:146px"></div></div>
+          <svg class="fx" viewBox="0 0 1080 1920"><path id="s3-ul" d="M150 600 C 380 588, 700 612, 930 594" stroke="#d7262e" stroke-width="12" stroke-linecap="round" fill="none" /></svg>
+          <div class="block" style="top:630px"><div class="caps" id="s3-land" style="font-size:44px">to this land</div></div>
+        </div>
+      </section>
+
+      <!-- S4 EASY vs TOUGH (13.82 - 18.64): one blueprint table, two columns split by a drawn divider -->
+      <section id="s4" class="clip" data-start="13.82" data-duration="4.82" data-track-index="1">
+        <div class="glow" id="s4-g" style="left:-80px; top:210px; width:1240px; height:640px"></div>
+        <div class="grid" id="s4-grid" style="left:40px; top:250px; width:1000px; height:560px"></div>
+        <div class="wrap" id="s4-w">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="s4-div" d="M540 320 L 540 650" stroke="#fff4d6" stroke-width="5" stroke-linecap="round" fill="none" stroke-dasharray="2 0" />
+            <path id="s4-chk" d="M76 572 L 100 596 L 146 548" stroke="#ffd21f" stroke-width="13" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <g transform="translate(800 610)"><g id="s4-wt">
+              <path d="M-46 40 L -34 -14 L 34 -14 L 46 40 Z" fill="#fff4d6" stroke="#0b0b0b" stroke-width="7" stroke-linejoin="round" />
+              <circle cy="-24" r="14" fill="none" stroke="#0b0b0b" stroke-width="7" />
+              <text y="28" text-anchor="middle" font-family="SpartanBlack" font-size="30" fill="#0b0b0b">KG</text>
+            </g></g>
+          </svg>
+          <div class="col" id="s4-left" style="left:40px; width:480px; top:330px">
+            <div class="caps" id="s4-h1" style="font-size:34px">land trading</div>
+            <div class="big dr cr" id="s4-easy" style="font-size:124px; margin-top:22px"></div>
+            <div class="en" id="s4-s1" style="font-size:50px; margin-top:20px; padding-left:100px"><span class="w a">plot</span> <span class="w a">it,</span> <span class="w a">sell</span> <span class="w a">it</span></div>
+          </div>
+          <div class="col" id="s4-right" style="left:560px; width:480px; top:330px">
+            <div class="caps" id="s4-h2" style="font-size:34px">building homes</div>
+            <div class="big" id="s4-tough" style="font-size:124px; margin-top:22px"></div>
+            <div class="en" id="s4-s2" style="font-size:50px; margin-top:20px; padding-right:90px"><span class="w b">to</span> <span class="w b">sell</span></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5 DIFFERENT DEMANDS (18.66 - 20.8): three different floor plans pop up -->
+      <section id="s5" class="clip" data-start="18.66" data-duration="2.14" data-track-index="0">
+        <div class="glow" id="s5-g" style="left:-80px; top:210px; width:1240px; height:660px"></div>
+        <div class="grid" id="s5-grid" style="left:40px; top:250px; width:1000px; height:580px"></div>
+        <div class="wrap" id="s5-w">
+          <svg class="fx" viewBox="0 0 1080 1920"><g id="s5-plans"></g></svg>
+          <div class="block" style="top:452px">
+            <div class="en" id="s5-l1" style="font-size:58px"><span class="w a">because</span> <span class="w a">everyone</span> <span class="w a">has</span></div>
+          </div>
+          <div class="block" style="top:530px"><div class="big" id="s5-diff" style="font-size:112px"></div></div>
+          <div class="block" style="top:640px"><div class="big cr" id="s5-dem" style="font-size:112px"></div></div>
+        </div>
+      </section>
+
+      <!-- S6 MIDWAY (26.88 - 28.98): a measuring ruler fills to 50 % and a pin drops on MIDWAY -->
+      <section id="s6" class="clip" data-start="26.88" data-duration="2.1" data-track-index="1">
+        <div class="glow" id="s6-g" style="left:-80px; top:210px; width:1240px; height:640px"></div>
+        <div class="grid" id="s6-grid" style="left:40px; top:250px; width:1000px; height:560px"></div>
+        <div class="wrap" id="s6-w">
+          <div class="block" style="top:300px">
+            <div class="en" id="s6-l1" style="font-size:62px"><span class="w a">Right</span> <span class="w a">now,</span> <span class="w a">the</span></div>
+            <div class="caps" id="s6-dev" style="font-size:44px; margin-top:14px">venture's development is</div>
+          </div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <g id="s6-ticks"></g>
+            <path id="s6-track" d="M140 520 L 940 520" stroke="#fff4d6" stroke-width="6" stroke-linecap="round" fill="none" />
+            <rect id="s6-fill" x="140" y="506" width="0" height="28" rx="6" fill="#ffd21f" stroke="#0b0b0b" stroke-width="5" />
+            <g transform="translate(540 470)"><g id="s6-pin">
+              <path d="M0 26 L -22 -8 L 22 -8 Z" fill="#ffd21f" stroke="#0b0b0b" stroke-width="6" stroke-linejoin="round" />
+              <text id="s6-pct" y="-22" text-anchor="middle" font-family="SpartanBlack" font-size="44" fill="#fff4d6" stroke="#0b0b0b" stroke-width="6" paint-order="stroke">0%</text>
+            </g></g>
+          </svg>
+          <div class="block" style="top:580px"><div class="big dr" id="s6-mid" style="font-size:140px"></div></div>
+        </div>
+      </section>
+
+      <!-- S7 INVESTMENT x MULTIPLY (34.88 - 36.9): a growth line is plotted, MULTIPLY multiplies itself -->
+      <section id="s7" class="clip" data-start="34.88" data-duration="2.02" data-track-index="0">
+        <div class="glow" id="s7-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grid" id="s7-grid" style="left:40px; top:240px; width:1000px; height:600px"></div>
+        <div class="wrap" id="s7-a">
+          <div class="block" style="top:290px">
+            <div class="en" id="s7-l1" style="font-size:62px"><span class="w a">and</span> <span class="w a">their</span></div>
+          </div>
+          <div class="block" style="top:370px"><div class="big dr" id="s7-inv" style="font-size:118px"></div></div>
+        </div>
+        <div class="wrap" id="s7-b">
+          <div class="block" style="top:300px"><div class="en" id="s7-l2" style="font-size:62px"><span class="w b">will</span></div></div>
+          <div class="block" style="top:380px; height:140px">
+            <div class="big cr" id="s7-e2" style="position:absolute; font-size:124px; opacity:0">MULTIPLY</div>
+            <div class="big cr" id="s7-e1" style="position:absolute; font-size:124px; opacity:0">MULTIPLY</div>
+            <div class="big" id="s7-mul" style="position:absolute; font-size:124px"></div>
+          </div>
+        </div>
+        <div class="wrap" id="s7-c">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <path id="s7-axes" d="M210 540 L 210 760 L 880 760" stroke="#fff4d6" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <path id="s7-line" d="M210 744 L 330 712 L 440 726 L 560 660 L 680 618 L 860 548" stroke="#ffd21f" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+            <g transform="translate(860 548)"><g id="s7-head"><path d="M-30 -2 L 8 -14 L -14 20 Z" fill="#ffd21f" stroke="#0b0b0b" stroke-width="5" stroke-linejoin="round" /></g></g>
+            <g id="s7-dots"></g>
+          </svg>
+        </div>
+      </section>
+
+      <!-- S8 FROM NOTHING TO SOMETHING (39.36 - 42.24): NOTHING collapses to a dot, the dot draws a house -->
+      <section id="s8" class="clip" data-start="39.36" data-duration="2.88" data-track-index="1">
+        <div class="glow" id="s8-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grid" id="s8-grid" style="left:40px; top:240px; width:1000px; height:600px"></div>
+        <div class="wrap" id="s8-w">
+          <div class="block" id="s8-a" style="top:380px">
+            <div class="en" id="s8-l1" style="font-size:72px"><span class="w a">From</span></div>
+            <div class="big cr" id="s8-noth" style="font-size:134px; margin-top:6px"></div>
+          </div>
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <circle id="s8-dot" cx="540" cy="500" r="16" fill="#ffd21f" stroke="#0b0b0b" stroke-width="5" />
+            <g transform="translate(540 520) scale(0.82)"><g id="s8-house"></g></g>
+            <g id="s8-spark" fill="#ffd21f" stroke="#0b0b0b" stroke-width="3"></g>
+          </svg>
+          <div class="block" id="s8-b" style="top:560px">
+            <div class="en" id="s8-l2" style="font-size:58px"><span class="w b">I'm</span> <span class="w b">making</span></div>
+            <div class="big dr" id="s8-some" style="font-size:118px; margin-top:4px"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S9 CHALLENGE YOURSELF / BIGGER TARGETS (42.26 - 45.2): a target is drawn and grows, an arrow hits it -->
+      <section id="s9" class="clip" data-start="42.26" data-duration="2.94" data-track-index="0">
+        <div class="glow" id="s9-g" style="left:-80px; top:200px; width:1240px; height:700px"></div>
+        <div class="grid" id="s9-grid" style="left:40px; top:240px; width:1000px; height:600px"></div>
+        <div class="wrap" id="s9-a">
+          <div class="block" style="top:320px">
+            <div class="en" id="s9-l1" style="font-size:72px"><span class="w a">Always</span></div>
+            <div class="big dr" id="s9-ch" style="font-size:124px; margin-top:6px"></div>
+            <div class="big cr" id="s9-ys" style="font-size:124px; margin-top:6px"></div>
+          </div>
+        </div>
+        <div class="wrap" id="s9-b">
+          <svg class="fx" viewBox="0 0 1080 1920">
+            <g transform="translate(225 480)"><g id="s9-tgt">
+              <circle id="s9-c3" r="118" fill="rgba(255,244,214,.12)" stroke="#fff4d6" stroke-width="7" />
+              <circle id="s9-c2" r="80" fill="none" stroke="#ffd21f" stroke-width="9" />
+              <circle id="s9-c1" r="42" fill="none" stroke="#fff4d6" stroke-width="7" />
+              <circle id="s9-c0" r="14" fill="#d7262e" stroke="#0b0b0b" stroke-width="5" />
+            </g></g>
+            <g transform="translate(225 480)"><g id="s9-arrow">
+              <path d="M0 0 L 230 -170" stroke="#0b0b0b" stroke-width="16" stroke-linecap="round" />
+              <path d="M0 0 L 230 -170" stroke="#ffd21f" stroke-width="8" stroke-linecap="round" />
+              <path d="M210 -156 L 250 -200 M222 -148 L 268 -182" stroke="#fff4d6" stroke-width="9" stroke-linecap="round" />
+            </g></g>
+            <g id="s9-spark" fill="#ffd21f" stroke="#0b0b0b" stroke-width="3"></g>
+          </svg>
+          <div class="col" style="left:390px; width:660px; top:330px">
+            <div class="en" id="s9-l2" style="font-size:66px"><span class="w b">make</span></div>
+            <div class="big dr" id="s9-big" style="font-size:118px; margin-top:4px"></div>
+            <div class="big cr" id="s9-tg" style="font-size:118px; margin-top:8px"></div>
+            <div class="caps" id="s9-next" style="font-size:36px; margin-top:22px">for the next time</div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const $ = (s) => document.querySelector(s);
+      const $$ = (s) => [...document.querySelectorAll(s)];
+      const rnd = (i, s) => { let h = (i * 374761393 + s * 668265263) >>> 0; h = ((h ^ (h >>> 13)) * 1274126177) >>> 0; return (h % 10000) / 10000; };
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e; };
+      const letters = (sel, text) => { const e = $(sel); e.innerHTML = [...text].map((c) => (c === " " ? "&nbsp;" : `<span class="l">${c}</span>`)).join(""); return [...e.querySelectorAll(".l")]; };
+      const T = (t) => Math.max(0, t);
+      // small caps labels: the letters start spread apart and close up to their set positions (transforms, not letter-spacing)
+      const spread = (sel, t, gap = 16) => {
+        const ls = letters(sel, $(sel).textContent), c = (ls.length - 1) / 2;
+        ls.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: (i - c) * gap }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, t + Math.abs(i - c) * 0.008));
+      };
+      // the drawing board: a dark glow, then a faint grid wipes in like a sheet being ruled
+      const board = (id, tin, tout) => {
+        tl.fromTo(`#${id}-g`, { opacity: 0 }, { opacity: 0.88, duration: 0.25, ease: "power1.out" }, T(tin));
+        tl.to(`#${id}-g`, { opacity: 0, duration: 0.2, ease: "power1.in" }, tout);
+        tl.fromTo(`#${id}-grid`, { opacity: 0, clipPath: "inset(0% 100% 0% 0%)" }, { opacity: 1, clipPath: "inset(0% 0% 0% 0%)", duration: 0.5, ease: "power2.out" }, T(tin + 0.02));
+        tl.to(`#${id}-grid`, { opacity: 0, duration: 0.2 }, tout);
+      };
+      const wordsIn = (sel, t, step = 0.12, y = 30) => $$(sel).forEach((w, i) => tl.fromTo(w, { opacity: 0, y, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease: "back.out(2)" }, t + i * step));
+      // exit: the drawing is wiped off right to left like an eraser pass
+      const erase = (sel, t, d = 0.22) => tl.fromTo(sel, { clipPath: "inset(0% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 100%)", duration: d, ease: "power2.in", immediateRender: false }, t);
+      const draw = (p, t, dur, e = "power2.inOut") => { p = typeof p === "string" ? $(p) : p; const L = p.getTotalLength(); tl.fromTo(p, { attr: { "stroke-dasharray": L, "stroke-dashoffset": L } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t); };
+      // drafted letters: pencil outline appears letter by letter, then each letter is inked in
+      const draft = (sel, text, t, step = 0.04, fill = "#ffd21f", ink = 0.18) => {
+        const ls = letters(sel, text);
+        ls.forEach((l, i) => {
+          tl.fromTo(l, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.14, ease: "power2.out" }, t + i * step);
+          tl.fromTo(l, { "--sw": "3px", "--sk": "rgba(255,244,214,1)", "--fl": "rgba(255,210,31,0)" }, { "--sw": "10px", "--sk": "rgba(11,11,11,1)", "--fl": fill, duration: 0.2, ease: "power1.inOut", immediateRender: false }, t + i * step + ink);
+        });
+        return ls;
+      };
+      // a dimension line: end ticks pop, the line draws from both ends to the centre, a label sits on it
+      const dim = (g, x1, x2, y, t, dur = 0.4, label = "") => {
+        const tk = [x1, x2].map((x) => el("path", { d: `M${x} ${y - 18} L ${x} ${y + 18}`, stroke: "#fff4d6", "stroke-width": 5, "stroke-linecap": "round" }, g));
+        tk.forEach((k, i) => tl.fromTo(k, { opacity: 0, scaleY: 0, transformOrigin: "50% 50%" }, { opacity: 1, scaleY: 1, duration: 0.15, ease: "back.out(3)" }, t + i * 0.04));
+        const mid = (x1 + x2) / 2;
+        [`M${x1} ${y} L ${mid} ${y}`, `M${x2} ${y} L ${mid} ${y}`].forEach((d) => draw(el("path", { d, stroke: "#e3b04b", "stroke-width": 5, "stroke-linecap": "round", fill: "none" }, g), t + 0.05, dur));
+        if (label) {
+          const tx = el("text", { x: mid, y: y + 8, "text-anchor": "middle", "font-family": "Spartan", "font-size": 24, "letter-spacing": 4, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 8, "paint-order": "stroke" }, g);
+          tx.textContent = label;
+          tl.fromTo(tx, { opacity: 0 }, { opacity: 1, duration: 0.2 }, t + dur * 0.8);
+        }
+      };
+      // farmhouse elevation: ground, walls, gable roof, door, windows, a tree. Strokes drawn one after another.
+      const HOUSE = ["M-230 0 L 230 0", "M-150 0 L -150 -130 L 150 -130 L 150 0", "M-190 -118 L 0 -236 L 190 -118", "M-26 0 L -26 -78 L 26 -78 L 26 0",
+        "M-118 -98 L -66 -98 L -66 -56 L -118 -56 Z", "M66 -98 L 118 -98 L 118 -56 L 66 -56 Z", "M196 0 L 196 -62", "M196 -60 m -38 0 a 38 38 0 1 0 76 0 a 38 38 0 1 0 -76 0"];
+      const sketch = (g, t, total, sw = 7) => {
+        const fill = el("path", { d: "M-150 0 L -150 -130 L 0 -224 L 150 -130 L 150 0 Z", fill: "rgba(227,176,75,.28)", opacity: 0 }, g);
+        const ps = HOUSE.map((d, i) => el("path", { d, stroke: i === 2 ? "#ffd21f" : "#fff4d6", "stroke-width": i === 2 ? sw + 3 : sw, "stroke-linecap": "round", "stroke-linejoin": "round", fill: "none" }, g));
+        const step = total / ps.length;
+        ps.forEach((p, i) => draw(p, t + i * step * 0.85, step * 1.2, "power1.inOut"));
+        tl.fromTo(fill, { opacity: 0 }, { opacity: 1, duration: 0.3 }, t + total);
+        return ps;
+      };
+      const burst = (g, cx, cy, t, n = 8, r = 110) => {
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2, s = el("path", { d: "M0 -16 L 4 -4 L 16 0 L 4 4 L 0 16 L -4 4 L -16 0 L -4 -4 Z" }, g);
+          tl.fromTo(s, { x: cx, y: cy, scale: 0, opacity: 0 }, { keyframes: [{ x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r * 0.8, scale: 1, opacity: 1, rotation: 90, duration: 0.3, ease: "power2.out" }, { opacity: 0, scale: 0.4, duration: 0.2 }] }, t);
+        }
+      };
+      const shake = (sel, t, a = 12) => tl.fromTo(sel, { x: 0, y: 0 }, { keyframes: [{ x: a, y: -a * 0.6, duration: 0.04 }, { x: -a * 0.8, y: a * 0.5, duration: 0.04 }, { x: a * 0.5, y: -a * 0.3, duration: 0.04 }, { x: 0, y: 0, duration: 0.05 }], immediateRender: false }, t);
+
+      // ==================== S1 HOOK (0 - 2.85) ====================
+      board("s1", 0, 2.68);
+      draft("#s1-name", "TRANQUIL", 0.0, 0.045); // tranquil 0.03-0.39
+      dim($("#s1-dim"), 130, 950, 497, 0.12, 0.45);
+      wordsIn("#s1-by .a", 0.36, 0.25); // by 0.39 felix 0.64
+      tl.fromTo("#s1-by .a:last-child", { scale: 1.6 }, { scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: false }, 0.61);
+      spread("#s1-story", 1.04); // ke peeche ki kahani 1.04-2.2
+      erase("#s1-w", 2.68);
+
+      // ==================== S2 ONLY 4 PLOTS (2.88 - 5.58) ====================
+      board("s2", 2.88, 5.38);
+      wordsIn("#s2-only .a", 3.14); // sirf 3.19
+      draft("#s2-four", "4 PLOTS", 3.46, 0.04); // 4 plots 3.50-4.10
+      // the four plots: outlines are ruled, then each one is inked gold (they're what's left)
+      for (let k = 0; k < 4; k++) {
+        const x = 252 + k * 150, y = 452;
+        const r = el("path", { d: `M${x} ${y} L ${x + 126} ${y} L ${x + 126} ${y + 112} L ${x} ${y + 112} Z`, stroke: "#fff4d6", "stroke-width": 6, "stroke-linejoin": "round", fill: "none" }, $("#s2-tiles"));
+        draw(r, 3.55 + k * 0.1, 0.35, "power1.inOut");
+        const f = el("rect", { x: x + 9, y: y + 9, width: 108, height: 94, rx: 4, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 5 }, $("#s2-tiles"));
+        tl.fromTo(f, { opacity: 0, scale: 0.4, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.6)" }, 3.95 + k * 0.08);
+        const n = el("text", { x: x + 63, y: y + 76, "text-anchor": "middle", "font-family": "SpartanBlack", "font-size": 56, fill: "#0b0b0b" }, $("#s2-tiles"));
+        n.textContent = k + 1;
+        tl.fromTo(n, { opacity: 0 }, { opacity: 1, duration: 0.15 }, 4.05 + k * 0.08);
+      }
+      dim($("#s2-dim"), 252, 828, 598, 4.3, 0.35);
+      // price is measured out: 33.3 lakh (4.40-5.27)
+      tl.fromTo("#s2-price", { opacity: 0, y: 30, scale: 0.8 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "back.out(2)" }, 4.36);
+      const pv = { v: 0 };
+      tl.to(pv, { v: 33.3, duration: 0.6, ease: "power2.out", onUpdate: () => ($("#s2-num").textContent = pv.v.toFixed(1)) }, 4.4);
+      tl.fromTo("#s2-price", { scale: 1 }, { keyframes: [{ scale: 1.1, duration: 0.08 }, { scale: 1, duration: 0.2, ease: "back.out(3)" }], immediateRender: false }, 5.0);
+      erase("#s2-w", 5.38);
+
+      // ==================== S3 FARMHOUSE / INJUSTICE (9.78 - 13.78) ====================
+      board("s3", 9.78, 13.6);
+      wordsIn("#s3-l1 .a", 9.8, 0.09); // agar yahan 9.82-10.44
+      sketch($("#s3-house"), 10.0, 0.9);
+      draft("#s3-fh", "FARMHOUSE", 10.72, 0.035); // farmhouse 10.78-11.20
+      // nahi banaya 11.28: the sketch is struck through in red
+      const x1 = el("path", { d: "M-210 -250 L 210 10", stroke: "#d7262e", "stroke-width": 14, "stroke-linecap": "round", fill: "none" }, $("#s3-house"));
+      draw(x1, 11.3, 0.18, "power2.out");
+      erase("#s3-a", 11.66);
+      wordsIn("#s3-l2 .b", 11.76, 0.14); // to ye 11.78
+      spread("#s3-land", 12.1); // land ke saath 12.12-12.86
+      const inj = letters("#s3-inj", "INJUSTICE");
+      tl.fromTo("#s3-inj", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 12.9); // nainsaafi 12.96
+      shake("#s3-b", 13.08, 12);
+      draw("#s3-ul", 13.1, 0.3, "power2.out");
+      erase("#s3-b", 13.6);
+
+      // ==================== S4 EASY vs TOUGH (13.82 - 18.64) ====================
+      board("s4", 13.82, 18.46);
+      draw("#s4-div", 13.84, 0.5);
+      spread("#s4-h1", 13.86); // land trading 13.88-14.36
+      draft("#s4-easy", "EASY", 14.68, 0.05, "#fff4d6"); // easy 14.74
+      draw("#s4-chk", 15.05, 0.25, "power2.out");
+      wordsIn("#s4-s1 .a", 15.28, 0.2); // plotting karke sale 15.30-16.14
+      tl.to("#s4-left", { opacity: 0.45, duration: 0.3 }, 16.85);
+      spread("#s4-h2", 17.1); // ghar bana ke 17.12-17.56
+      wordsIn("#s4-s2 .b", 17.74, 0.12); // bechna 17.76
+      const tough = letters("#s4-tough", "TOUGH");
+      // tough 18.16: the word drops like a weight and the table shudders
+      tough.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -160 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.in" }, 18.0 + i * 0.025));
+      tl.fromTo("#s4-wt", { opacity: 0, y: -300 }, { opacity: 1, y: 0, duration: 0.2, ease: "power4.in" }, 18.06);
+      shake("#s4-w", 18.2, 10);
+      erase("#s4-w", 18.46);
+
+      // ==================== S5 DIFFERENT DEMANDS (18.66 - 20.8) ====================
+      board("s5", 18.66, 20.62);
+      wordsIn("#s5-l1 .a", 18.68, 0.3); // kyunki 18.68 sabke 19.38
+      // three floor plans, all different (alag 19.68, alag 19.86, demands 20.10)
+      const PLANS = [
+        ["M0 0 H150 V110 H0 Z", "M70 0 V110", "M70 55 H150"],
+        ["M0 0 H150 V110 H0 Z", "M0 45 H150", "M50 45 V110", "M100 45 V110"],
+        ["M0 0 H150 V110 H0 Z", "M90 0 V70", "M0 70 H150", "M40 70 V110"],
+      ];
+      PLANS.forEach((ds, k) => {
+        const g0 = el("g", { transform: `translate(${165 + k * 300} 300)` }, $("#s5-plans"));
+        const g = el("g", {}, g0);
+        ds.forEach((d, j) => el("path", { d, stroke: j ? "#fff4d6" : "#ffd21f", "stroke-width": j ? 5 : 8, "stroke-linejoin": "round", "stroke-linecap": "round", fill: j ? "none" : "rgba(11,11,11,.35)" }, g));
+        tl.fromTo(g, { opacity: 0, scale: 0.3, rotation: -12 + k * 12, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, rotation: 0, duration: 0.3, ease: "back.out(2.4)" }, 19.62 + k * 0.16);
+        g.querySelectorAll("path").forEach((p, j) => j && draw(p, 19.72 + k * 0.16 + j * 0.05, 0.22));
+      });
+      draft("#s5-diff", "DIFFERENT", 19.66, 0.03);
+      tl.fromTo("#s5-dem", { opacity: 0, scale: 1.8 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 20.04);
+      letters("#s5-dem", "DEMANDS");
+      erase("#s5-w", 20.62);
+
+      // ==================== S6 MIDWAY (26.88 - 28.98) ====================
+      board("s6", 26.88, 28.82);
+      wordsIn("#s6-l1 .a", 26.9, 0.12); // abhi 26.89
+      spread("#s6-dev", 27.12); // venture ka development 27.13-28.11
+      draw("#s6-track", 27.2, 0.4);
+      for (let k = 0; k <= 10; k++) {
+        const x = 140 + k * 80, h = k % 5 ? 14 : 30;
+        const tk = el("path", { d: `M${x} ${520 - h} L ${x} ${520 + h}`, stroke: "#fff4d6", "stroke-width": k % 5 ? 4 : 6, "stroke-linecap": "round" }, $("#s6-ticks"));
+        tl.fromTo(tk, { opacity: 0, scaleY: 0, transformOrigin: "50% 50%" }, { opacity: 1, scaleY: 1, duration: 0.15, ease: "back.out(3)" }, 27.25 + k * 0.03);
+      }
+      // the bar fills to the halfway mark and the pin follows it (midway 28.27)
+      const pc = { v: 0 };
+      tl.fromTo("#s6-fill", { attr: { width: 0 } }, { attr: { width: 400 }, duration: 0.7, ease: "power2.inOut" }, 27.6);
+      tl.fromTo("#s6-pin", { opacity: 0, x: -400 }, { opacity: 1, x: 0, duration: 0.7, ease: "power2.inOut" }, 27.6);
+      tl.to(pc, { v: 50, duration: 0.7, ease: "power2.inOut", onUpdate: () => ($("#s6-pct").textContent = Math.round(pc.v) + "%") }, 27.6);
+      tl.to("#s6-pin", { keyframes: [{ y: -14, duration: 0.1 }, { y: 0, duration: 0.2, ease: "bounce.out" }] }, 28.3);
+      draft("#s6-mid", "MIDWAY", 28.22, 0.04);
+      erase("#s6-w", 28.82);
+
+      // ==================== S7 INVESTMENT x MULTIPLY (34.88 - 36.9) ====================
+      board("s7", 34.88, 36.72);
+      wordsIn("#s7-l1 .a", 34.88, 0.12); // unke 34.90
+      draft("#s7-inv", "INVESTMENT", 35.02, 0.035); // investment 35.06-35.94
+      draw("#s7-axes", 35.1, 0.35);
+      draw("#s7-line", 35.35, 0.7, "power1.inOut");
+      tl.fromTo("#s7-head", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 36.0);
+      [[330, 712], [560, 660], [680, 618]].forEach(([x, y], k) => {
+        const c = el("circle", { cx: x, cy: y, r: 13, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 5 }, $("#s7-dots"));
+        tl.fromTo(c, { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 35.5 + k * 0.15);
+      });
+      erase("#s7-a", 36.0, 0.16);
+      wordsIn("#s7-l2 .b", 36.04); // bhi 35.98
+      // multiply 36.12: the word lands, then two copies of it multiply out above it
+      const mul = letters("#s7-mul", "MULTIPLY");
+      tl.fromTo("#s7-mul", { opacity: 0, scale: 2.2 }, { opacity: 1, scale: 1, duration: 0.18, ease: "power4.in" }, 36.1);
+      tl.fromTo("#s7-e1", { opacity: 0, x: 0, y: 0 }, { opacity: 0.5, x: 0, y: 26, duration: 0.25, ease }, 36.3);
+      tl.fromTo("#s7-e2", { opacity: 0, x: 0, y: 0 }, { opacity: 0.25, x: 0, y: 52, duration: 0.25, ease }, 36.42);
+      erase(["#s7-b", "#s7-c"], 36.72, 0.16);
+
+      // ==================== S8 FROM NOTHING TO SOMETHING (39.36 - 42.24) ====================
+      board("s8", 39.36, 42.08);
+      tl.set("#s8-dot", { opacity: 0 }, 0);
+      wordsIn("#s8-l1 .a", 39.36); // from 39.37
+      const noth = letters("#s8-noth", "NOTHING");
+      noth.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 20, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.3, ease }, 39.82 + i * 0.04)); // nothing 39.85-40.31
+      // I am 40.39: NOTHING collapses into a single dot
+      tl.to("#s8-a", { scale: 0, opacity: 0, y: 40, transformOrigin: "50% 60%", duration: 0.25, ease: "power3.in" }, 40.3);
+      tl.fromTo("#s8-dot", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.15, ease: "back.out(3)", immediateRender: false }, 40.5);
+      tl.to("#s8-dot", { keyframes: [{ scale: 1.5, duration: 0.1 }, { scale: 0, opacity: 0, duration: 0.15 }] }, 40.66);
+      // making 40.65: the dot draws a house
+      sketch($("#s8-house"), 40.7, 0.6, 8);
+      wordsIn("#s8-l2 .b", 40.4, 0.25);
+      draft("#s8-some", "SOMETHING", 41.1, 0.035); // something 41.15-41.95
+      burst($("#s8-spark"), 540, 420, 41.45, 10, 260);
+      erase("#s8-w", 42.08);
+
+      // ==================== S9 CHALLENGE YOURSELF / BIGGER TARGETS (42.26 - 45.2) ====================
+      board("s9", 42.26, 45.3);
+      wordsIn("#s9-l1 .a", 42.28); // always 42.33
+      draft("#s9-ch", "CHALLENGE", 42.6, 0.03); // challenge 42.65
+      const ys = letters("#s9-ys", "YOURSELF");
+      ys.forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 40, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2.4)" }, 42.98 + i * 0.03)); // yourself 43.01
+      erase("#s9-a", 43.36, 0.18);
+      // and make 43.39-43.81: a target is ruled ring by ring
+      ["#s9-c3", "#s9-c2", "#s9-c1"].forEach((c, k) => draw(c, 43.4 + k * 0.08, 0.35));
+      tl.fromTo("#s9-c0", { opacity: 0, scale: 0, transformOrigin: "50% 50%" }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, 43.62);
+      tl.set("#s9-c3", { attr: { fill: "rgba(255,244,214,.12)" } }, 43.4);
+      wordsIn("#s9-l2 .b", 43.5);
+      draft("#s9-big", "BIGGER", 43.84, 0.04); // bigger 43.89
+      // the target grows bigger
+      tl.fromTo("#s9-tgt", { scale: 1, transformOrigin: "50% 50%" }, { scale: 1.22, duration: 0.35, ease: "back.out(2)", immediateRender: false }, 43.9);
+      const tg = letters("#s9-tg", "TARGETS");
+      tg.forEach((l, i) => tl.fromTo(l, { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.2, ease }, 44.18 + i * 0.025)); // targets 44.27
+      // the arrow flies in and thunks into the bullseye
+      tl.fromTo("#s9-arrow", { opacity: 0, x: 700, y: -520 }, { opacity: 1, x: 0, y: 0, duration: 0.24, ease: "power3.in" }, 44.1);
+      shake("#s9-tgt", 44.34, 9);
+      tl.to("#s9-arrow", { keyframes: [{ rotation: -4, duration: 0.05 }, { rotation: 3, duration: 0.05 }, { rotation: -1.5, duration: 0.05 }, { rotation: 0, duration: 0.06 }], transformOrigin: "0% 100%" }, 44.34);
+      burst($("#s9-spark"), 225, 480, 44.34, 10, 150);
+      spread("#s9-next", 44.64); // for the next time 44.68
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

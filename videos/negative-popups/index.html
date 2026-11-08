@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "LucidaFaxDI"; src: url("assets/fonts/LucidaFax-DemiboldItalic.ttf"); }
+      @font-face { font-family: "Spartan"; src: url("assets/fonts/LeagueSpartan-ExtraBold.ttf"); }
+      @font-face { font-family: "SpartanBlack"; src: url("assets/fonts/LeagueSpartan-Black.ttf"); }
+      @font-face { font-family: "Nastaliq"; src: url("assets/fonts/NotoNastaliqUrdu.ttf"); font-weight: 400 700; }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --gold: #e3b04b; --cream: #fff4d6; --red: #ff3b47; --ink: #0b0b0b; --inkb: #10111c; }
+      .clip { position: absolute; inset: 0; }
+      /* House style (yellow, black outline). This reel's motion language = INK -> GOLD:
+         words bleed in out of ink (turbulence displacement), ink blots spread and stain,
+         and the payoff turns into gold light (climbing path, poetry written in gold). */
+      .en { font-family: "LucidaFaxDI", serif; color: var(--yellow); -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; text-shadow: 0 6px 24px rgba(0,0,0,.55); text-align: center; line-height: 1.12; }
+      .caps { font-family: "Spartan", sans-serif; color: var(--cream); letter-spacing: .18em; text-transform: uppercase; -webkit-text-stroke: 5px var(--ink); paint-order: stroke fill; text-shadow: 0 4px 18px rgba(0,0,0,.6); text-align: center; }
+      .big { font-family: "SpartanBlack", sans-serif; color: var(--yellow); -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 0 10px 30px rgba(0,0,0,.6); line-height: 1; text-align: center; }
+      .red { color: var(--red); }
+      .crm { color: var(--cream); }
+      .line { position: absolute; left: 0; right: 0; text-align: center; }
+      .w { display: inline-block; }
+      svg { overflow: visible; }
+      .fx { position: absolute; width: 0; height: 0; }
+
+      /* P0 hook */
+      #p0-k { top: 868px; font-size: 40px; }
+      #p0-n { top: 912px; font-size: 132px; }
+      #p0-e { top: 1036px; font-size: 132px; }
+      #p0-row { position: absolute; left: 0; right: 0; top: 1168px; display: flex; justify-content: center; align-items: center; gap: 22px; }
+      #p0-row .en { font-size: 66px; }
+      #p0-bat { width: 170px; height: 84px; }
+
+      /* P1 hate */
+      #p1-k { top: 940px; font-size: 46px; }
+      #p1-h { top: 990px; font-size: 190px; }
+      #p1-n { top: 1170px; font-size: 92px; }
+      #p1-i { top: 1270px; font-size: 60px; }
+
+      /* P2 angry */
+      #p2-k { top: 900px; font-size: 48px; }
+      #p2-a { top: 960px; font-size: 210px; }
+      #p2-crk { position: absolute; left: 40px; top: 940px; width: 1000px; height: 260px; }
+      #p2-f { top: 1175px; font-size: 76px; }
+
+      /* P3 sacrifice -> achieve (upper area: windows / sky) */
+      #p3-k { top: 330px; font-size: 44px; }
+      #p3-s { top: 392px; font-size: 128px; }
+      #p3-bar { position: absolute; left: 190px; top: 540px; width: 700px; height: 40px; }
+      #p3-k2 { top: 330px; font-size: 44px; }
+      #p3-a { top: 390px; font-size: 150px; }
+      #p3-st { position: absolute; left: 90px; top: 548px; width: 900px; height: 230px; }
+      #p3-l { top: 790px; font-size: 58px; }
+
+      /* P4 negativity spreads */
+      #p4-n { top: 880px; font-size: 124px; }
+      #p4-d { top: 1010px; font-size: 70px; }
+      #p4-d2 { top: 1010px; font-size: 62px; }
+      #p4-ring { position: absolute; left: 40px; top: 1085px; width: 1000px; height: 190px; }
+
+      /* P5 poetry */
+      #p5-veil { position: absolute; left: 0; right: 0; top: 700px; height: 820px; background: radial-gradient(ellipse 70% 50% at 50% 50%, rgba(8,8,14,.5) 0%, rgba(8,8,14,.32) 55%, rgba(8,8,14,0) 100%); }
+      #p5-orn1, #p5-orn2 { position: absolute; left: 140px; width: 800px; height: 40px; }
+      #p5-orn1 { top: 828px; }
+      #p5-orn2 { top: 1322px; }
+      .ur { position: absolute; left: 0; right: 0; text-align: center; direction: rtl; font-family: "Nastaliq", serif; font-weight: 700; color: var(--yellow); -webkit-text-stroke: 6px var(--ink); paint-order: stroke fill; text-shadow: 0 0 22px rgba(227,176,75,.55), 0 8px 26px rgba(0,0,0,.7); white-space: nowrap; line-height: 1; }
+      #p5-u1 { top: 856px; font-size: 64px; }
+      #p5-u2 { top: 1112px; font-size: 76px; }
+      .tr { position: absolute; left: 0; right: 0; font-size: 42px; color: var(--cream); }
+      #p5-e1 { top: 1004px; }
+      #p5-e2 { top: 1262px; }
+      #p5-dust { position: absolute; inset: 0; }
+      .dust { position: absolute; width: 8px; height: 8px; border-radius: 50%; background: radial-gradient(circle, #fff6c8 0%, #ffd21f 45%, rgba(255,210,31,0) 70%); }
+    </style>
+  </head>
+  <body>
+    <!-- ink filters: each pop-up animates its own displacement so they stay independent -->
+    <svg class="fx">
+      <defs>
+        <filter id="ink0" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.05" numOctaves="2" seed="4" result="n"/><feDisplacementMap id="ink0d" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="ink1" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.05" numOctaves="2" seed="9" result="n"/><feDisplacementMap id="ink1d" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="heat" x="-20%" y="-40%" width="140%" height="180%"><feTurbulence id="heatT" type="turbulence" baseFrequency="0.01 0.09" numOctaves="1" seed="2" result="n"/><feDisplacementMap id="heatD" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="ink4" x="-30%" y="-60%" width="160%" height="220%"><feTurbulence type="fractalNoise" baseFrequency="0.018 0.05" numOctaves="2" seed="13" result="n"/><feDisplacementMap id="ink4d" in="SourceGraphic" in2="n" scale="0" xChannelSelector="R" yChannelSelector="G"/></filter>
+        <filter id="blot" x="-50%" y="-50%" width="200%" height="200%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="34" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="1.2"/></filter>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="22.5" data-width="1080" data-height="1920">
+
+      <!-- P0 hook (0 - 3.12): "Sometimes NEGATIVE ENERGY people EXHAUST you" + draining battery -->
+      <section id="p0" class="clip" data-start="0" data-duration="3.12" data-track-index="0">
+        <div id="p0-wrap">
+          <div id="p0-k" class="line caps">Sometimes</div>
+          <div id="p0-n" class="line big crm" style="filter:url(#ink0)">NEGATIVE</div>
+          <div id="p0-e" class="line big crm" style="filter:url(#ink0)">ENERGY</div>
+          <div id="p0-row">
+            <div class="en"><span class="w s">people</span> <span class="w s red">exhaust</span> <span class="w s">you</span></div>
+            <svg id="p0-bat" viewBox="0 0 170 84"><g id="p0-bg"></g></svg>
+          </div>
+        </div>
+      </section>
+
+      <!-- P1 (5.36 - 7.15): "so much HATE & NEGATIVITY inside" (angry man -> ink plume B-roll) -->
+      <section id="p1" class="clip" data-start="5.36" data-duration="1.79" data-track-index="1">
+        <div id="p1-wrap">
+          <div id="p1-k" class="line caps"><span class="w s">so</span> <span class="w s">much</span></div>
+          <div id="p1-h" class="line big red">HATE</div>
+          <div id="p1-n" class="line big" style="filter:url(#ink1)">&amp; NEGATIVITY</div>
+          <div id="p1-i" class="line en crm">inside</div>
+        </div>
+      </section>
+
+      <!-- P2 (7.28 - 9.42): "What are they ANGRY for?" heat shimmer + cracks -->
+      <section id="p2" class="clip" data-start="7.28" data-duration="2.14" data-track-index="0">
+        <div id="p2-wrap">
+          <div id="p2-k" class="line caps"><span class="w s">What</span> <span class="w s">are</span> <span class="w s">they</span></div>
+          <svg id="p2-crk" viewBox="0 0 1000 260"><g id="p2-cg"></g></svg>
+          <div id="p2-a" class="line big red" style="filter:url(#heat)">ANGRY</div>
+          <div id="p2-f" class="line en">for?</div>
+        </div>
+      </section>
+
+      <!-- P3 (9.56 - 13.64): "if you're ready to SACRIFICE" -> gold path climbs to "ACHIEVE" -->
+      <section id="p3" class="clip" data-start="9.56" data-duration="4.08" data-track-index="1">
+        <div id="p3a">
+          <div id="p3-k" class="line caps"><span class="w s">If</span> <span class="w s">you're</span> <span class="w s">ready</span> <span class="w s">to</span></div>
+          <div id="p3-s" class="line en"><span class="w l">s</span><span class="w l">a</span><span class="w l">c</span><span class="w l">r</span><span class="w l">i</span><span class="w l">f</span><span class="w l">i</span><span class="w l">c</span><span class="w l">e</span></div>
+          <svg id="p3-bar" viewBox="0 0 700 40"><g id="p3-bg"></g></svg>
+        </div>
+        <div id="p3b">
+          <div id="p3-k2" class="line caps"><span class="w s">then</span> <span class="w s">only</span> <span class="w s">you'll</span></div>
+          <div id="p3-a" class="line big"><span class="w a">A</span><span class="w a">C</span><span class="w a">H</span><span class="w a">I</span><span class="w a">E</span><span class="w a">V</span><span class="w a">E</span></div>
+          <svg id="p3-st" viewBox="0 0 900 230"><g id="p3-sg"></g></svg>
+          <div id="p3-l" class="line en crm"><span class="w s">something</span> <span class="w s">in</span> <span class="w s">life</span></div>
+        </div>
+      </section>
+
+      <!-- P4 (13.65 - 17.80): NEGATIVITY destroys you -> ink spreads to everyone around -->
+      <section id="p4" class="clip" data-start="13.65" data-duration="4.15" data-track-index="0">
+        <div id="p4-wrap">
+          <div id="p4-n" class="line big crm" style="filter:url(#ink4)">NEGATIVITY</div>
+          <div id="p4-d" class="line en"><span class="w s">destroys</span> <span class="w s red">you</span></div>
+          <div id="p4-d2" class="line en"><span class="w s">&amp;</span> <span class="w s">everyone</span> <span class="w s">around</span> <span class="w s">you</span></div>
+          <svg id="p4-ring" viewBox="0 0 1000 190"><g id="p4-rg"></g></svg>
+        </div>
+      </section>
+
+      <!-- P5 (17.84 - 22.5): Urdu couplet written in gold + English translation -->
+      <section id="p5" class="clip" data-start="17.7" data-duration="4.8" data-track-index="1">
+        <div id="p5-veil"></div>
+        <div id="p5-dust"></div>
+        <svg id="p5-orn1" viewBox="0 0 800 40"><g id="p5-o1"></g></svg>
+        <div id="p5-u1" class="ur">مریض کو اپنا مرض پہچاننا ضروری ہے</div>
+        <div id="p5-e1" class="tr en"><span class="w s">The</span> <span class="w s">patient</span> <span class="w s">must</span> <span class="w s">first</span> <span class="w s">recognise</span> <span class="w s">the</span> <span class="w s">illness,</span></div>
+        <div id="p5-u2" class="ur">تب جا کے علاج شروع ہوگا</div>
+        <div id="p5-e2" class="tr en"><span class="w s">only</span> <span class="w s">then</span> <span class="w s">does</span> <span class="w s">the</span> <span class="w s">healing</span> <span class="w s">begin.</span></div>
+        <svg id="p5-orn2" viewBox="0 0 800 40"><g id="p5-o2"></g></svg>
+      </section>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const ease = "power3.out";
+      const NS = "http://www.w3.org/2000/svg";
+      const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+      const line = (g, d, color, w, extra = {}) => {
+        const a = el("path", { d, fill: "none", stroke: "#0b0b0b", "stroke-width": w + 9, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, ...extra }, g);
+        const b = el("path", { d, fill: "none", stroke: color, "stroke-width": w, "stroke-linecap": "round", "stroke-linejoin": "round", pathLength: 1, "stroke-dasharray": 1, "stroke-dashoffset": 1, ...extra }, g);
+        return [a, b];
+      };
+      const draw = (paths, t, dur, e = "power2.inOut") => tl.fromTo(paths, { attr: { "stroke-dashoffset": 1 } }, { attr: { "stroke-dashoffset": 0 }, duration: dur, ease: e }, t);
+      const words = (sel, t, step, from = { opacity: 0, y: 30 }) => gsap.utils.toArray(sel).forEach((w, i) => tl.fromTo(w, from, { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.3, ease }, t + i * step));
+      const wordsAt = (sel, times, from = { opacity: 0, y: 30 }) => gsap.utils.toArray(sel).forEach((w, i) => tl.fromTo(w, from, { opacity: 1, y: 0, x: 0, scale: 1, filter: "blur(0px)", duration: 0.28, ease }, times[i]));
+      // ink bleed: the word arrives as a dark, torn smear and settles into clean type
+      const bleed = (target, dispId, t, from = "#10111c", to = null, dur = 0.55) => {
+        tl.fromTo(target, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t);
+        tl.fromTo(`#${dispId}`, { attr: { scale: 140 } }, { attr: { scale: 0 }, duration: dur, ease: "power3.out" }, t);
+        if (to) tl.fromTo(target, { color: from }, { color: to, duration: dur * 0.8, ease: "power2.out" }, t + 0.05);
+      };
+      // deterministic pseudo-random for particles
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+
+      // ---------- P0 HOOK (0 - 3.12): Sometimes 0.03, negative 0.51, energy 0.93, people 1.39, exhaust 1.81, you 2.29 ----------
+      tl.fromTo("#p0-k", { opacity: 0, scaleX: 1.5 }, { opacity: 1, scaleX: 1, duration: 0.4, ease }, 0.03);
+      bleed("#p0-n", "ink0d", 0.48, "#10111c", "#ffd21f", 0.7);
+      tl.fromTo("#p0-e", { opacity: 0, y: 20, color: "#10111c" }, { opacity: 1, y: 0, color: "#ffd21f", duration: 0.45 }, 0.9);
+      wordsAt("#p0-row .s", [1.37, 1.79, 2.27], { opacity: 0, y: 30, filter: "blur(6px)" });
+      // battery: drains from full yellow to a flashing red sliver
+      const bg = document.querySelector("#p0-bg");
+      el("rect", { x: 4, y: 6, width: 148, height: 72, rx: 14, fill: "rgba(11,11,11,.6)", stroke: "#0b0b0b", "stroke-width": 12 }, bg);
+      el("rect", { x: 4, y: 6, width: 148, height: 72, rx: 14, fill: "none", stroke: "#fff4d6", "stroke-width": 6 }, bg);
+      el("rect", { x: 154, y: 28, width: 12, height: 28, rx: 4, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 4 }, bg);
+      const lvl = el("rect", { x: 16, y: 18, width: 124, height: 48, rx: 6, fill: "#ffd21f" }, bg);
+      tl.fromTo("#p0-bat", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 1.62);
+      tl.to(lvl, { attr: { width: 8 }, duration: 0.95, ease: "power1.in" }, 1.85);
+      tl.to(lvl, { attr: { fill: "#ff3b47" }, duration: 0.4 }, 2.2);
+      tl.to(lvl, { keyframes: [{ opacity: 0.1, duration: 0.06 }, { opacity: 1, duration: 0.06 }, { opacity: 0.1, duration: 0.06 }, { opacity: 1, duration: 0.06 }], ease: "none" }, 2.8);
+      tl.to("#p0-row .red", { keyframes: [{ y: 6, duration: 0.15 }, { y: 0, duration: 0.2 }] }, 2.0);
+      // exit: everything sinks back into ink
+      tl.to(["#p0-n", "#p0-e"], { color: "#10111c", duration: 0.12 }, 2.95);
+      tl.to("#ink0d", { attr: { scale: 160 }, duration: 0.17, ease: "power2.in" }, 2.95);
+      tl.to("#p0-wrap", { opacity: 0, y: 24, filter: "blur(8px)", duration: 0.17, ease: "power2.in" }, 2.95);
+
+      // ---------- P1 (5.36 - 7.15): so 5.36, much 5.60, hate 5.92, negativity 6.38, inside 6.78 ----------
+      wordsAt("#p1-k .s", [5.36, 5.58], { opacity: 0, y: -24 });
+      tl.fromTo("#p1-h", { opacity: 0, scale: 2.6, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.22, ease: "power4.out" }, 5.9);
+      tl.to("#p1-h", { keyframes: [{ x: -14, duration: 0.04 }, { x: 12, duration: 0.04 }, { x: -8, duration: 0.04 }, { x: 5, duration: 0.04 }, { x: 0, duration: 0.05 }] }, 6.12);
+      bleed("#p1-n", "ink1d", 6.35, "#10111c", "#ffd21f", 0.5);
+      tl.fromTo("#p1-i", { opacity: 0, y: 24, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.25, ease }, 6.76);
+      tl.to("#p1-wrap", { opacity: 0, scale: 0.94, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 7.0);
+
+      // ---------- P2 (7.28 - 9.42): what 7.28, are 7.54, they 7.88, angry 8.26, for 9.19 ----------
+      wordsAt("#p2-k .s", [7.28, 7.53, 7.86], { opacity: 0, y: -24 });
+      tl.fromTo("#p2-a", { opacity: 0, scale: 2.4 }, { opacity: 1, scale: 1, duration: 0.2, ease: "power4.in" }, 8.08);
+      tl.to("#p2-wrap", { keyframes: [{ x: -16, y: 8, duration: 0.04 }, { x: 14, y: -6, duration: 0.04 }, { x: -9, y: 4, duration: 0.04 }, { x: 6, duration: 0.04 }, { x: 0, y: 0, duration: 0.06 }] }, 8.28);
+      // heat shimmer keeps the word boiling
+      tl.fromTo("#heatD", { attr: { scale: 0 } }, { attr: { scale: 9 }, duration: 0.3 }, 8.3);
+      tl.fromTo("#heatT", { attr: { baseFrequency: "0.01 0.09" } }, { attr: { baseFrequency: "0.012 0.16" }, duration: 1.0, ease: "none", yoyo: true, repeat: 1 }, 8.3);
+      tl.to("#p2-a", { keyframes: [{ scale: 1.05, duration: 0.1 }, { scale: 1, duration: 0.12 }], repeat: 3 }, 8.5);
+      // cracks shoot out from the impact
+      const cg = document.querySelector("#p2-cg");
+      const cracks = [
+        "M150 120 L100 96 L70 112 L20 70",
+        "M160 170 L110 196 L84 186 L40 236",
+        "M850 110 L900 86 L928 104 L984 60",
+        "M845 170 L896 200 L924 188 L976 242",
+        "M500 30 L486 6",
+      ];
+      cracks.forEach((d, i) => draw(line(cg, d, "#fff4d6", 5), 8.3 + i * 0.03, 0.18, "power3.out"));
+      tl.fromTo("#p2-f", { opacity: 0, y: 30, rotation: -8 }, { opacity: 1, y: 0, rotation: 0, duration: 0.25, ease: "back.out(2)" }, 9.12);
+      tl.to("#p2-wrap", { opacity: 0, y: 30, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 9.26);
+
+      // ---------- P3a (9.56 - 11.82): if 9.56, at all 9.71, you 10.19, ready 10.49, to 10.99, sacrifice 11.27 ----------
+      wordsAt("#p3-k .s", [9.56, 10.17, 10.47, 10.97], { opacity: 0, y: -24 });
+      // sacrifice: heavy letters drop in one by one like weights
+      gsap.utils.toArray("#p3-s .l").forEach((l, i) => tl.fromTo(l, { opacity: 0, y: -140 }, { opacity: 1, y: 0, duration: 0.26, ease: "bounce.out" }, 11.2 + i * 0.035));
+      const bgp = document.querySelector("#p3-bg");
+      draw(line(bgp, "M20 20 H680", "#e3b04b", 7), 11.45, 0.3, "power2.out");
+      tl.to("#p3a", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.14, ease: "power2.in" }, 11.7);
+
+      // ---------- P3b (11.83 - 13.64): then only you 11.83, achieve 12.53, something in life 12.87 ----------
+      wordsAt("#p3-k2 .s", [11.83, 11.99, 12.11], { opacity: 0, y: -24 });
+      const sg = document.querySelector("#p3-sg");
+      // a gold path climbs three steps to a planted flag
+      const steps = "M20 210 H200 V160 H380 V110 H560 V60 H700";
+      draw(line(sg, steps, "#ffd21f", 8), 11.9, 0.6, "power1.inOut");
+      const walker = el("circle", { cx: 0, cy: 0, r: 14, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 6 }, sg);
+      const pts = [[20, 210], [200, 210], [200, 160], [380, 160], [380, 110], [560, 110], [560, 60], [700, 60]];
+      tl.set(walker, { attr: { cx: 20, cy: 196 }, opacity: 0 }, 0);
+      tl.set(walker, { opacity: 1 }, 11.9);
+      const seg = 0.6 / (pts.length - 1);
+      pts.slice(1).forEach(([x, y], i) => tl.to(walker, { attr: { cx: x, cy: y - 14 }, duration: seg, ease: "none" }, 11.9 + i * seg));
+      const flag = el("g", {}, sg);
+      draw(line(flag, "M760 64 V-6", "#fff4d6", 6), 12.45, 0.12, "power2.out");
+      el("path", { d: "M764 -6 L834 12 L764 30 Z", fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 6, "stroke-linejoin": "round" }, flag);
+      tl.fromTo(flag.lastChild, { scaleX: 0, svgOrigin: "764 12" }, { scaleX: 1, duration: 0.25, ease: "back.out(3)" }, 12.55);
+      tl.to(flag.lastChild, { keyframes: [{ skewY: 8, duration: 0.25 }, { skewY: -6, duration: 0.25 }, { skewY: 0, duration: 0.25 }], svgOrigin: "764 12" }, 12.8);
+      gsap.utils.toArray("#p3-a .a").forEach((l, i) => tl.fromTo(l, { opacity: 0, y: 60, scale: 0.5 }, { opacity: 1, y: 0, scale: 1, duration: 0.28, ease: "back.out(2.2)" }, 12.5 + i * 0.04));
+      tl.to("#p3-a", { textShadow: "0 0 40px rgba(255,210,31,.9), 0 10px 30px rgba(0,0,0,.6)", duration: 0.2, yoyo: true, repeat: 1 }, 12.85);
+      wordsAt("#p3-l .s", [12.87, 13.21, 13.37], { opacity: 0, y: 24, filter: "blur(6px)" });
+      tl.to("#p3b", { opacity: 0, y: -30, filter: "blur(8px)", duration: 0.15, ease: "power2.in" }, 13.48);
+
+      // ---------- P4 (13.65 - 17.80): negativity 13.65, destroy 14.21, you 14.69, person 15.13, and those 15.62-15.86, live around them 16.74-17.78 ----------
+      bleed("#p4-n", "ink4d", 13.62, "#10111c", "#fff4d6", 0.6);
+      wordsAt("#p4-d .s", [14.18, 14.66], { opacity: 0, scale: 1.8, filter: "blur(8px)" });
+      tl.to("#p4-n", { keyframes: [{ x: -12, duration: 0.04 }, { x: 10, duration: 0.04 }, { x: -6, duration: 0.04 }, { x: 0, duration: 0.05 }] }, 14.25);
+      tl.to("#p4-d", { opacity: 0, y: -16, duration: 0.15 }, 15.5);
+      tl.set("#p4-d2 .s", { opacity: 0 }, 0);
+      wordsAt("#p4-d2 .s", [15.62, 15.86, 17.06, 17.48], { opacity: 0, y: 24 });
+      // a row of people; the ink blot starts at the centre person and stains outwards
+      const rg = document.querySelector("#p4-rg");
+      const blot = el("g", { filter: "url(#blot)" }, rg);
+      const blotC = el("ellipse", { cx: 500, cy: 110, rx: 70, ry: 60, fill: "#10111c", opacity: 0.85 }, blot);
+      const person = (x, y, s) => {
+        const g = el("g", {}, rg);
+        el("circle", { cx: x, cy: y - 34 * s, r: 20 * s, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 6 }, g);
+        el("path", { d: `M${x - 34 * s} ${y + 40 * s} C ${x - 34 * s} ${y - 6 * s}, ${x + 34 * s} ${y - 6 * s}, ${x + 34 * s} ${y + 40 * s} Z`, fill: "#fff4d6", stroke: "#0b0b0b", "stroke-width": 6, "stroke-linejoin": "round" }, g);
+        return g;
+      };
+      const centre = person(500, 110, 1.25);
+      const others = [[110, 120], [240, 112], [370, 106], [630, 106], [760, 112], [890, 120]].map(([x, y]) => person(x, y, 1));
+      tl.fromTo(centre, { opacity: 0, scale: 0, svgOrigin: "500 130" }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 15.08);
+      tl.fromTo(blotC, { attr: { rx: 0, ry: 0 } }, { attr: { rx: 80, ry: 66 }, duration: 0.4, ease: "power2.out" }, 15.2);
+      tl.to(centre.querySelectorAll("circle,path"), { attr: { fill: "#3a3b4a" }, duration: 0.3 }, 15.35);
+      // the others appear, then the stain reaches them from the inside out
+      others.forEach((g, i) => tl.fromTo(g, { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.25, ease }, 15.62 + i * 0.07));
+      tl.to(blotC, { attr: { rx: 520, ry: 92 }, duration: 1.5, ease: "power1.inOut" }, 16.15);
+      const order = [2, 3, 1, 4, 0, 5];
+      order.forEach((k, i) => {
+        const t = 16.35 + i * 0.2;
+        tl.to(others[k].querySelectorAll("circle,path"), { attr: { fill: "#3a3b4a" }, duration: 0.25 }, t);
+        tl.to(others[k].querySelectorAll("circle,path"), { attr: { stroke: "#ff3b47" }, duration: 0.1 }, t);
+        tl.to(others[k], { keyframes: [{ y: 6, duration: 0.1 }, { y: 0, duration: 0.15 }] }, t);
+      });
+      tl.to("#p4-wrap", { opacity: 0, filter: "blur(10px)", duration: 0.18, ease: "power2.in" }, 17.62);
+
+      // ---------- P5 POETRY (17.84 - 22.5) ----------
+      // mareez 17.84, ko 18.24, apna 18.38, marz 18.78, pehchanna 19.12, zaroori 19.66, hai 20.08 | tab 20.44, jaake 20.74, ilaaj 21.14, shuru 21.48, hoga 21.70-22.43
+      tl.fromTo("#p5-veil", { opacity: 0 }, { opacity: 1, duration: 0.5, ease: "power1.out" }, 17.7);
+      const orn = (g, t) => {
+        draw(line(g, "M400 20 H40", "#e3b04b", 4), t, 0.5, "power2.out");
+        draw(line(g, "M400 20 H760", "#e3b04b", 4), t, 0.5, "power2.out");
+        const d = el("path", { d: "M400 4 L416 20 L400 36 L384 20 Z", fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 5 }, g);
+        tl.fromTo(d, { scale: 0, rotation: -90, svgOrigin: "400 20" }, { scale: 1, rotation: 0, duration: 0.35, ease: "back.out(2.5)" }, t);
+        [[40, 20], [760, 20]].forEach(([x, y]) => { const c = el("circle", { cx: x, cy: y, r: 6, fill: "#ffd21f", stroke: "#0b0b0b", "stroke-width": 4 }, g); tl.fromTo(c, { scale: 0, svgOrigin: `${x} ${y}` }, { scale: 1, duration: 0.2, ease: "back.out(3)" }, t + 0.45); });
+      };
+      orn(document.querySelector("#p5-o1"), 17.72);
+      // calligraphy writes itself right-to-left, word by word with the speech
+      const writeRTL = (sel, keys) => {
+        tl.set(sel, { clipPath: "inset(-40% 0% -40% 100%)", opacity: 1 }, 0);
+        let prev = keys[0][0];
+        keys.forEach(([t, pct]) => { tl.to(sel, { clipPath: `inset(-40% 0% -40% ${pct}%)`, duration: Math.max(0.12, t - prev), ease: "sine.inOut" }, prev); prev = t; });
+      };
+      // reveal points (% of line still hidden from the left) at each word end
+      writeRTL("#p5-u1", [[17.84, 100], [18.2, 82], [18.36, 76], [18.74, 63], [19.0, 52], [19.6, 28], [20.02, 9], [20.26, 0]]);
+      writeRTL("#p5-u2", [[20.44, 100], [20.62, 86], [21.1, 64], [21.38, 42], [21.68, 24], [22.1, 0]]);
+      // shimmer settles over the finished lines
+      tl.fromTo("#p5-u1", { textShadow: "0 0 0px rgba(227,176,75,0), 0 8px 26px rgba(0,0,0,.7)" }, { textShadow: "0 0 26px rgba(255,210,31,.75), 0 8px 26px rgba(0,0,0,.7)", duration: 0.35, yoyo: true, repeat: 1 }, 20.2);
+      tl.fromTo("#p5-u2", { textShadow: "0 0 0px rgba(227,176,75,0), 0 8px 26px rgba(0,0,0,.7)" }, { textShadow: "0 0 26px rgba(255,210,31,.75), 0 8px 26px rgba(0,0,0,.7)", duration: 0.35 }, 22.05);
+      wordsAt("#p5-e1 .s", [17.9, 18.05, 18.2, 18.4, 18.8, 19.2, 19.45], { opacity: 0, y: 14, filter: "blur(5px)" });
+      wordsAt("#p5-e2 .s", [20.46, 20.66, 20.8, 21.0, 21.18, 21.62], { opacity: 0, y: 14, filter: "blur(5px)" });
+      orn(document.querySelector("#p5-o2"), 20.4);
+      // gold dust drifting upward around the couplet
+      const dust = document.querySelector("#p5-dust");
+      for (let k = 0; k < 34; k++) {
+        const d = document.createElement("div"); d.className = "dust"; dust.appendChild(d);
+        const x = 90 + rnd() * 900, y = 860 + rnd() * 460, s = 0.5 + rnd() * 1.4, t0 = 17.9 + rnd() * 3.6;
+        gsap.set(d, { x, y, scale: s, opacity: 0 });
+        tl.fromTo(d, { x, y, opacity: 0 }, { x: x + (rnd() - 0.5) * 80, y: y - 120 - rnd() * 140, duration: 1.6 + rnd(), ease: "none" }, t0);
+        tl.to(d, { keyframes: [{ opacity: 0.95, duration: 0.3 }, { opacity: 0.95, duration: 0.6 }, { opacity: 0, duration: 0.7 }] }, t0);
+      }
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>

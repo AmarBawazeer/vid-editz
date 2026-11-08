@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <style>
+      @font-face { font-family: "Bric"; src: url("assets/fonts/BricolageGrotesque.ttf"); font-weight: 200 800; font-stretch: 75% 100%; }
+      @font-face { font-family: "Marker"; src: url("assets/fonts/PermanentMarker-Regular.ttf"); }
+
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #6d4fe0; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+      :root { --yellow: #ffd21f; --lilac: #a98bff; --lime: #b8ff3b; --red: #ff3b47; --ink: #0b0b0b; }
+
+      /* phone UI x sticker pop: violet halftone, a yellow blob behind him, sticker type, the useful-o-meter stuck at "??%" */
+      #bg { position: absolute; inset: 0; background: radial-gradient(ellipse 900px 1100px at 540px 900px, #9b7bff 0%, #6d4fe0 55%, #3b2596 100%); }
+      #dots { position: absolute; inset: 0; background-image: radial-gradient(rgba(255,255,255,.16) 3px, transparent 3.5px); background-size: 34px 34px;
+        -webkit-mask-image: linear-gradient(to bottom, #000 0%, rgba(0,0,0,.25) 60%, #000 100%); }
+      #blob { position: absolute; left: 130px; top: 840px; width: 820px; height: 820px; border-radius: 46% 54% 52% 48% / 50% 44% 56% 50%;
+        background: var(--yellow); border: 14px solid var(--ink); box-shadow: 16px 18px 0 var(--ink); transform: rotate(-6deg); }
+      #logo { position: absolute; left: 50%; top: 80px; width: 200px; transform: translateX(-50%); filter: drop-shadow(0 4px 14px rgba(0,0,0,0.5)); }
+
+      .stk { position: absolute; left: 0; right: 0; text-align: center; font-family: "Bric", sans-serif; font-weight: 800; font-stretch: 92%; line-height: 1;
+        -webkit-text-stroke: 18px var(--ink); paint-order: stroke fill; text-shadow: 12px 14px 0 var(--ink); }
+      #pov { top: 300px; font-size: 60px; color: #fff; -webkit-text-stroke: 10px var(--ink); text-shadow: 6px 8px 0 var(--ink); letter-spacing: .02em; }
+      #genz { top: 372px; font-size: 300px; color: var(--yellow); }
+      #genz .z { color: var(--lime); display: inline-block; transform: rotate(8deg); }
+      #q { position: absolute; left: 0; right: 0; top: 690px; text-align: center; font-family: "Marker", cursive; font-size: 104px; line-height: 1;
+        color: #fff; -webkit-text-stroke: 10px var(--ink); paint-order: stroke fill; text-shadow: 7px 8px 0 var(--ink); transform: rotate(-3deg); }
+      #q .r { color: var(--red); }
+      #bolt1 { position: absolute; left: 60px; top: 380px; width: 120px; height: 176px; transform: rotate(-14deg); }
+      #bolt2 { position: absolute; left: 925px; top: 500px; width: 110px; height: 160px; transform: rotate(14deg); }
+
+      #subject { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 0%; transform: translate(-20px, 330px) scale(1.0);
+        filter: saturate(1.08) contrast(1.04) drop-shadow(14px 16px 0 rgba(11,11,11,.9)); }
+
+      #meter { position: absolute; left: 110px; top: 1470px; width: 860px; height: 150px; transform: rotate(-2deg); }
+      #name { position: absolute; left: 0; right: 0; top: 1700px; text-align: center; font-family: "Bric", sans-serif; font-weight: 700; font-size: 40px; color: #fff;
+        -webkit-text-stroke: 7px var(--ink); paint-order: stroke fill; letter-spacing: .04em; }
+      #name small { display: block; margin-top: 10px; font-size: 24px; letter-spacing: .3em; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="0.1" data-width="1080" data-height="1920">
+      <div id="bg"></div>
+      <div id="dots"></div>
+      <div id="blob"></div>
+      <img id="logo" src="assets/logo_light.png" />
+      <div id="pov" class="stk">every boss with</div>
+      <div id="genz" class="stk">GEN <span class="z">Z</span></div>
+      <svg id="bolt1" viewBox="0 0 130 190"><path d="M78 6 L22 104 L62 104 L44 184 L112 70 L70 70 L96 6 Z" fill="#ffd21f" stroke="#0b0b0b" stroke-width="10" stroke-linejoin="round" /></svg>
+      <svg id="bolt2" viewBox="0 0 130 190"><path d="M78 6 L22 104 L62 104 L44 184 L112 70 L70 70 L96 6 Z" fill="#b8ff3b" stroke="#0b0b0b" stroke-width="10" stroke-linejoin="round" /></svg>
+      <div id="q">useful… or <span class="r">NOT?</span></div>
+      <img id="subject" src="assets/cutout.png" />
+      <svg id="meter" viewBox="0 0 860 150">
+        <rect x="14" y="28" width="820" height="100" rx="50" fill="#0b0b0b" transform="translate(10 10)" />
+        <rect x="14" y="28" width="820" height="100" rx="50" fill="#fff" stroke="#0b0b0b" stroke-width="12" />
+        <clipPath id="c"><rect x="20" y="34" width="808" height="88" rx="44" /></clipPath>
+        <g clip-path="url(#c)">
+          <rect x="20" y="34" width="250" height="88" fill="#b8ff3b" />
+          <rect x="270" y="34" width="130" height="88" fill="#ff3b47" />
+          <g fill="rgba(169,139,255,.6)">
+            <path d="M400 130 L440 26 L462 26 L422 130 Z" /><path d="M450 130 L490 26 L512 26 L472 130 Z" /><path d="M500 130 L540 26 L562 26 L522 130 Z" />
+          </g>
+        </g>
+        <text x="790" y="98" text-anchor="end" font-family="Bric" font-weight="800" font-size="56" fill="#0b0b0b">??%</text>
+        <g transform="translate(40 24)"><circle r="40" fill="#b8ff3b" stroke="#0b0b0b" stroke-width="10" /><path d="M-17 1 L-5 13 L18 -12" fill="none" stroke="#0b0b0b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" /></g>
+        <g transform="translate(830 24)"><circle r="40" fill="#ff3b47" stroke="#0b0b0b" stroke-width="10" /><path d="M-14 -14 L14 14 M14 -14 L-14 14" fill="none" stroke="#0b0b0b" stroke-width="11" stroke-linecap="round" /></g>
+      </svg>
+      <div id="name">Abid Razvi<small>MANAGING DIRECTOR · FELIX REAL ESTATE</small></div>
+    </div>
+    <script>window.__timelines = window.__timelines || {};</script>
+  </body>
+</html>

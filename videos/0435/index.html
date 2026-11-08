@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="en" data-composition-variables='[{"id":"layer","type":"string","label":"Layer: all | front (lines) | behind (giant words) | circle (face circle)","default":"all"}]'>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <script src="data.js"></script>
+    <script src="face.js"></script>
+    <style>
+      /* Pop kit: one clean type system, three layers rendered separately for Resolve
+         (render --variables '{"layer":"front"}' etc.). Colours: white + gold, soft layered shadow, no outlines, no boxes.
+         Motion: soft and premium (power3.out, 0.4-0.6 s, small slides + blur), never bounce/elastic/shake. */
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-Medium.ttf"); font-weight: 500; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-SemiBold.ttf"); font-weight: 600; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+      @font-face { font-family: "Mont"; src: url("assets/fonts/Montserrat-Black.ttf"); font-weight: 900; }
+      @font-face { font-family: "EdSerif"; src: url("assets/fonts/Fraunces.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "EdSans"; src: url("assets/fonts/Geist.ttf"); font-weight: 100 900; }
+      @font-face { font-family: "Rupee"; src: local("Nirmala UI Bold"), local("Nirmala UI"); unicode-range: U+20B9; }
+      :root {
+        --white: #ffffff; --gold: #E3B04B; --gold-deep: #d9a33a; --ink: #14110c;
+        --sh: 0 2px 3px rgba(0,0,0,.7), 0 6px 18px rgba(0,0,0,.5), 0 14px 44px rgba(0,0,0,.35);
+        --dsh: drop-shadow(0 2px 3px rgba(0,0,0,.6)) drop-shadow(0 8px 22px rgba(0,0,0,.45));
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; font-family: "Rupee", "Mont", sans-serif; }
+      .clip { position: absolute; inset: 0; }
+      html.layer-front #behind, html.layer-front #circles,
+      html.layer-behind #lines, html.layer-behind #circles,
+      html.layer-circle #lines, html.layer-circle #behind { display: none !important; }
+
+      /* kinetic lines */
+      .line { position: absolute; left: 60px; width: 960px; text-align: center; color: var(--white); text-shadow: var(--sh); line-height: 1.08; }
+      .big { font-weight: 800; letter-spacing: -.005em; }
+      .w { display: inline-block; clip-path: inset(-40% -12% -14% -12%); vertical-align: bottom; }
+      .wi { display: inline-block; }
+      .acc .wi, .acc { color: var(--gold); }
+      .ulw { position: relative; display: inline-block; }
+      .ul { position: absolute; left: 3%; right: 3%; bottom: -.06em; height: .075em; border-radius: 99px; background: var(--gold); box-shadow: 0 3px 10px rgba(0,0,0,.45); transform: scaleX(0); transform-origin: left center; }
+      .lab { font-weight: 600; font-size: 42px; letter-spacing: .26em; padding-left: .32em; text-transform: uppercase; display: flex; align-items: center; justify-content: center; gap: 22px; }
+      .hair { display: inline-block; width: 90px; height: 2px; background: var(--gold); box-shadow: 0 2px 6px rgba(0,0,0,.5); transform: scaleX(0); }
+      .hair.l { transform-origin: right center; } .hair.r { transform-origin: left center; }
+      .lab.tag { white-space: nowrap; gap: 16px; } .lab.tag .hair { width: 40px; }
+      .lab .lt { white-space: nowrap; } .lab .hair { flex-shrink: 1; min-width: 24px; }   /* long labels: one line, hairlines shrink */
+      .num { font-weight: 900; font-variant-numeric: tabular-nums; color: var(--gold); }
+      .suf { font-weight: 600; font-size: .36em; letter-spacing: .04em; color: var(--white); margin-left: .25em; }
+
+      /* giant words behind the presenter */
+      /* Words get washed out by light walls and signs behind the speaker: brighter gold, a warm glow, a deep dark halo,
+         and a soft dark scrim behind each word that dims the wall. red = alarming words. */
+      .bw { position: absolute; left: 0; width: 1080px; text-align: center; font-weight: 900; line-height: .9; white-space: nowrap;
+            filter: drop-shadow(0 0 22px rgba(255,200,80,.5)) drop-shadow(0 3px 4px rgba(0,0,0,.8)) drop-shadow(0 12px 36px rgba(0,0,0,.7)); }
+      .bw.gold .ch { background: linear-gradient(180deg, #fff3c4 0%, #ffd65e 38%, #f5ae2c 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .bw.white { color: #fff; }
+      .bw.red { filter: drop-shadow(0 0 26px rgba(255,36,18,.55)) drop-shadow(0 5px 6px rgba(0,0,0,.9)) drop-shadow(0 22px 64px rgba(0,0,0,.95)); }
+      .bw.red .ch { background: linear-gradient(180deg, #ff7a5c 0%, #ff2414 42%, #b30c04 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+      .bw .ch { display: inline-block; }
+      .scrim { position: absolute; left: -140px; width: 1360px; border-radius: 50%;
+               background: radial-gradient(ellipse at center, rgba(10,7,4,.62) 0%, rgba(10,7,4,.42) 42%, rgba(10,7,4,0) 70%); }
+      .scrim.red { background: radial-gradient(ellipse at center, rgba(14,0,0,.82) 0%, rgba(24,2,0,.6) 42%, rgba(20,0,0,0) 72%); }
+      .redline .acc, .redline .acc .wi { color: #ff3a26; }
+      .redline .ul, .redline .hair { background: #ff3a26; }
+
+      /* face circle */
+      .fc { position: absolute; }
+      .fc .disc { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; background: var(--ink); box-shadow: 0 10px 40px rgba(0,0,0,.55); }
+      .fc video { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; object-fit: cover; }
+      .fc svg { position: absolute; overflow: visible; }
+      .fc .tag { position: absolute; left: -200px; right: -200px; text-align: center; color: var(--white); text-shadow: var(--sh); }
+      .fc .nm { font-family: EdSerif, serif; font-weight: 500; font-variation-settings: "opsz" 144; font-size: 46px; color: #FBF3E2; }
+      .fc .rl { font-family: EdSans, sans-serif; font-weight: 500; font-size: 24px; letter-spacing: .22em; padding-left: .22em; text-transform: uppercase; color: #E3B04B; margin-top: 6px; }
+
+      /* news card: a real article screenshot, gold hairline, deep soft shadow; a gold marker sweeps over the key figure */
+      .news { position: absolute; border-radius: 22px; overflow: hidden; isolation: isolate; background: #fff;
+              box-shadow: 0 0 0 2px rgba(240,190,76,.85), 0 18px 40px rgba(0,0,0,.45), 0 40px 90px rgba(0,0,0,.35); }
+      .news img { display: block; width: 100%; height: 100%; }
+      /* stock photo cutouts: soft layered shadow + a faint brand glow, no boxes */
+      .stk { position: absolute; }
+      .stk img { display: block; width: 100%; height: auto; }
+      .stk.gold img { filter: drop-shadow(0 0 18px rgba(255,200,80,.35)) drop-shadow(0 6px 8px rgba(0,0,0,.55)) drop-shadow(0 18px 40px rgba(0,0,0,.5)); }
+      .stk.red img { filter: drop-shadow(0 0 26px rgba(255,36,18,.6)) drop-shadow(0 6px 8px rgba(0,0,0,.6)) drop-shadow(0 18px 44px rgba(0,0,0,.55)); }
+      .news .mk { position: absolute; border-radius: 6px; background: rgba(240,190,76,.62); mix-blend-mode: multiply; transform: scaleX(0); transform-origin: left center; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="48.067" data-fps="30" data-width="1080" data-height="1920">
+      <div id="behind" class="clip"></div>
+      <div id="lines" class="clip"></div>
+      <div id="circles" class="clip"></div>
+    </div>
+    <script>
+      const R = window.REEL, FPS = 30;
+      document.getElementById("root").dataset.duration = R.duration;
+      const layer = ((window.__hyperframes && window.__hyperframes.getVariables && window.__hyperframes.getVariables()) || {}).layer || "all";
+      if (layer !== "all") document.documentElement.classList.add("layer-" + layer);
+
+      const tl = gsap.timeline({ paused: true });
+      const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+      const clipOf = (parent, id, t, end) => {
+        const s = el("section", "clip"); s.id = id;
+        s.dataset.start = t.toFixed(3); s.dataset.duration = (end - t).toFixed(3);
+        parent.appendChild(s); return s;
+      };
+      const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+      // "Positive energy is *contagious*" -> masked word spans, accent words gold
+      // *accent* may span several words ("*your pain*"): an asterisk opens/closes the gold run
+      const words = (text, underline) => { let on = false; return text.trim().split(/\s+/).map((w) => {
+        const opens = w.startsWith("*"), closes = /\*[.,!?:;]*$/.test(w) && (w.length > 1 || on);
+        const acc = on || opens; on = (on || opens) && !closes;
+        const clean = esc(w.replace(/\*/g, ""));
+        const inner = `<span class="w"><span class="wi">${clean}</span></span>`;
+        if (acc && underline) return `<span class="ulw acc">${inner}<span class="ul"></span></span>`;
+        return acc ? `<span class="acc" style="display:inline-block">${inner}</span>` : inner;
+      }).join(" "); };
+      const place = (node, L) => {
+        node.style.top = (L.y ?? 1320) + "px";
+        if (L.align === "left") { node.style.textAlign = "left"; node.style.left = (L.x ?? 70) + "px"; }
+        if (L.align === "right") { node.style.textAlign = "right"; node.style.left = ((L.x ?? 1010) - 960) + "px"; }
+      };
+
+      // motion: "fade" (data.js) = the whole line fades in, holds perfectly still, fades out: no rising, drifting or blur
+      const FADE = R.motion === "fade";
+      const rise = (sel, t, st = 0.075) => FADE ? null :
+        tl.fromTo(sel, { yPercent: 105, opacity: 0, filter: "blur(4px)" },
+                  { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: st, immediateRender: false }, t);
+      const exit = (sel, t) => FADE ?
+        tl.to(sel, { opacity: 0, duration: 0.2, ease: "none", immediateRender: false }, t) :
+        tl.to(sel, { y: -18, opacity: 0, filter: "blur(6px)", duration: 0.35, ease: "power2.in", immediateRender: false }, t);
+
+      // ---------- kinetic lines ----------
+      const LN = document.getElementById("lines");
+      (R.lines || []).forEach((L, i) => {
+        const s = clipOf(LN, "ln" + i, L.t, L.end);
+        if (L.accent === "red") s.classList.add("redline");
+        const size = L.size || 84, style = L.style || "rise";
+        if (style === "stack" || style === "label") {
+          // label = only the small tracked line between hairlines (a context tag, e.g. "Reliance began in textiles")
+          const [lab, big] = style === "label" ? [L.text, null] : L.text.split("|").map((x) => x.trim());
+          const node = el("div", "line");
+          node.innerHTML = `<div class="lab${style === "label" ? " tag" : ""}"${style === "label" && L.size ? ` style="font-size:${L.size}px"` : ""}><span class="hair l"></span><span class="lt">${esc(lab)}</span><span class="hair r"></span></div>` +
+                           (big ? `<div class="big" style="font-size:${size + 8}px; margin-top:14px">${words(big)}</div>` : "");
+          place(node, L); s.appendChild(node);
+          if (FADE) {
+            gsap.set(s.querySelectorAll(".hair"), { scaleX: 1 });
+            tl.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", immediateRender: false }, L.t);
+          } else {
+            tl.fromTo(s.querySelector(".lt"), { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, L.t);
+            tl.to(s.querySelectorAll(".hair"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, L.t + 0.1);
+          }
+          if (big) rise(s.querySelectorAll(".big .wi"), L.t + 0.25);
+        } else if (style === "count") {
+          const node = el("div", "line");
+          node.innerHTML = (L.label ? `<div class="lab" style="margin-bottom:10px"><span class="hair l"></span><span class="lt">${esc(L.label)}</span><span class="hair r"></span></div>` : "") +
+            `<div class="big" style="font-size:${size + 46}px"><span class="w"><span class="wi"><span class="num">${esc(L.prefix || "")}<span class="n">0</span></span><span class="suf">${esc(L.suffix || "")}</span></span></span></div>`;
+          place(node, L); s.appendChild(node);
+          if (L.label) {
+            tl.fromTo(s.querySelector(".lt"), { opacity: 0, y: 10, filter: "blur(6px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.6, ease: "power3.out", immediateRender: false }, L.t);
+            tl.to(s.querySelectorAll(".hair"), { scaleX: 1, duration: 0.6, ease: "power2.out" }, L.t + 0.1);
+          }
+          rise(s.querySelectorAll(".big .wi"), L.t + 0.15);
+          const n = s.querySelector(".n"), v = { x: L.from || 0 }, fmt = (x) => Math.round(x).toLocaleString("en-IN");
+          n.textContent = fmt(v.x);
+          tl.to(v, { x: L.to, duration: Math.min(1.4, (L.end - L.t) * 0.55), ease: "power2.out", onUpdate: () => (n.textContent = fmt(v.x)) }, L.t + 0.2);
+        } else {
+          const node = el("div", "line big");
+          node.style.fontSize = size + "px";
+          node.innerHTML = words(L.text, style === "underline");
+          place(node, L); s.appendChild(node);
+          const ws = s.querySelectorAll(".wi");
+          if (FADE) {
+            tl.fromTo(node, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", immediateRender: false }, L.t);
+          } else if (style === "focus") {
+            tl.fromTo(ws, { opacity: 0, filter: "blur(12px)", scale: 1.06 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.6, ease: "power3.out", stagger: 0.09, immediateRender: false }, L.t);
+          } else {
+            rise(ws, L.t);
+          }
+          if (style === "underline") tl.to(s.querySelectorAll(".ul"), { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, FADE ? L.t + 0.15 : L.t + 0.25 + ws.length * 0.075);
+        }
+        exit(s.querySelectorAll(".line"), Math.max(L.t + 0.6, L.end - (FADE ? 0.2 : 0.35)));
+      });
+
+      // ---------- news card (front layer) ----------
+      (R.news || []).forEach((N, i) => {
+        const s = clipOf(LN, "nw" + i, N.t, N.end), k = N.w / N.srcW;
+        const card = el("div", "news");
+        Object.assign(card.style, { left: (N.x ?? (1080 - N.w) / 2) + "px", top: N.y + "px", width: N.w + "px", height: N.srcH * k + "px" });
+        card.innerHTML = `<img src="${N.src}" alt="">` + (N.mark ? `<span class="mk" style="left:${N.mark[0] * k}px; top:${N.mark[1] * k}px; width:${N.mark[2] * k}px; height:${N.mark[3] * k}px"></span>` : "");
+        s.appendChild(card);
+        tl.fromTo(card, { y: 90, rotation: N.rot - 3, opacity: 0, filter: "blur(10px)" },
+                  { y: 0, rotation: N.rot, opacity: 1, filter: "blur(0px)", duration: 0.65, ease: "power3.out", immediateRender: false }, N.t);
+        tl.fromTo(card, { scale: 1 }, { scale: 1.035, duration: N.end - N.t, ease: "power1.out", immediateRender: false }, N.t);
+        if (N.mark) tl.to(card.querySelector(".mk"), { scaleX: 1, duration: 0.5, ease: "power2.inOut" }, N.markAt);
+        tl.to(card, { y: -30, opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power2.in" }, N.end - 0.4);
+      });
+
+      // ---------- stock photo cutouts (front layer) ----------
+      // they fade in while settling a few px and a few degrees into place, then hold perfectly still
+      (R.stickers || []).forEach((K, i) => {
+        const s = clipOf(LN, "sk" + i, K.t, K.end);
+        const box = el("div", "stk " + (K.glow || "gold"), `<img src="${K.src}" alt="">`);
+        Object.assign(box.style, { left: K.x - K.w / 2 + "px", top: K.y + "px", width: K.w + "px" });
+        s.appendChild(box);
+        tl.set(box, { yPercent: -50 }, 0);
+        tl.fromTo(box, { opacity: 0, y: 26, scale: 0.9, rotation: (K.rot || 0) - 6, filter: "blur(6px)" },
+                  { opacity: 1, y: 0, scale: 1, rotation: K.rot || 0, filter: "blur(0px)", duration: 0.5, ease: "power3.out", immediateRender: false }, K.t);
+        tl.to(box, { opacity: 0, duration: 0.2, ease: "none", immediateRender: false }, K.end - 0.2);
+      });
+
+      // ---------- giant words behind the presenter ----------
+      const BH = document.getElementById("behind");
+      (R.behind || []).forEach((B, i) => {
+        const s = clipOf(BH, "bh" + i, B.t, B.end);
+        const n = [...B.text].length, size = Math.min(B.size || 300, 1000 / (n * 0.74));
+        const node = el("div", "bw " + (B.color || "gold"), [...esc(B.text)].map((c) => `<span class="ch">${c === " " ? "&nbsp;" : c}</span>`).join(""));
+        // no y given: sit the word on his head (face.js) so the head covers its lower ~40% (glyph bottom = top + .625 size)
+        let y = B.y;
+        if (y == null) {
+          const F = window.FACE, f = F ? Math.min(Math.round((B.t + 0.5) * FPS), F.x.length - 1) : 0;
+          y = F ? F.y[f] - F.r[f] * 1.05 - size * 0.22 : 480;
+        }
+        node.style.top = y + "px"; node.style.fontSize = size + "px"; node.dataset.layoutAllowOverflow = "";
+        const red = B.color === "red";
+        const scrim = el("div", "scrim" + (red ? " red" : ""));
+        Object.assign(scrim.style, { top: y - size * 0.45 + "px", height: size * 1.8 + "px" });
+        scrim.dataset.layoutAllowOverflow = "";
+        s.appendChild(scrim); s.appendChild(node);
+        tl.fromTo(scrim, { opacity: 0 }, { opacity: 1, duration: red ? 0.25 : 0.5, ease: "power2.out", immediateRender: false }, B.t);
+        tl.to(scrim, { opacity: 0, duration: 0.45, ease: "power2.in" }, B.end - 0.45);
+        if (red)   // alarming: the letters land fast and hard (a quick scale-down slam, no bounce)
+          tl.fromTo(node.querySelectorAll(".ch"), { opacity: 0, scale: 1.35, filter: "blur(8px)" },
+                    { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.32, ease: "power4.out", stagger: 0.03, immediateRender: false }, B.t);
+        else
+        tl.fromTo(node.querySelectorAll(".ch"), { opacity: 0, y: 50, filter: "blur(10px)" },
+                  { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.7, ease: "power3.out", stagger: 0.045, immediateRender: false }, B.t);
+        // the letters close in from a wide spread (per-glyph x: letter-spacing would snap), then a slow push-in
+        const chs = node.querySelectorAll(".ch"), mid = (chs.length - 1) / 2;
+        tl.fromTo(chs, { x: (j) => (j - mid) * size * 0.1 }, { x: 0, duration: 1.1, ease: "power3.out", immediateRender: false }, B.t);
+        tl.fromTo(node, { scale: 0.97 }, { scale: 1.03, duration: B.end - B.t, ease: "power1.out", immediateRender: false }, B.t);
+        tl.to(node.querySelectorAll(".ch"), { opacity: 0, filter: "blur(8px)", duration: 0.4, ease: "power2.in", stagger: 0.02 }, B.end - 0.45);
+      });
+
+      // ---------- face circle ----------
+      const CI = document.getElementById("circles"), live = [];
+      (R.circles || []).forEach((C, i) => {
+        const s = clipOf(CI, "fc" + i, C.t, C.end), d = C.d || 360;
+        const box = el("div", "fc");
+        Object.assign(box.style, { left: C.x - d / 2 + "px", top: C.y - d / 2 + "px", width: d + "px", height: d + "px" });
+        const disc = el("div", "disc");
+        const v = document.createElement("video");
+        Object.assign(v, { src: R.footage, muted: true, playsInline: true });
+        v.setAttribute("muted", ""); v.id = "fcv" + i; v.dataset.layoutAllowOverflow = "";
+        v.dataset.start = C.t.toFixed(3); v.dataset.duration = (C.end - C.t).toFixed(3); v.dataset.mediaStart = C.t.toFixed(3);
+        disc.appendChild(v); box.appendChild(disc);
+        const rr = d / 2 + 6;
+        box.insertAdjacentHTML("beforeend",
+          `<svg style="left:${d / 2}px; top:${d / 2}px" width="1" height="1">
+             <circle class="r1" r="${rr}" fill="none" style="stroke:var(--gold)" stroke-width="3" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1" transform="rotate(-90)"/>
+             <circle class="r2" r="${rr + 18}" fill="none" style="stroke:var(--gold)" stroke-width="1.2" opacity="0"/>
+           </svg>` +
+          (C.name ? `<div class="tag" style="top:${d + 34}px"><div class="nm"><span class="w"><span class="wi">${esc(C.name)}</span></span></div>${C.role ? `<div class="rl"><span class="w"><span class="wi">${esc(C.role)}</span></span></div>` : ""}</div>` : ""));
+        s.appendChild(box);
+        live.push({ C, v, d });
+        tl.fromTo(disc, { scale: 0.86, opacity: 0, filter: "blur(8px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.55, ease: "power3.out", immediateRender: false }, C.t);
+        tl.to(box.querySelector(".r1"), { attr: { "stroke-dashoffset": 0 }, duration: 0.7, ease: "power2.inOut" }, C.t + 0.1);
+        tl.fromTo(box.querySelector(".r2"), { opacity: 0, scale: 0.94, transformOrigin: "50% 50%" }, { opacity: 0.55, scale: 1, duration: 0.8, ease: "power2.out", immediateRender: false }, C.t + 0.3);
+        if (C.name) FADE ? tl.fromTo(box.querySelector(".tag"), { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none", immediateRender: false }, C.t + 0.3) : rise(box.querySelectorAll(".tag .wi"), C.t + 0.45, 0.12);
+        tl.to(box, { opacity: 0, scale: 0.94, filter: "blur(6px)", duration: 0.35, ease: "power2.in" }, C.end - 0.35);
+      });
+      // the circle follows the head every frame (face.js from scripts/face_track.py, or a fixed face: [x, y, r])
+      const render = (t) => {
+        for (const { C, v, d } of live) {
+          if (t < C.t || t > C.end) continue;
+          const F = window.FACE, f = Math.max(0, Math.min(Math.round(t * FPS), F ? F.x.length - 1 : 0));
+          const [fx, fy, fr] = C.face || (F ? [F.x[f], F.y[f], F.r[f]] : [540, 700, 170]);
+          const k = (d * (C.zoom || 0.40)) / fr;
+          v.style.transform = `translate(${d / 2 - fx * k}px, ${d / 2 - fy * k + d * 0.06}px) scale(${k})`;
+        }
+      };
+      const clock = { t: 0 };
+      tl.fromTo(clock, { t: 0 }, { t: R.duration, duration: R.duration, ease: "none", onUpdate: () => render(clock.t) }, 0);
+      render(0);
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
