@@ -1,0 +1,49 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script><style>
+/* Magazine-style editorial text, test on Reel 0562 rec frames 296-497 (the gym line).
+   Tall tight serif (Instrument Serif) + script capital (Pinyon Script), stepped zigzag, giant number, one yellow underlined word.
+   This layer renders with alpha and sits UNDER the presenter cut-out, so the words pass behind him. */
+@font-face { font-family: EdS; src: url(assets/fonts/InstrumentSerif-Regular.ttf); }
+@font-face { font-family: EdSI; src: url(assets/fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+@font-face { font-family: Scr; src: url(assets/fonts/PinyonScript-Regular.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; visibility: hidden; }
+#grp { position: absolute; inset: 0; transform-origin: 540px 640px; }
+.ln { position: absolute; white-space: nowrap; line-height: 1; color: #fff; font-family: EdS, serif; letter-spacing: -0.035em;
+  transform: scaleY(1.12); transform-origin: left bottom;
+  text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.5), 0 18px 48px rgba(0,0,0,.45); }
+.w { display: inline-block; opacity: 0; will-change: transform, filter, opacity; }
+.sc { font-family: Scr, cursive; letter-spacing: 0; display: inline-block; }
+.num { font-variant-numeric: lining-nums; letter-spacing: -0.06em; }
+.acc { color: #FFD60A; font-family: EdSI, serif; font-style: italic; position: relative; }
+#ul { position: absolute; left: 2%; right: -2%; bottom: -0.02em; height: 9px; border-radius: 5px; background: #FFD60A;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5); transform-origin: left center; transform: scaleX(0); }
+</style></head><body>
+<div class="clip" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="6.7" data-track-index="0"><div id="grp">
+  <div class="ln" id="l1" style="left:54px; top:238px; font-size:150px"><span class="w"><span class="sc" style="font-size:300px; margin-right:-0.11em; vertical-align:-0.05em">A</span>fter</span> <span class="w">a</span></div>
+  <div class="ln" id="l2" style="left:292px; top:452px; font-size:150px"><span class="w">set</span> <span class="w">of</span></div>
+  <div class="ln num" id="l3" style="left:520px; top:410px; font-size:700px"><span class="w">10</span></div>
+  <div class="ln" id="l4" style="left:36px; top:640px; font-size:116px"><span class="w">still</span> <span class="w">do</span></div>
+  <div class="ln" id="l5" style="left:34px; top:778px; font-size:150px"><span class="w acc">extra<i id="ul"></i></span></div>
+</div></div>
+<script>
+const tl = gsap.timeline({ paused: true }), DUR = 6.7;
+// word arrives out of focus from below and settles (opacity rides with the rise, so nothing leaks from a mask)
+const wordIn = (s, t, d = .5, dy = 46) => tl.fromTo(s, { opacity: 0, y: dy, filter: "blur(14px)" },
+  { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "expo.out", stagger: .09, immediateRender: false }, t);
+tl.set(".w", { opacity: 0 }, 0);
+wordIn("#l1 .w", 0.15);                       // "jim mein agar aap"
+wordIn("#l2 .w", 0.72);
+// the number lands on "das": racks down from oversize
+tl.fromTo("#l3 .w", { opacity: 0, scale: 1.32, filter: "blur(26px)", transformOrigin: "50% 60%" },
+  { opacity: 1, scale: 1, filter: "blur(0px)", duration: .6, ease: "expo.out", immediateRender: false }, 1.12);
+wordIn("#l4 .w", 3.5, .45, 34);               // "to bhi"
+wordIn("#l5 .w", 4.14, .55, 40);              // "extra"
+tl.fromTo("#ul", { scaleX: 0 }, { scaleX: 1, duration: .5, ease: "power3.inOut", immediateRender: false }, 4.42);
+// slow push keeps the hold alive
+tl.fromTo("#grp", { scale: 1 }, { scale: 1.035, duration: 6.2, ease: "none" }, 0);
+tl.to(".w", { opacity: 0, filter: "blur(12px)", y: -18, duration: .28, ease: "power2.in", stagger: .02 }, 6.2);
+tl.set({}, {}, DUR);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

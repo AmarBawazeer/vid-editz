@@ -1,0 +1,106 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script><style>
+@font-face { font-family: EdS; src: url(assets/fonts/InstrumentSerif-Regular.ttf); }
+@font-face { font-family: EdSI; src: url(assets/fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+@font-face { font-family: Scr; src: url(assets/fonts/PinyonScript-Regular.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; visibility: hidden; }
+.grp { position: absolute; inset: 0; z-index: 2; }
+.ln { position: absolute; white-space: nowrap; line-height: 1; color: #fff; font-family: EdS, serif; letter-spacing: -0.035em;
+  transform: scaleY(1.12); transform-origin: left bottom;
+  text-shadow: 0 0 3px rgba(0,0,0,.3), 0 2px 3px rgba(0,0,0,.68), 0 6px 16px rgba(0,0,0,.62), 0 18px 48px rgba(0,0,0,.55); }   /* v3: a little darker (user: no backdrop) */
+.w { display: inline-block; opacity: 0; will-change: transform, filter, opacity; }
+.sc { font-family: Scr, cursive; letter-spacing: 0; display: inline-block; font-size: 2em; vertical-align: -0.05em; }
+.num { font-variant-numeric: lining-nums; letter-spacing: -0.06em; }
+.acc { color: #FFD60A; font-family: EdSI, serif; font-style: italic; position: relative; }
+.ul { position: absolute; left: 2%; right: -2%; bottom: -0.02em; height: 9px; border-radius: 5px; background: #FFD60A;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5); transform-origin: left center; transform: scaleX(0); }
+.chk { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+</style></head><body>
+<div class="clip" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="50.733" data-track-index="0"><div class="grp" id="pa" style="transform-origin:540px 700px"><div class="ln" style="left:96px; top:610px; font-size:300px"><span class="w acc" id="a0w0">Doctors<i class="ul" id="a0w0u"></i></span></div><div class="ln" style="left:60px; top:330px; font-size:124px"><span class="w" id="a1w0"><span class="sc" style="margin-right:-0.05em">R</span>ead</span> <span class="w" id="a1w1">the</span> <span class="w" id="a1w2">scan</span></div></div><div class="grp" id="pb" style="transform-origin:540px 560px"><div class="ln" style="left:60px; top:350px; font-size:150px"><span class="w" id="b0w0"><span class="sc" style="margin-right:-0.02em">N</span>ever</span> <span class="w" id="b0w1">force</span></div><div class="ln" style="left:330px; top:520px; font-size:150px"><span class="w" id="b1w0">extra</span> <span class="w acc" id="b1w1">fees.<i class="ul" id="b1w1u"></i></span></div></div><div class="grp" id="pc" style="transform-origin:540px 560px"><div class="ln" style="left:30px; top:640px; font-size:226px"><span class="w acc" id="c0w0">Journalists<i class="ul" id="c0w0u"></i></span></div><div class="ln" style="left:60px; top:316px; font-size:124px"><span class="w" id="c1w0"><span class="sc" style="margin-right:-0.05em">R</span>eport</span> <span class="w" id="c1w1">the</span></div><div class="ln" style="left:200px; top:463px; font-size:112px"><span class="w" id="c2w0">news,</span> <span class="w" id="c2w1">tell</span> <span class="w" id="c2w2">people.</span></div></div><div class="grp" id="pd" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:296px; font-size:140px"><span class="w" id="d0w0"><span class="sc" style="margin-right:-0.07em">T</span>eachers</span></div><div class="ln" style="left:300px; top:460px; font-size:116px"><span class="w" id="d1w0">teach</span> <span class="w acc" id="d1w1">well.<i class="ul" id="d1w1u"></i></span></div><div class="ln" style="left:40px; top:601px; font-size:92px"><span class="w" id="d2w0">for</span> <span class="w" id="d2w1">the</span> <span class="w" id="d2w2">next</span> <span class="w" id="d2w3">generation.</span></div></div><div class="grp" id="pe" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:296px; font-size:140px"><span class="w" id="e0w0"><span class="sc" style="margin-right:-0.05em">R</span>eal</span> <span class="w" id="e0w1">estate:</span></div><div class="ln" style="left:200px; top:460px; font-size:116px"><span class="w" id="e1w0">give</span> <span class="w" id="e1w1">clients</span></div><div class="ln" style="left:40px; top:596px; font-size:124px"><span class="w" id="e2w0">great</span> <span class="w acc" id="e2w1">ventures.<i class="ul" id="e2w1u"></i></span></div></div><div class="grp" id="pf" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:296px; font-size:140px"><span class="w" id="f0w0"><span class="sc" style="margin-right:-0.05em">P</span>arents:</span></div><div class="ln" style="left:320px; top:460px; font-size:116px"><span class="w" id="f1w0">raise</span> <span class="w" id="f1w1">them</span></div><div class="ln" style="left:200px; top:601px; font-size:150px"><span class="w acc" id="f2w0">well,<i class="ul" id="f2w0u"></i></span></div></div><div class="grp" id="pg" style="transform-origin:540px 560px"><div class="ln" style="left:60px; top:330px; font-size:140px"><span class="w" id="g0w0"><span class="sc" style="margin-right:-0.05em">S</span>o</span> <span class="w" id="g0w1">they</span> <span class="w" id="g0w2">never</span></div><div class="ln" style="left:260px; top:506px; font-size:150px"><span class="w acc" id="g1w0">hurt<i class="ul" id="g1w0u"></i></span> <span class="w" id="g1w1">others.</span></div></div><div class="grp" id="ph" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:316px; font-size:140px"><span class="w" id="h0w0"><span class="sc" style="margin-right:-0.04em">D</span>o</span> <span class="w" id="h0w1">your</span> <span class="w" id="h0w2">work</span></div><div class="ln" style="left:300px; top:486px; font-size:170px"><span class="w acc" id="h1w0">right,<i class="ul" id="h1w0u"></i></span></div></div><div class="grp" id="pi" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:296px; font-size:140px"><span class="w" id="i0w0"><span class="sc" style="margin-right:-0.07em">T</span>he</span> <span class="w" id="i0w1">world</span></div><div class="ln" style="left:260px; top:460px; font-size:116px"><span class="w" id="i1w0">will</span> <span class="w" id="i1w1">surely</span></div><div class="ln" style="left:60px; top:596px; font-size:140px"><span class="w acc" id="i2w0">respect<i class="ul" id="i2w0u"></i></span> <span class="w" id="i2w1">you.</span></div></div><div class="grp" id="pj" style="transform-origin:540px 560px"><div class="ln" style="left:50px; top:296px; font-size:120px"><span class="w" id="j0w0"><span class="sc" style="margin-right:-0.07em">T</span>hink</span> <span class="w" id="j0w1">of</span> <span class="w" id="j0w2">the</span> <span class="w" id="j0w3">people</span></div><div class="ln" style="left:200px; top:466px; font-size:150px"><span class="w" id="j1w0">you</span> <span class="w acc" id="j1w1">respect.<i class="ul" id="j1w1u"></i></span></div></div></div>
+<script>
+const tl = gsap.timeline({ paused: true });
+// a word arrives out of focus from below and settles (opacity rides with the rise, so nothing leaks from a mask)
+const wordIn = (s, t, d = .5, dy = 46) => tl.fromTo(s, { opacity: 0, y: dy, filter: "blur(14px)" },
+  { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "expo.out", immediateRender: false }, t);
+// the number racks down from oversize
+const numIn = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.32, filter: "blur(26px)", transformOrigin: "50% 60%" },
+  { opacity: 1, scale: 1, filter: "blur(0px)", duration: .6, ease: "expo.out", immediateRender: false }, t);
+const ulIn = (s, t) => tl.fromTo(s, { scaleX: 0 }, { scaleX: 1, duration: .4, ease: "power3.inOut", immediateRender: false }, t);
+const popOut = (g, t) => tl.to(`${g} .w`, { opacity: 0, filter: "blur(12px)", y: -18, duration: .26, ease: "power2.in", stagger: .012 }, t);
+tl.set(".w", { opacity: 0 }, 0);
+wordIn("#a0w0", 0.2, .5, 40); ulIn("#a0w0u", 0.467);
+wordIn("#a1w0", 1.533);
+wordIn("#a1w1", 1.733, .45, 36);
+wordIn("#a1w2", 1.867, .45, 36);
+tl.fromTo("#pa", { scale: 1.00000 }, { scale: 1.035, duration: 2.733, ease: "none", immediateRender: false }, 0.2);
+popOut("#pa", 2.667);
+wordIn("#b0w0", 7.633);
+wordIn("#b0w1", 7.867, .45, 36);
+wordIn("#b1w0", 8.933, .45, 36);
+wordIn("#b1w1", 9.333, .5, 40); ulIn("#b1w1u", 9.6);
+tl.fromTo("#pb", { scale: 1.00000 }, { scale: 1.035, duration: 3.033, ease: "none", immediateRender: false }, 7.633);
+popOut("#pb", 10.4);
+wordIn("#c0w0", 13.767, .5, 40); ulIn("#c0w0u", 14.033);
+wordIn("#c1w0", 14.933);
+wordIn("#c1w1", 15.433, .45, 36);
+wordIn("#c2w0", 15.567, .45, 36);
+wordIn("#c2w1", 16.667, .45, 36);
+wordIn("#c2w2", 17.033, .45, 36);
+tl.fromTo("#pc", { scale: 1.00000 }, { scale: 1.035, duration: 5.033, ease: "none", immediateRender: false }, 13.767);
+popOut("#pc", 18.533);
+wordIn("#d0w0", 22.533);
+wordIn("#d1w0", 23.333, .45, 36);
+wordIn("#d1w1", 23.8, .5, 40); ulIn("#d1w1u", 24.067);
+wordIn("#d2w0", 24.467, .45, 36);
+wordIn("#d2w1", 24.667, .45, 36);
+wordIn("#d2w2", 24.8, .45, 36);
+wordIn("#d2w3", 25.033, .45, 36);
+tl.fromTo("#pd", { scale: 1.00000 }, { scale: 1.035, duration: 3.6, ease: "none", immediateRender: false }, 22.533);
+popOut("#pd", 25.867);
+wordIn("#e0w0", 28.4);
+wordIn("#e0w1", 28.6, .45, 36);
+wordIn("#e1w0", 29.4, .45, 36);
+wordIn("#e1w1", 29.767, .45, 36);
+wordIn("#e2w0", 30.833, .45, 36);
+wordIn("#e2w1", 31.333, .5, 40); ulIn("#e2w1u", 31.6);
+tl.fromTo("#pe", { scale: 1.00000 }, { scale: 1.035, duration: 3.933, ease: "none", immediateRender: false }, 28.4);
+popOut("#pe", 32.067);
+wordIn("#f0w0", 36.2);
+wordIn("#f1w0", 37.4, .45, 36);
+wordIn("#f1w1", 37.6, .45, 36);
+wordIn("#f2w0", 38.633, .5, 40); ulIn("#f2w0u", 38.9);
+tl.fromTo("#pf", { scale: 1.00000 }, { scale: 1.035, duration: 3.667, ease: "none", immediateRender: false }, 36.2);
+popOut("#pf", 39.6);
+wordIn("#g0w0", 40.233);
+wordIn("#g0w1", 40.333, .45, 36);
+wordIn("#g0w2", 41.0, .45, 36);
+wordIn("#g1w0", 41.6, .5, 40); ulIn("#g1w0u", 41.867);
+wordIn("#g1w1", 41.933, .45, 36);
+tl.fromTo("#pg", { scale: 1.00000 }, { scale: 1.035, duration: 3.033, ease: "none", immediateRender: false }, 40.233);
+popOut("#pg", 43.0);
+wordIn("#h0w0", 43.2);
+wordIn("#h0w1", 43.3, .45, 36);
+wordIn("#h0w2", 43.433, .45, 36);
+wordIn("#h1w0", 43.633, .5, 40); ulIn("#h1w0u", 43.9);
+tl.fromTo("#ph", { scale: 1.00000 }, { scale: 1.035, duration: 2.067, ease: "none", immediateRender: false }, 43.2);
+popOut("#ph", 45.0);
+wordIn("#i0w0", 45.2);
+wordIn("#i0w1", 45.633, .45, 36);
+wordIn("#i1w0", 46.133, .45, 36);
+wordIn("#i1w1", 46.4, .45, 36);
+wordIn("#i2w0", 46.633, .5, 40); ulIn("#i2w0u", 46.9);
+wordIn("#i2w1", 46.9, .45, 36);
+tl.fromTo("#pi", { scale: 1.00000 }, { scale: 1.035, duration: 2.933, ease: "none", immediateRender: false }, 45.2);
+popOut("#pi", 47.867);
+wordIn("#j0w0", 48.533);
+wordIn("#j0w1", 48.667, .45, 36);
+wordIn("#j0w2", 48.733, .45, 36);
+wordIn("#j0w3", 48.933, .45, 36);
+wordIn("#j1w0", 49.633, .45, 36);
+wordIn("#j1w1", 50.0, .5, 40); ulIn("#j1w1u", 50.267);
+tl.fromTo("#pj", { scale: 1.00000 }, { scale: 1.035, duration: 2.467, ease: "none", immediateRender: false }, 48.533);
+tl.set({}, {}, 50.733);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

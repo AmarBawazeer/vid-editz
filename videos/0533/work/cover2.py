@@ -1,0 +1,101 @@
+"""Reel 0533 cover v2: timeline frame 150 (hands on his chest, eyes to camera) taken from the 4K master so he can be 1.3x bigger,
+wall blurred + darkened so the type reads, headline ABOVE his head (fully visible, tails tucked behind the cutout),
+"DRAW THE LINE" block on a soft bottom fade, Felix Only Logo top right. All type inside the 3:4 grid crop (y 240-1680).
+Run from the repo root: python -X utf8 videos/0533/work/cover2.py -> cover_v2_1080x1920.png + cover_v2_grid_1080x1440.png"""
+import os, subprocess, sys
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageEnhance
+sys.path.insert(0, "scripts")
+import editorial_mg as E
+
+R = "videos/0533"; W, H = 1080, 1920
+SRC_F = 82 + 150                      # master frame (piece A starts at source frame 82)
+S, HEAD_TOP_SRC, HEAD_TOP = 1.3, 680, 800
+WHITE, GOLD, INK = (255, 255, 255), (244, 196, 48), (14, 10, 6)
+C = f"{R}/work/cover"
+
+
+def run(*a):
+    subprocess.run(["ffmpeg", "-v", "error", "-y", *a], check=True)
+
+
+t = SRC_F / 30
+if not os.path.exists(f"{C}/m{SRC_F}.png"):
+    run("-ss", f"{t:.4f}", "-i", f"{R}/work/IMG_0533_cfr30_v1.mov", "-frames:v", "1", "-update", "1", f"{C}/m{SRC_F}.png")
+if not os.path.exists(f"{C}/cut{SRC_F}.mov"):
+    run("-ss", f"{t - 2 / 30:.4f}", "-i", f"{R}/work/IMG_0533_cfr30_v1.mov", "-frames:v", "5", "-vf", "scale=1080:1920",
+        "-c:v", "libx264", "-crf", "12", "-pix_fmt", "yuv420p", f"{C}/seg{SRC_F}.mp4")
+    subprocess.run(f"npx --yes hyperframes@0.8.160 remove-background seg{SRC_F}.mp4 -o cut{SRC_F}.mov", shell=True, check=True, cwd=C,
+                   stdout=subprocess.DEVNULL)
+    run("-i", f"{C}/cut{SRC_F}.mov", "-vf", "select=eq(n\\,2),alphaextract", "-frames:v", "1", "-update", "1", f"{C}/a{SRC_F}.png")
+
+full = Image.open(f"{C}/m{SRC_F}.png").convert("RGB")                      # 2160x3840
+alpha = Image.open(f"{C}/a{SRC_F}.png").convert("L").resize(full.size, Image.LANCZOS)
+k = S * W / full.width                                                    # master px -> cover px
+ox, oy = round(W / 2 - 540 * S), round(HEAD_TOP - HEAD_TOP_SRC * S)
+size = (round(full.width * k), round(full.height * k))
+big = full.resize(size, Image.LANCZOS); biga = alpha.resize(size, Image.LANCZOS)
+frame = Image.new("RGB", (W, H)); frame.paste(big, (ox, oy))
+mask = Image.new("L", (W, H)); mask.paste(biga, (ox, oy))
+mask = mask.point(lambda v: 255 if v > 150 else 0).filter(ImageFilter.MinFilter(9)).filter(ImageFilter.GaussianBlur(2.2))   # choke the pale fringe
+
+# background: the same framing, blurred and darkened, warm, with a vignette
+bg = frame.filter(ImageFilter.GaussianBlur(18))
+bg = ImageEnhance.Brightness(bg).enhance(.56); bg = ImageEnhance.Color(bg).enhance(.85)
+vig = Image.new("L", (W, H), 0); ImageDraw.Draw(vig).ellipse((-260, 120, W + 260, H + 300), fill=255)
+vig = vig.filter(ImageFilter.GaussianBlur(220))
+canvas = Image.composite(bg, Image.new("RGB", (W, H), INK), vig).convert("RGBA")
+
+
+def font(kind, size, wght):
+    f = ImageFont.truetype(os.path.join(E.FONTS, E._F[kind]), size)
+    f.set_variation_by_axes([144, wght, 0, 0] if kind in ("serif", "serifi") else [wght])
+    return f
+
+
+def put(draw_fn, colour, layers=((2, .75, 2), (8, .6, 6), (26, .5, 16))):
+    m = Image.new("L", (W, H)); draw_fn(ImageDraw.Draw(m))
+    for blur, kk, dy in layers:
+        a = m.filter(ImageFilter.GaussianBlur(blur)).point(lambda v, kk=kk: int(v * kk))
+        sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.putalpha(a); canvas.alpha_composite(sh, (0, dy))
+    c = Image.new("RGBA", (W, H), colour + (255,)); c.putalpha(m); canvas.alpha_composite(c)
+
+
+probe = ImageDraw.Draw(Image.new("L", (1, 1)))
+# headline above his head (behind the cutout)
+f1 = font("serif", 136, 720); f2 = font("serifi", 250, 760)
+put(lambda d: d.text((W / 2, 452), "Help yourself", font=f1, fill=255, anchor="ma"), WHITE)
+put(lambda d: d.text((W / 2, 548), "first.", font=f2, fill=255, anchor="ma"), GOLD)
+
+# him, sharp, with a soft dark halo so he separates from the wall
+halo = mask.filter(ImageFilter.GaussianBlur(30)).point(lambda v: int(v * .55))
+sh = Image.new("RGBA", (W, H), (0, 0, 0, 0)); sh.putalpha(halo); canvas.alpha_composite(sh, (0, 10))
+person = ImageEnhance.Contrast(frame).enhance(1.06).convert("RGBA"); person.putalpha(mask)
+canvas.alpha_composite(person)
+
+# bottom fade + "draw the line" block
+fade = Image.new("L", (W, H)); d = ImageDraw.Draw(fade)
+for yy in range(1180, H):
+    d.line([(0, yy), (W, yy)], fill=int(245 * min(1, (yy - 1180) / 420) ** 1.4))
+canvas = Image.composite(Image.new("RGBA", (W, H), INK + (255,)), canvas, fade)
+LAB = "DRAW THE LINE"; fl = font("sans", 44, 750); tr = .26 * 44
+lw = sum(probe.textlength(c, font=fl) for c in LAB) + tr * (len(LAB) - 1)
+
+
+def lab(dr):
+    x = (W - lw) / 2
+    for c in LAB:
+        dr.text((x, 1392), c, font=fl, fill=255); x += probe.textlength(c, font=fl) + tr
+
+
+put(lab, GOLD)
+put(lambda dr: dr.rounded_rectangle((W / 2 - 300, 1466, W / 2 + 300, 1474), 4, fill=255), GOLD, layers=((6, .6, 4),))
+f3 = font("serif", 104, 680)
+put(lambda dr: dr.text((W / 2, 1492), "Then help others.", font=f3, fill=255, anchor="ma"), WHITE)
+
+lg = Image.open("videos/0435/work/logo/felix_only_shadow.png").convert("RGBA").crop((600, 0, 1080, 320))
+lg = lg.resize((int(lg.width * .9), int(lg.height * .9)), Image.LANCZOS)
+canvas.alpha_composite(lg, (W - lg.width + 8, 205))
+
+out = canvas.convert("RGB")
+out.save(f"{R}/cover_v2_1080x1920.png"); out.crop((0, 240, 1080, 1680)).save(f"{R}/cover_v2_grid_1080x1440.png")
+print("saved cover v2")

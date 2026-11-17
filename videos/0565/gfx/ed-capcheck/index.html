@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8">
+<script src="https://cdn.jsdelivr.net/npm/gsap@3/dist/gsap.min.js"></script><style>
+@font-face { font-family: EdS; src: url(assets/fonts/InstrumentSerif-Regular.ttf); }
+@font-face { font-family: EdSI; src: url(assets/fonts/InstrumentSerif-Italic.ttf); font-style: italic; }
+@font-face { font-family: Scr; src: url(assets/fonts/PinyonScript-Regular.ttf); }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1080px; height: 1920px; overflow: hidden; background: transparent; }
+.clip { position: absolute; inset: 0; visibility: hidden; }
+.grp { position: absolute; inset: 0; z-index: 2; }
+.ln { position: absolute; white-space: nowrap; line-height: 1; color: #fff; font-family: EdS, serif; letter-spacing: -0.035em;
+  transform: scaleY(1.12); transform-origin: left bottom;
+  text-shadow: 0 2px 3px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.5), 0 18px 48px rgba(0,0,0,.45); }
+.w { display: inline-block; opacity: 0; will-change: transform, filter, opacity; }
+.sc { font-family: Scr, cursive; letter-spacing: 0; display: inline-block; font-size: 2em; vertical-align: -0.05em; }
+.num { font-variant-numeric: lining-nums; letter-spacing: -0.06em; }
+.acc { color: #FFD60A; font-family: EdSI, serif; font-style: italic; position: relative; }
+.ul { position: absolute; left: 2%; right: -2%; bottom: -0.02em; height: 9px; border-radius: 5px; background: #FFD60A;
+  box-shadow: 0 4px 12px rgba(0,0,0,.5); transform-origin: left center; transform: scaleX(0); }
+.chk { position: absolute; inset: 0; width: 1080px; height: 1920px; opacity: 0; }
+
+.cap { z-index: 2; position: absolute; left: 0; width: 1080px; top: 1404px; text-align: center; white-space: nowrap; line-height: 1; opacity: 0;
+  color: #fff; font-family: EdS, serif; font-size: 112px; letter-spacing: -0.02em; transform: scaleY(1.12); transform-origin: center bottom;
+  text-shadow: 0 0 2px rgba(0,0,0,.85), 0 0 7px rgba(0,0,0,.6), 0 2px 3px rgba(0,0,0,.75), 0 5px 14px rgba(0,0,0,.65), 0 14px 40px rgba(0,0,0,.55); }
+.cap .k { color: #FFD60A; font-family: EdSI, serif; font-style: italic; }
+</style></head><body>
+<div class="clip" data-composition-id="main" data-width="1080" data-height="1920" data-start="0" data-duration="48.767" data-track-index="0"><img id="bg560" src="assets/bg_560.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><img id="bg650" src="assets/bg_650.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><img id="bg850" src="assets/bg_850.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><img id="bg960" src="assets/bg_960.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><img id="bg1100" src="assets/bg_1100.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><img id="bg1015" src="assets/bg_1015.png" style="position:absolute;inset:0;width:1080px;height:1920px;opacity:0;z-index:0"><div class="cap" id="c0">Its <span class="k">sales</span></div><div class="cap" id="c1">run the company</div><div class="cap" id="c2">bring big <span class="k">profit</span></div><div class="cap" id="c3">Many companies,</div><div class="cap" id="c4">in good times,</div><div class="cap" id="c5"><span class="k">fly</span> too high</div><div class="cap" id="c6">and <span class="k">lose</span></div><div class="cap" id="c7">their best performer</div><div class="cap" id="c8">then <span class="k">regret</span> it</div><div class="cap" id="c9">Many of you</div><div class="cap" id="c10">can <span class="k">relate</span></div><div class="cap" id="c11">I myself</div><div class="cap" id="c12">know many people</div><div class="cap" id="c13">who in <span class="k">Saudi</span></div><div class="cap" id="c14">were <span class="k">best</span> performers</div><div class="cap" id="c15">The owner</div><div class="cap" id="c16">listened to <span class="k">others</span></div><div class="cap" id="c17">and <span class="k">fired</span> them</div><div class="cap" id="c18">Then, later,</div><div class="cap" id="c19">with <span class="k">big</span> offers</div><div class="cap" id="c20">tried calling <span class="k">back</span></div></div>
+<script>const tl = gsap.timeline({ paused: true });
+tl.set("#c0", { opacity: 1 }, 4.133); tl.set("#c0", { opacity: 0 }, 5.7);
+tl.set("#c1", { opacity: 1 }, 5.7); tl.set("#c1", { opacity: 0 }, 6.7);
+tl.set("#c2", { opacity: 1 }, 6.7); tl.set("#c2", { opacity: 0 }, 8.067);
+tl.set("#c3", { opacity: 1 }, 17.433); tl.set("#c3", { opacity: 0 }, 18.167);
+tl.set("#c4", { opacity: 1 }, 18.167); tl.set("#c4", { opacity: 0 }, 18.867);
+tl.set("#c5", { opacity: 1 }, 18.867); tl.set("#c5", { opacity: 0 }, 19.833);
+tl.set("#c6", { opacity: 1 }, 19.833); tl.set("#c6", { opacity: 0 }, 21.0);
+tl.set("#c7", { opacity: 1 }, 21.0); tl.set("#c7", { opacity: 0 }, 22.333);
+tl.set("#c8", { opacity: 1 }, 22.333); tl.set("#c8", { opacity: 0 }, 23.5);
+tl.set("#c9", { opacity: 1 }, 26.767); tl.set("#c9", { opacity: 0 }, 27.4);
+tl.set("#c10", { opacity: 1 }, 27.4); tl.set("#c10", { opacity: 0 }, 28.933);
+tl.set("#c11", { opacity: 1 }, 29.067); tl.set("#c11", { opacity: 0 }, 29.6);
+tl.set("#c12", { opacity: 1 }, 29.6); tl.set("#c12", { opacity: 0 }, 30.8);
+tl.set("#c13", { opacity: 1 }, 30.8); tl.set("#c13", { opacity: 0 }, 31.533);
+tl.set("#c14", { opacity: 1 }, 31.533); tl.set("#c14", { opacity: 0 }, 32.8);
+tl.set("#c15", { opacity: 1 }, 32.8); tl.set("#c15", { opacity: 0 }, 33.667);
+tl.set("#c16", { opacity: 1 }, 33.667); tl.set("#c16", { opacity: 0 }, 34.967);
+tl.set("#c17", { opacity: 1 }, 34.967); tl.set("#c17", { opacity: 0 }, 35.733);
+tl.set("#c18", { opacity: 1 }, 35.733); tl.set("#c18", { opacity: 0 }, 36.533);
+tl.set("#c19", { opacity: 1 }, 36.533); tl.set("#c19", { opacity: 0 }, 37.867);
+tl.set("#c20", { opacity: 1 }, 37.867); tl.set("#c20", { opacity: 0 }, 39.0);
+tl.set("#bg560", {opacity:1}, 18.663); tl.set("#bg560", {opacity:0}, 18.671);
+tl.set("#bg650", {opacity:1}, 21.663); tl.set("#bg650", {opacity:0}, 21.671);
+tl.set("#bg850", {opacity:1}, 28.329); tl.set("#bg850", {opacity:0}, 28.337);
+tl.set("#bg960", {opacity:1}, 31.996); tl.set("#bg960", {opacity:0}, 32.004);
+tl.set("#bg1100", {opacity:1}, 36.663); tl.set("#bg1100", {opacity:0}, 36.671);
+tl.set("#bg1015", {opacity:1}, 33.829); tl.set("#bg1015", {opacity:0}, 33.837);
+tl.set({}, {}, 48.767);
+window.__timelines = window.__timelines || {}; window.__timelines["main"] = tl;
+</script></body></html>

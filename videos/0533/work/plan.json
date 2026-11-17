@@ -1,0 +1,6 @@
+{"fps": 30, "pieces": [
+ {"name": "A", "src_in": 82,  "src_out": 358,  "zoom": 1.0},
+ {"name": "B", "src_in": 376, "src_out": 606,  "zoom": 1.15},
+ {"name": "C", "src_in": 620, "src_out": 748,  "zoom": 1.0},
+ {"name": "D", "src_in": 760, "src_out": 878,  "zoom": 1.0},
+ {"name": "E", "src_in": 896, "src_out": 1047, "zoom": 1.18}]}

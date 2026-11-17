@@ -18,7 +18,11 @@ Read `REEL_WORKFLOW.md` (repo root) first. It has the exact steps, the files and
 8. No music bed unless the user supplies a link. Sound is the synthesized air whoosh (`scripts/air_whoosh.py`). Never the sharp sword swish or the whistling mixkit whooshes.
 9. Borrowed footage: blur ONLY main subjects' faces, never credit the source, show 16:9 footage whole.
 10. One GPU-heavy render at a time.
-11. Post caption: the user's own text verbatim, then a complete English version.
+11. Post caption: ENGLISH ONLY (user rule 2026-11-15), medium length (rule 2026-11-12): about three short paragraphs and 4-5 hashtags. No Hinglish block. Not the full script plus a full translation, and not a single line.
+
+12. Standing brief (user, 2026-11-14, reel 0554; names and build steps in REEL_WORKFLOW.md section 0a). When the user gives only a raw clip: tight cut with zero pauses; a hook; 2-3 depth titles (giant word behind the presenter) in the opening part, never more; cinematic pop-ups; real-photo stills, never emojis or icons; the grade on ONE editable Adjustment Clip (`scripts/adjustment_clip_drt.py`), no colour work on any other clip; crash zooms over the cuts; a face circle on every B-roll. Copy the scripts from `videos/0562/work/`.
+
+13. Zoom (user, 2026-11-15): the footage stays at native framing for the whole reel. Zoom only as a short crash zoom through a cut, back to 1.0. No punch-ins, no held or slow zooms. On a desk shot, put graphics both above his head and on the desk below him; motion dynamic but professional; no vignette unless asked.
 
 ## Checklist
 1. Transcribe the rendered cut (Hindi/Urdu, `hi`). Check coverage by range, especially the first 7 seconds.

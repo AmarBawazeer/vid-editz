@@ -1,0 +1,102 @@
+{
+ "fps": 30,
+ "end": 1384,
+ "pieces": [
+  {
+   "name": "P01",
+   "src_in": 77,
+   "src_out": 98,
+   "rec": 0
+  },
+  {
+   "name": "P02",
+   "src_in": 118,
+   "src_out": 154,
+   "rec": 21
+  },
+  {
+   "name": "P03",
+   "src_in": 178,
+   "src_out": 290,
+   "rec": 57
+  },
+  {
+   "name": "P04",
+   "src_in": 300,
+   "src_out": 427,
+   "rec": 169
+  },
+  {
+   "name": "P05",
+   "src_in": 445,
+   "src_out": 549,
+   "rec": 296
+  },
+  {
+   "name": "P06",
+   "src_in": 559,
+   "src_out": 572,
+   "rec": 400
+  },
+  {
+   "name": "P07",
+   "src_in": 583,
+   "src_out": 667,
+   "rec": 413
+  },
+  {
+   "name": "P08",
+   "src_in": 685,
+   "src_out": 880,
+   "rec": 497
+  },
+  {
+   "name": "P09",
+   "src_in": 893,
+   "src_out": 1052,
+   "rec": 692
+  },
+  {
+   "name": "P10",
+   "src_in": 1068,
+   "src_out": 1174,
+   "rec": 851
+  },
+  {
+   "name": "P11",
+   "src_in": 1194,
+   "src_out": 1260,
+   "rec": 957
+  },
+  {
+   "name": "P12",
+   "src_in": 1268,
+   "src_out": 1339,
+   "rec": 1023
+  },
+  {
+   "name": "P13",
+   "src_in": 1346,
+   "src_out": 1399,
+   "rec": 1094
+  },
+  {
+   "name": "P14",
+   "src_in": 1417,
+   "src_out": 1482,
+   "rec": 1147
+  },
+  {
+   "name": "P15",
+   "src_in": 1507,
+   "src_out": 1574,
+   "rec": 1212
+  },
+  {
+   "name": "P16",
+   "src_in": 1592,
+   "src_out": 1697,
+   "rec": 1279
+  }
+ ]
+}

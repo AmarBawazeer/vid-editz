@@ -1,13 +1,31 @@
-- [Higgsfield plugin](higgsfield-plugin.md) — CLI at ~/bin/higgsfield.exe, logged in 2026-11-04, free plan with 0 credits; prices + draft-first plan inside
-- [Cover every cut](cover-every-cut.md) — hide all cuts with transitions, zooms or B-roll so the video plays smooth
-- [Reel standard kit](reel-standard-kit.md) — always text-behind + person in circle, new B-roll every reel, keep upgrading motion graphics
-- [User colour grade](user-colour-grade.md) — apply the user's Lumen grade to footage, B-roll, circle (no vignette) and cover on every reel
-- [Caption and thumbnail](caption-and-thumbnail.md) — every reel delivers post caption + cover, shown in the final message; hashtags always start #FelixRealEstate #Hyderabad
-- [Felix contact number](felix-contact-number.md) — +91 76759 55576 + DM line ONLY on ad reels, never on talks/opinion reels (Call; WhatsApp unconfirmed)
-- [Felix tagline](felix-tagline.md) — AAJAIYE LELIJIYE: never translated, ALL CAPS, one word each, in reel + post captions
-- [Sessions own their work](sessions-own-their-work.md) — never relay or cancel another session's tasks; only coordinate Lumen access
-- [Cover design standard](cover-design-standard.md) — covers = rembg cutout + new bg + hook word behind head + badges; never frame+text
-- [No women in B-roll](broll-no-women.md) — never pick B-roll featuring women (user, 2026-11-04)
-- [Editorial style, not Gen Z](editorial-style-not-genz.md) — yellow/stroked/sticker pop-ups rejected 2026-11-04; use the editorial-motion-graphics kit (Fraunces + Geist + gold hairlines) on every reel
-- [Real photo overlays](real-photo-overlays.md) — graphics use real photo cut-outs as overlays, never emojis/icons/line icons (2026-11-05)
-- [Calm subtle music](music-calm-subtle.md) — soft piano/ambient only, never funky/groove/hip-hop; low under the voice (2026-11-05)
+- [Editable Resolve timelines](editable-resolve-timelines.md) — deliver edits as layered Resolve timelines (captions/overlays on own tracks), never burned-in
+- [Land marketing client](land-marketing-client.md) — current work: videos selling land/plots; use land-marketing-video skill
+- [Pop-ups, no box](popups-motion-graphics.md) — no boxed text (animation part superseded 2026-10-26); no captions under pop-ups; Felix logo + outro every reel
+- [Check footage look](check-footage-look.md) — measure exposure/saturation vs an HLG→709 reference before handover; Reel 02 came out washed out
+- [Editor scope & style](editor-scope-and-style.md) — no legal commentary; internet asset sourcing pre-approved; premium professional look
+- [Fresh B-roll](fresh-broll-and-animations.md) — never reuse B-roll (or viral clips/images) across reels; animation part superseded 2026-10-26
+- [Smooth transitions](broll-smooth-transitions.md) — every reel: dissolve all B-roll in/out AND transition into the Felix outro; never hard-cut
+- [Fun but on brand](fun-but-on-brand.md) — playful Gen Z motion OK, but always Felix colours, refined, no face on outro
+- [B-roll matches script places](broll-match-script-places.md) — B-roll shows the exact places/keywords named in the script; verify location via Pexels titles
+- [No music bed](no-music-bed.md) — no music unless asked; then an instrumental (zero vocals) from the user's Windows Music folder or the supplied song, ~17 dB under the voice, swell on the outro; SFX always
+- [Own project footage first](own-project-footage-first.md) — project reels: only that project's real footage (confirm which clips), light grade; render images → pan clips; graphics follow a supplied project logo
+- [Pop-up house look](popup-house-look.md) — OLD outlined yellow look, superseded by editorial system (soft scrim OK, no heavy dark glow)
+- [Static pop-ups & real images](static-popups-real-images.md) — 2026-10-26: real images + viral hooks still apply; static/TikTok parts superseded
+- [DaVinci + editorial rules (current)](davinci-editorial-current-rules.md) — 2026-11-06: edit in Resolve not Lumen; keep all new pulled rules (editorial graphics, real-photo overlays)
+- [Logo = Only Logo + shadow](logo-only-with-shadow.md) — 2026-11-07: every reel uses Felix Only Logo.png top-right with soft drop shadow (0424 render look)
+- [Caption style](caption-style-stroke.md) — 2026-11-07: styled captions, 2-3 words/line, black OUTER stroke; never leave plain SRT
+- [Hide every cut cleanly](hide-cuts-cleanly.md) — 2026-11-07: cover all jump cuts; B-roll fully opaque across the cut, zoom peaks on the cut, never a dissolve straddling it
+- [Low GPU load](low-gpu-load.md) — 2026-11-07: one GPU-heavy render/export at a time; never two editors rendering at once
+- [Graphics must pop](graphics-must-pop.md) — 2026-11-07: pop-ups big, heavy, black-outlined like captions, gold key words; thin editorial type was invisible
+- [Graphics visible, no bg](graphics-visible-no-bg.md) — 2026-11-07: bold white/gold (navy on bright sky) + layered letter shadow; never a plate/scrim behind text
+- [Subtle SFX, no whistle](subtle-popup-sfx.md) — no sword swish, no whistly whooshes, and (2026-11-15) no impact/"explosion" hits; only toneless air whooshes (scripts/air_whoosh.py)
+- [Borrowed footage: blur, no credit](borrowed-footage-blur-no-credit.md) — 2026-11-08: blur only main subjects, never credit the source, show 16:9 whole over blurred fill
+- [Medium post captions, English only](short-post-captions.md) — post caption = ENGLISH ONLY (2026-11-15), ~3 short paragraphs + 4-5 hashtags; no Hinglish block; not the full script, not one line
+- [Bottom-half vignette; cover rules](bottom-scrim-not-vignette.md) — 2026-11-12: video vignette bottom half only; cover keeps designed look + vignette, no bottom scrim, Roman Hindi/Urdu headline, native-size frame; change only what is asked
+- [Tight cut, zero pauses](tight-cut-zero-pauses.md) — 2026-11-12: when I cut a raw clip, remove every pause ≥ ~0.23 s before rendering anything timed to it
+- [Zoom only on cuts](zoom-only-on-cuts.md) — 2026-11-15: no reel-long zoom, no in-and-out pop on one shot; push in at a cut, pull out at the next
+- [Pop-up colours + backdrop](popup-colours-and-backdrop.md) — 2026-11-15: red/other accents; NO behind-text backdrop (user turned it off, 0565): slightly darker letter shadow instead; graphics above and below him; no vignette
+- [Standing reel brief](standing-reel-brief.md) — 2026-11-14: "do your thing" on a raw clip = tight cut, 2-3 depth titles at the start, real-photo stills, grade only on an editable Adjustment Clip, zoom-hidden cuts, face circle on every B-roll (REEL_WORKFLOW §0a)
+- [Magazine-style covers](magazine-cover-style.md) — 2026-11-16: every cover in the magazine pop-up type (Instrument Serif, Pinyon capital, yellow accent, depth word behind head); template videos/0569/work/cover_mag.py
+- [Religion-neutral B-roll](religion-neutral-broll.md) — 2026-11-16: inclusive clips only; no religious dress, script, symbols or places in B-roll/photos
+- [B-roll people: white, English](broll-people-english.md) — 2026-11-16: people B-roll = American/British/other white people; prefer English text in clips; overrides "Indian settings"

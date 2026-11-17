@@ -24,6 +24,30 @@ This is the recipe behind the "Mission Chabutra" reel (0439). Follow it in order
 
 ---
 
+## 0a. The standing brief (user, 2026-11-14, reel 0554: "you know what I want, just label them in better words")
+
+When the user hands over a raw clip and says "do your thing", this is the order. Each item has a proper name so the user can ask for it by name.
+
+| Name | What it means | How it is built |
+|---|---|---|
+| **Tight cut** | Zero pauses, no fluffed takes, nothing that drags. | `work/make_plan.py`: every pause of 0.23 s or more goes, 2 frames of air each side. Gaps of 4 frames or less stay (not worth a jump cut). |
+| **Hook** | The first 2 seconds must stop the scroll. | Open on the strongest line with a depth title and a low impact. |
+| **Depth titles** ("3D words", "word behind the person") | A giant key word that sits BEHIND the presenter. Two or three per reel, in the opening part only. Never more. | `gfx/behind` + `work/make_cutout.py` (presenter cut out of the Camera clip, on the Cutout track above the word). Place the word so his head hides only the bottom third of two or three letters. |
+| **Cinematic pop-ups** | Professional, calm, premium. House look: white Fraunces with black outline, gold italic key words, letter shadow, no plate. Motion: focus pull, slow push, one gold streak on hero lines. No bounces. | `work/gen_gfx.py` (0554 is the template). |
+| **Real-photo stills** | Any object a graphic shows is a real photograph, cut out. Never an emoji, icon or clip-art. | Pexels photo search, `rembg` (`isnet-general-use`, system Python), `still()` in `gen_gfx.py`. Lock-up: photo left, two lines right; or photo above one line. Fade a cropped edge (`fade_top`). Log in SOURCES.tsv. |
+| **Editable grade** | The look lives on ONE Adjustment Clip over all footage-type tracks. The user can change it, reset it or delete it. The original clip and every other clip keep their colours. | `scripts/adjustment_clip_drt.py` makes a .drt with one blank Adjustment Clip of the exact length; `build_<reel>.py` imports it as `<reel> Edit`, inserts the footage tracks under it and sets one CDL on it. Never put a CDL on a source, Camera or B-roll clip. |
+| **Hidden cuts** | No visible jump cut, and NO held zoom (user, 2026-11-15: "you are zooming in on Abid too much, I was only asking you to cover up the cuts"). The footage stays at native framing (scale 1.0) for the whole reel. | ONE move in ONE direction per cut (user, 2026-11-15: the in-and-out crash zoom "looks random, he is just popping in and out; zoom in before a clip then zoom out after that"): push in through one cut (1.0 to 1.15), play the next piece close, pull out through the following cut (`videos/0562/work/make_zoomcut.py` v2, one clip per close stretch on the Cut FX track), or B-roll that is fully opaque across the cut (`make_broll.py --check`). No Camera track, no punch-ins, no slow pushes (0554's `make_camera.py` is retired). |
+| **Face circle** | While B-roll fills the frame, his live face stays on screen in a gold-ringed disc, lower left. On every B-roll. | `work/make_circle.py`, from the RAW source, on its own track under the grade. A jump cut under the B-roll dissolves inside the disc. |
+| **Sound** | Toneless air whooshes and a few low impacts. No music unless asked. | `work/sfx_<reel>.py`. |
+
+Also always: Felix logo, outro with a fade-in, film grain on its own track, cover, medium post caption, NOTES.md. Vignette: 0554 had a bottom-half one; on 0562 the user said "no need for a vignette", so leave it out unless asked.
+
+Graphics colour (user, 2026-11-15): not only white and gold. Gold = the hero, red = the excuse or warning, green = the action (`*gold* !red! +green+` in `gen_gfx.py`). Behind-words get a blurred, dimmed Backdrop clip under them (`make_backdrop.py`).
+
+Graphics placement (user, 2026-11-15, reel 0562): on a seated desk shot use BOTH free areas, above his head and on the desk below him (0562: top band y 262-560, desk band y 1340-1600). Motion: "dynamic while staying professional" (slams on hero lines, side-ins, strike-throughs, drawn gold rules, growing bars; still no bounces). Newest script set: `videos/0562/work/`.
+
+---
+
 ## 1. Setup (once per reel)
 
 1. Open the user's Resolve project. Make sure the project is named after the reel (here: `chabutramission`).
@@ -230,4 +254,6 @@ Timing rules:
 | `assets/models/face_detection_yunet_2023mar.onnx` | Face detector |
 | `assets/brand/Felix Only Logo.png` | The logo |
 | `videos/0439/work/*.py` | The reel-0439 scripts, to copy for the next reel |
+| `videos/0554/work/*.py` | The newest full set for a raw-clip reel (plan, face track, camera, B-roll, face circle, cutout, graphics with photo stills, SFX, build with the Adjustment Clip, cover). Copy these first |
+| `scripts/adjustment_clip_drt.py` + `assets/brand/adjustment_clip_blank_1003f.drt` | Makes the timeline file that carries one blank Adjustment Clip of any length |
 | `.claude/skills/felix-reel-resolve-build/SKILL.md` | The same steps in skill form for Claude |
